@@ -1,9 +1,12 @@
 import { FiArrowUpRight, FiPlus } from 'react-icons/fi';
 import { ProjectData } from '@/types';
+import { projectEditorial } from '@/lib/projectEditorial';
 import ProjectArtwork from './ProjectArtwork';
 import ProjectShowcase from './ProjectShowcase';
 
 export default function FeaturedProject({ project, index }: { project: ProjectData; index: number }) {
+  const editorial = projectEditorial[project.id];
+
   return (
     <article id={`project-${project.id}`} className="featured-project">
       <div className="featured-project-grid">
@@ -16,8 +19,13 @@ export default function FeaturedProject({ project, index }: { project: ProjectDa
           <div className="featured-meta studio-kicker"><span>0{index + 1} / Selected build</span><span>{project.period}</span></div>
           <h3>{project.title}</h3>
           <p className="featured-tagline">{project.tagline}</p>
+          {editorial && (
+            <dl className="editorial-project-summary">
+              <div><dt>The question</dt><dd>{editorial.question}</dd></div>
+              <div><dt>My approach</dt><dd>{editorial.approach}</dd></div>
+            </dl>
+          )}
           <div className="featured-metrics">{project.metrics?.slice(0, 3).map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div>
-          <div className="featured-tech">{project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}</div>
           <div className="featured-links">
             {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="studio-text-link" aria-label={`${project.title} source code`}>Source code <FiArrowUpRight aria-hidden="true" /></a>}
             {project.links.playStore && <a href={project.links.playStore} target="_blank" rel="noopener noreferrer" className="studio-text-link">Google Play <FiArrowUpRight aria-hidden="true" /></a>}

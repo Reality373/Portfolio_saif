@@ -23,19 +23,11 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
 
 function SkillCard({ group, index }: { group: SkillCategory; index: number }) {
   const Icon = CATEGORY_ICONS[group.category] || FaMicrochip;
-  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
-  };
-
   return (
     <motion.div
       variants={fadeInUp}
-      onMouseMove={handleMouseMove}
       className="studio-skill-card group"
     >
-      <div className="studio-skill-spotlight" aria-hidden="true" />
 
       {/* Top Bar: Icon + Category + Badge */}
       <div className="relative z-10">

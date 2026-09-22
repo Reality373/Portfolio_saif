@@ -15,8 +15,8 @@ export default function ProjectsSection() {
     <section id="projects" className="studio-work" aria-labelledby="work-heading">
       <div className="studio-shell">
         <div className="studio-section-head">
-          <div><p className="studio-kicker">01 / Selected work</p><h2 id="work-heading" className="studio-section-title">Different worlds.<br /><span className="studio-serif">Same curiosity.</span></h2></div>
-          <p>Systems that protect. Apps that help.<br />A few things I’ve taken from a difficult question to a working answer.</p>
+          <div><p className="studio-kicker">01 / Selected work</p><h2 id="work-heading" className="studio-section-title">Selected work.<br /><span className="studio-serif">Considered decisions.</span></h2></div>
+          <p>Four projects spanning vehicle security, mobile tools, autonomous systems, and local AI. The questions that shaped them, and the decisions that made them work.</p>
         </div>
         <div className="featured-projects">
           {flagship.map((project, index) => <FeaturedProject key={project.id} project={project} index={index} />)}
