@@ -1,48 +1,56 @@
-# Editorial Portfolio Redesign
+# Engineering Fieldbook
 
-## Direction
+## Selected direction
 
-The selected direction is editorial: oversized typography, strong project storytelling, and restrained motion. A warm paper default, charcoal type, fine rules, and generous whitespace frame the work. Saved theme preferences remain respected. The hero introduces the engineer and indexes four case studies; each opens with its question and approach before measured outcomes. Interactive diagrams and simulations are optional companions inside the demos section.
+The user selected an engineering fieldbook after reviewing the studio and editorial passes: cobalt diagrams, numbered project dossiers, annotated artifacts, and a switchable cover exhibit. Keep editorial readability and restrained motion, but give the work a visual identity based on the actual systems.
 
-## References and decisions
+The cover introduces Saif by name. Four selectable exhibits represent CAN security, FiberOpticCalc, autonomous vehicle control, and local AI search. Each has its own drawing, conceptual layers, description, and project link. An assemble/separate control changes the diagram; nothing auto-rotates. Drawings are explicitly conceptual, not physical CAD or screenshots.
 
-- [Bruno Simon](https://bruno-simon.com/): make the interaction express the engineer’s specialty. Apply this through a lightweight system explorer connected to real projects.
-- [React Bits](https://www.reactbits.dev/get-started/index): references for spotlight cards, text entrances, and hover feedback. Build small original components with the existing Framer Motion dependency.
-- [Syne](https://fonts.google.com/specimen/Syne) + [Manrope](https://fonts.google.com/specimen/Manrope): expressive display typography paired with quieter body copy. Retain JetBrains Mono for annotations.
-- [Cabinet Grotesk](https://www.fontshare.com/fonts/cabinet-grotesk): an alternative display direction for a softer, editorial iteration.
-- [Motion accessibility](https://motion.dev/docs/react-accessibility): respect reduced motion, keep keyboard focus visible, and make essential interactions available by touch.
+## Concepts considered
 
-## First implementation
+| Concept | Strength | Decision |
+| --- | --- | --- |
+| Engineering fieldbook | Connects diagrams, project evidence, and engineering notes in one identity | Selected by the user |
+| Signal atlas | Reveals connections between projects through a navigable map | Possible future overview; adds navigation complexity |
+| Exhibition catalogue | Gives every project a bold visual poster | Better with original hardware photography |
 
-1. Establish shared color, typography, spacing, focus, and motion foundations.
-2. Introduce a broad typographic masthead, personal introduction, and a four-project reading index.
-3. Lead with project questions, engineering decisions, measured outcomes, and expandable technical narratives. Keep illustrative figures quiet and remove hover-driven preview switching.
-4. Restyle section headings and contact area while retaining stories, simulators, resume downloads, theme controls, and recruiter tools.
+## Research and interpretation
 
-## Ideas for subsequent iterations
+- [Pentagram / Yale Engineering](https://www.pentagram.com/work/yale-engineering): a consistent engineering motif connects typography, diagrams, and motion. Here, numbered layers and registration marks form an original identity around Saif’s systems.
+- [Lusion](https://lusion.co/work): an interactive object can carry the introduction. Apply this with lightweight original SVG exhibits and explicit controls.
+- [Instrument](https://www.instrument.com/): reference for project-led presentation and clear hierarchy.
+- [Syne](https://fonts.google.com/specimen/Syne), [Manrope](https://fonts.google.com/specimen/Manrope), and JetBrains Mono provide display, reading, and annotation roles.
+- [Motion accessibility](https://motion.dev/docs/react-accessibility): keep reduced-motion support and touch/keyboard alternatives.
 
-- A guided “60-second tour” linking three engineering decisions to their outcomes.
-- A fault-injection challenge in the existing CAN simulator, with an explanation of why each frame passes or fails.
-- Original hardware photography with annotated board hotspots, once suitable photographs are available.
-- A case-study comparison view: constraint, decision, tradeoff, measured result.
+## Design rules
 
-## Validation and branch policy
+- Paper and charcoal surfaces; cobalt as the central graphic color. Respect saved light/dark preferences.
+- Large type gets generous line height, safe responsive sizing, and room for descenders. Do not mask or crop headlines.
+- Menus and reading surfaces are opaque. Use supported Tailwind utilities or explicit CSS; `/98` is absent from this project’s default opacity scale.
+- Dossiers begin with the question, approach, and measured results. Full technical narratives remain expandable.
+- Artifacts are illustrations unless an actual image is supplied. Preserve project metrics from existing repository data.
+- Interactions are deliberate: select a project, separate layers, open a dossier, or start a demo. Avoid autoplay and decorative motion loops.
 
-Work on `redesign/engineering-studio` in focused commits. Leave the branch unmerged. Preserve pre-existing uncommitted changes and stage redesign files explicitly. Run ESLint and a production build; check responsive layouts, keyboard operation, theme contrast, and reduced motion in a browser when one is available. Project metrics remain sourced from existing repository data.
+## Reported defects addressed
 
-## Initial studio-pass verification
+- Removed the oversized “Engineering, with intent” masthead; the new name layout uses safer sizing and 1.18 line height.
+- Replaced unsupported `bg-ink-950/98` with opaque surfaces in the resume menu, mobile navigation, and GitHub preview.
+- Resume dropdown opens explicitly on click, exposes expanded state, and supports Escape with focus restoration.
+- Resume panels and mobile navigation have viewport-aware scroll limits.
 
-- `npm run lint`: passed without warnings.
-- `npm run build`: passed, including TypeScript validation and static page generation. Font downloads required network access.
-- Production HTTP checks: homepage returned 200; one main heading; 13 unique element IDs; all 10 rendered section links resolved; all four flagship projects present.
-- All 12 public resume PDFs returned valid PDF responses.
-- Preview: `npm start -- --hostname 127.0.0.1 --port 3210`.
-- Checks ran against the working tree, including the contributor’s pre-existing changes. Those changes remain uncommitted; only redesign changes were staged.
-- Browser automation was unavailable. Desktop/mobile screenshots, touch interactions, keyboard flows, and visual theme/reduced-motion checks still need browser review. Responsive CSS, native disclosure controls, keyboard preview handling, and reduced-motion settings are implemented; they have not been visually verified.
+## Verification and branch policy
 
+Work remains on `redesign/engineering-studio` for continuity. Commit focused batches, preserve pre-existing edits, and do not merge.
 
-## Editorial refinement
+- ESLint and production build passed for the completed fieldbook, including the dossier index.
+- Generated CSS includes the solid menu background; no unsupported `/98` surface classes remain in components.
+- Measured text/background contrast: light body 15.22:1, light annotations 5.01:1, dark body 15.67:1, dark annotations 7.00:1, and cobalt annotations 5.30:1.
+- Preview command: `npm start -- --hostname 127.0.0.1 --port 3210`.
+- Browser control is unavailable in this session. Screenshots, actual glyph rendering, menu interaction, and responsive visual inspection remain unverified. Build and HTML/CSS checks are not substitutes for browser QA.
+- Checks run against the working tree, including pre-existing changes. Only this task’s edits are committed.
 
-The user selected the editorial direction after the initial studio pass. The hero is now static and typographic; the project index replaces the dashboard. New visitors start in light mode, while saved dark/system settings remain intact. MotionConfig disables transform/layout animation; fades and deliberate preview controls remain. Demos start closed and mount their simulation on request. Case-study summaries are drawn from `lib/projects.ts` and stored in `lib/projectEditorial.ts`.
+## Further ideas
 
-Keep the existing `redesign/engineering-studio` branch name for continuity. Continue focused commits and leave it unmerged. The browser-review limitation above still applies.
+- Original hardware photographs with inspectable board annotations.
+- A short constraint → decision → result reading path through three projects.
+- A fault-injection exercise inside the existing CAN demo, with an explanation for each accepted or rejected message.

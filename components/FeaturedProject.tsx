@@ -16,7 +16,7 @@ export default function FeaturedProject({ project, index }: { project: ProjectDa
           ) : <ProjectArtwork kind={project.id} />}
         </div>
         <div className="featured-copy">
-          <div className="featured-meta studio-kicker"><span>0{index + 1} / Selected build</span><span>{project.period}</span></div>
+          <div className="featured-meta studio-kicker"><span>Dossier / 0{index + 1}</span><span>{project.period}</span></div>
           <h3>{project.title}</h3>
           <p className="featured-tagline">{project.tagline}</p>
           {editorial && (
