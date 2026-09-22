@@ -1,5 +1,5 @@
 import Header from '@/components/Header';
-import HeroSection from '@/components/HeroSection';
+import StudioHero from '@/components/StudioHero';
 import SkillsSection from '@/components/SkillsSection';
 import StoriesSection from '@/components/StoriesSection';
 import InteractiveDemos from '@/components/InteractiveDemos';
@@ -10,12 +10,13 @@ import CommandPalette from '@/components/CommandPalette';
 export default function Home() {
   return (
     <main className="bg-ink-950 min-h-screen relative">
-      <Header />
-      <HeroSection />
+      <a className="studio-skip" href="#projects">Skip to selected work</a>
+      <div className="studio-navigation"><Header /></div>
+      <StudioHero />
+      <ProjectsSection />
+      <InteractiveDemos />
       <SkillsSection />
       <StoriesSection />
-      <InteractiveDemos />
-      <ProjectsSection />
       <Footer />
       <CommandPalette />
     </main>
