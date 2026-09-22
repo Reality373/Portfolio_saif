@@ -138,11 +138,10 @@ export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
   const [active, setActive] = useState(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const fraction = (e.clientX - rect.left) / rect.width;
-    if (fraction < 0.33) setActive(1);
-    else if (fraction > 0.67) setActive(2);
-    else setActive(0);
+    setActive(Math.min(items.length - 1, Math.floor(fraction * items.length)));
   };
 
   const handleTap = () => {
@@ -155,11 +154,20 @@ export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setActive(0)}
       onClick={handleTap}
+      role="button"
+      tabIndex={0}
+      aria-label={`App preview: ${items[active]?.label}. Press Enter or Space for the next preview.`}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handleTap();
+        }
+      }}
       title="Hover or Tap to cycle preview"
     >
       {items.map((item, index) => {
         const isActive = active === index;
-        const style = isActive ? { ...FRONT, zIndex: 30 } : { ...HOME[index], zIndex: 10 + index };
+        const style = isActive ? { ...FRONT, zIndex: 30 } : { ...(HOME[index] || FRONT), zIndex: 10 + index };
         const Art = ART[item.variant];
         return (
           <motion.div
@@ -180,7 +188,7 @@ export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
             )}
             <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-ink-950 to-transparent flex items-center justify-between">
               <span className="font-mono text-[10px] text-paper-muted">{item.label}</span>
-              <span className="font-mono text-[8px] text-paper-dim sm:hidden">tap to flip</span>
+              <span className="font-mono text-[8px] text-paper-dim">{active + 1}/{items.length} · next →</span>
             </div>
           </motion.div>
         );
