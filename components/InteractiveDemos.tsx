@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CarAEBSimulator from './CarAEBSimulator';
+import SystemExplorer from './SystemExplorer';
 import CanFirewallVisualizer from './CanFirewallVisualizer';
 import { FaCarSide, FaShieldAlt, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 export default function InteractiveDemos() {
   const [activeTab, setActiveTab] = useState<'AEB' | 'FIREWALL'>('AEB');
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
     <section id="demos" className="bg-ink-950 py-24 px-6 relative border-t border-ink-600 select-none">
@@ -39,13 +40,17 @@ export default function InteractiveDemos() {
               title="Toggle interactive demo visibility"
             >
               {isVisible ? <FaEye className="text-trace" /> : <FaEyeSlash className="text-paper-dim" />}
-              <span>{isVisible ? 'Demos Enabled' : 'Demos Hidden'}</span>
+              <span>{isVisible ? 'Close interactive demos' : 'Open interactive demos'}</span>
             </button>
           </div>
         </div>
 
         {isVisible ? (
           <>
+            <details className="editorial-system-notes">
+              <summary className="studio-text-link">Explore the project architectures</summary>
+              <SystemExplorer />
+            </details>
             {/* Tab Selection Navigation */}
             <div className="flex flex-wrap gap-2 mb-8 border-b border-ink-600/70 pb-4">
               <button
@@ -106,7 +111,7 @@ export default function InteractiveDemos() {
           </>
         ) : (
           <div className="p-8 border border-dashed border-ink-600 rounded-md text-center font-mono text-xs text-paper-dim">
-            Interactive visual demos are paused. Click &ldquo;Demos Hidden&rdquo; above to re-enable them anytime.
+            An optional hands-on companion to the case studies. Open the demos to experiment with braking parameters and CAN bus defense.
           </div>
         )}
       </div>

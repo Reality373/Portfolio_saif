@@ -137,13 +137,6 @@ const FRONT = { x: 0, y: 0, rotate: 0, scale: 1 };
 export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
   const [active, setActive] = useState(0);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const fraction = (e.clientX - rect.left) / rect.width;
-    setActive(Math.min(items.length - 1, Math.floor(fraction * items.length)));
-  };
-
   const handleTap = () => {
     setActive((prev) => (prev + 1) % items.length);
   };
@@ -151,8 +144,6 @@ export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
   return (
     <div
       className="relative w-full max-w-[280px] mx-auto aspect-[3/4] overflow-hidden rounded-xl border border-ink-600 shadow-xl cursor-pointer select-none"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setActive(0)}
       onClick={handleTap}
       role="button"
       tabIndex={0}
@@ -163,7 +154,7 @@ export default function ProjectShowcase({ items }: ProjectShowcaseProps) {
           handleTap();
         }
       }}
-      title="Hover or Tap to cycle preview"
+      title="Click, tap, or press Enter to cycle preview"
     >
       {items.map((item, index) => {
         const isActive = active === index;
