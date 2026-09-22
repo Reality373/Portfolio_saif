@@ -9,7 +9,7 @@ import CommandPalette from '@/components/CommandPalette';
 
 export default function Home() {
   return (
-    <main className="bg-ink-950 min-h-screen relative">
+    <main className="fieldbook-page bg-ink-950 min-h-screen relative">
       <a className="studio-skip" href="#projects">Skip to selected work</a>
       <div className="studio-navigation"><Header /></div>
       <StudioHero />

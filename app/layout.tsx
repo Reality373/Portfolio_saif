@@ -3,6 +3,7 @@ import { Syne, Manrope, JetBrains_Mono } from 'next/font/google';
 import './styles/globals.css';
 import './styles/animations.css';
 import './styles/studio.css';
+import './styles/fieldbook.css';
 import MotionProvider from '@/components/MotionProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { HUDProvider } from '@/components/HUDProvider';

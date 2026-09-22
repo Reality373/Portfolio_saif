@@ -1,43 +1,25 @@
 import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
 import { SITE } from '@/lib/constants';
-
-const CONTENTS = [
-  { title: 'Protecting the vehicle network', project: 'CAN Firewall', href: '#project-can-firewall' },
-  { title: 'A toolkit for the field', project: 'FiberOpticCalc', href: '#project-fiberopticcalc' },
-  { title: 'From perception to motion', project: 'Abhyuday Racing', href: '#project-abhyuday-dbw' },
-  { title: 'Finding what you remember', project: 'CYO Image Search', href: '#project-cyo-image-search' },
-];
+import CoverExhibit from './CoverExhibit';
 
 export default function StudioHero() {
   return (
-    <section id="intro" className="editorial-hero" aria-labelledby="intro-heading">
+    <section id="intro" className="folio-cover" aria-labelledby="intro-heading">
       <div className="studio-shell">
-        <div className="studio-hero-meta studio-kicker">
-          <span>{SITE.name}</span>
-          <span>Software &amp; embedded systems / Selected work</span>
-        </div>
-        <h1 id="intro-heading" className="editorial-headline">
-          Engineering,<br /><span className="studio-serif">with intent.</span>
-        </h1>
-        <div className="editorial-introduction">
-          <p className="studio-kicker editorial-byline">The portfolio of<br />Saif Shikalgar</p>
-          <div>
-            <p className="editorial-deck">I build software that reaches beyond the screen — into vehicles, fieldwork, and the way we find information.</p>
-            <p className="editorial-bio">From bare-metal firmware to a published Android app, my work connects careful engineering with things people can actually use. These are the projects, decisions, and lessons along the way.</p>
-            <div className="studio-hero-actions">
-              <a href="#projects" className="studio-text-link">Read selected work <FiArrowDown aria-hidden="true" /></a>
-              <a href={`mailto:${SITE.email}`} className="studio-text-link">Get in touch <FiArrowUpRight aria-hidden="true" /></a>
-            </div>
+        <div className="folio-edition"><span>FIELD / WORK</span><span>A collection of builds &amp; the thinking behind them</span><span>VOL. 01 — 2026</span></div>
+        <div className="folio-cover-grid">
+          <div className="folio-cover-copy">
+            <p className="folio-eyebrow">Software &amp; embedded systems engineer</p>
+            <h1 id="intro-heading"><span>Saif</span><span>Shikalgar<span className="folio-dot">.</span></span></h1>
+            <div className="folio-caption-rule"><span>01—04</span><span>From the screen<br />to the physical world.</span></div>
+            <p className="folio-cover-intro">Vehicle networks. Tools for the field. Local AI. I build across the places where software meets the real world.</p>
+            <p className="folio-cover-note">This is my working collection: the systems I’ve shipped, the constraints I worked through, and what I learned along the way.</p>
+            <div className="folio-cover-links"><a href="#projects">Open the fieldbook <FiArrowDown aria-hidden="true" /></a><a href={`mailto:${SITE.email}`}>Say hello <FiArrowUpRight aria-hidden="true" /></a></div>
+            <div className="folio-margin-note"><span aria-hidden="true">↳</span><p>Start with an object.<br />Follow it into the engineering.</p></div>
           </div>
+          <CoverExhibit />
         </div>
-        <nav className="editorial-contents" aria-label="Selected project index">
-          {CONTENTS.map((item, index) => (
-            <a key={item.href} href={item.href}>
-              <span className="studio-kicker">0{index + 1} / {item.project}</span>
-              <span>{item.title}<FiArrowUpRight aria-hidden="true" /></span>
-            </a>
-          ))}
-        </nav>
+        <div className="folio-cover-footer"><span>FIRMWARE / MOBILE / ROBOTICS / AI</span><span>Selected work, documented below <FiArrowDown aria-hidden="true" /></span></div>
       </div>
     </section>
   );
