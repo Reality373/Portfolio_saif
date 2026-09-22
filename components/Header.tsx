@@ -10,10 +10,10 @@ import ResumeDropdown from './ResumeDropdown';
 import { FaBars, FaTimes, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
 const NAV_LINKS = [
-  { href: '#skills', label: 'Skills', index: '01' },
-  { href: '#stories', label: 'Stories', index: '02' },
-  { href: '#demos', label: 'Demos', index: '03' },
-  { href: '#projects', label: 'Projects', index: '04' },
+  { href: '#projects', label: 'Work', index: '01' },
+  { href: '#demos', label: 'Playground', index: '02' },
+  { href: '#skills', label: 'Toolkit', index: '03' },
+  { href: '#stories', label: 'Notes', index: '04' },
   { href: '#contact', label: 'Contact', index: '05' },
 ];
 
@@ -50,7 +50,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-6">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -103,7 +103,7 @@ export default function Header() {
         </nav>
 
         {/* Mobile controls */}
-        <div className="md:hidden flex items-center gap-2.5 z-20">
+        <div className="lg:hidden flex items-center gap-2.5 z-20">
           <GitHubHoverPreview placement="bottom">
             <button
               type="button"
@@ -137,6 +137,7 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-sm border border-ink-600 bg-ink-900/80 text-paper hover:text-amber transition-colors ml-1"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <FaTimes size={14} /> : <FaBars size={14} />}
           </button>
@@ -151,7 +152,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden border-b border-ink-600 bg-ink-950/98 backdrop-blur-xl overflow-hidden px-6 pb-6 pt-2"
+            className="lg:hidden border-b border-ink-600 bg-ink-950/98 backdrop-blur-xl overflow-hidden px-6 pb-6 pt-2"
           >
             <div className="flex flex-col space-y-3 pt-2">
               {NAV_LINKS.map((link) => (

@@ -162,7 +162,7 @@ button, summary { cursor: pointer; }
 .studio-more-heading h3 span, .studio-more-heading > span { color: rgb(var(--color-paper-dim)); }
 .studio-more-heading > span { font-size: 9px; }
 .studio-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.studio-more-grid > div > div { height: 100%; }
+.studio-more-grid > div > .group { height: 100%; }
 .studio-utilities { margin-top: 30px; }
 .studio-utilities > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-block: 30px; }
 .studio-utilities h4 { font-size: 14px; margin-bottom: 8px; }
@@ -214,4 +214,21 @@ button, summary { cursor: pointer; }
   .studio-more-heading { align-items: start; }
   .studio-more-heading h3 { font-size: 21px; }
   .studio-more-heading > span { display: none; }
+}
+
+
+.studio-skill-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 25px; background: rgb(var(--color-ink-900)); border: 1px solid var(--studio-rule); border-radius: 5px; overflow: hidden; transition: border-color .25s; }
+.studio-skill-card:hover { border-color: rgb(var(--color-paper-dim)); }
+.studio-skill-spotlight { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(var(--color-amber) / .07), transparent 80%); transition: opacity .3s; }
+.studio-skill-card:hover .studio-skill-spotlight { opacity: 1; }
+.studio-contact { padding-block: 100px 35px; border-top: 1px solid var(--studio-rule); background: rgb(var(--color-ink-800)); }
+.studio-contact-title { font-family: var(--font-display), sans-serif; font-weight: 500; font-size: clamp(38px, 6vw, 78px); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 22px; }
+.studio-contact-copy { font-size: 14px; line-height: 1.9; color: rgb(var(--color-paper-muted)); max-width: 440px; margin-bottom: 25px; }
+@media (max-width: 640px) {
+  .studio-contact { padding-top: 64px; }
+  .studio-contact a[href^="mailto:"] { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .system-signal { animation: none !important; }
+  .featured-phone, .featured-visual-app:hover .featured-phone, .featured-visual-app:focus-within .featured-phone, .featured-project:hover .project-artwork svg, .studio-button:hover svg, .studio-scroll-cue:hover svg { transform: none; }
 }

@@ -24,7 +24,6 @@ import {
   FaChevronDown,
   FaChevronUp,
 } from 'react-icons/fa';
-import ScrambleText from './ScrambleText';
 
 interface DomainCategory {
   id: string;
@@ -253,18 +252,17 @@ export default function StoriesSection() {
           className="mb-8 sm:mb-12"
         >
           <div className="flex items-center gap-2 mb-3">
-            <p className="font-mono text-sm text-amber">02 · Stories &amp; Field Notes</p>
-            <span className="w-1.5 h-1.5 rounded-full bg-amber" />
-            <span className="font-mono text-xs text-paper-dim">Forensic Engineering Logs &amp; Field Lessons</span>
+            <p className="studio-kicker text-amber">04 / Field notes</p>
+
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
             <div>
-              <h2 className="font-display font-semibold text-2xl sm:text-4xl text-paper mb-2 sm:mb-3">
-                <ScrambleText text="Experience from the trenches" />
+              <h2 className="studio-section-title mb-5">
+                The messy part.<br /><span className="studio-serif">The good lessons.</span>
               </h2>
               <p className="text-paper-muted font-mono text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Raw technical breakthroughs, midnight hardware bring-up crisis migrations, microsecond assembly optimizations, and 44 production field stories across 6 specialized engineering domains.
+                Hardware that refused to cooperate. Optimizations that finally clicked. Notes on the experiments, wrong turns, and breakthroughs behind the finished work.
               </p>
             </div>
 

@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   FaMicrochip,
@@ -12,7 +11,6 @@ import {
 } from 'react-icons/fa';
 import { staggerContainer, fadeInUp } from '@/lib/animations';
 import { SKILLS, SkillCategory } from '@/lib/constants';
-import ScrambleText from './ScrambleText';
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
   'Embedded Firmware & Hardware': FaMicrochip,
@@ -25,38 +23,23 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
 
 function SkillCard({ group, index }: { group: SkillCategory; index: number }) {
   const Icon = CATEGORY_ICONS[group.category] || FaMicrochip;
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
   };
 
   return (
     <motion.div
       variants={fadeInUp}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative bg-ink-900/80 hover:bg-ink-900 border border-ink-600 hover:border-amber/60 rounded-lg p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-[0_0_25px_rgba(255,107,53,0.15)]"
+      className="studio-skill-card group"
     >
-      {/* Interactive Cursor Spotlight Glow */}
-      <div
-        className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{
-          background: isHovered
-            ? `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255,107,53,0.12), transparent 80%)`
-            : 'none',
-        }}
-      />
+      <div className="studio-skill-spotlight" aria-hidden="true" />
 
       {/* Top Bar: Icon + Category + Badge */}
       <div className="relative z-10">
-        <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-md bg-ink-800/90 border border-ink-600 flex items-center justify-center text-amber group-hover:text-trace group-hover:border-amber/50 transition-colors shadow-inner">
               <Icon size={18} />
@@ -65,7 +48,7 @@ function SkillCard({ group, index }: { group: SkillCategory; index: number }) {
               <span className="font-mono text-[10px] text-paper-dim uppercase tracking-wider block">
                 Pillar 0{index + 1}
               </span>
-              <h3 className="font-display font-semibold text-base sm:text-lg text-paper group-hover:text-white transition-colors">
+              <h3 className="font-display font-semibold text-base sm:text-lg text-paper group-hover:text-amber transition-colors">
                 {group.category}
               </h3>
             </div>
@@ -108,13 +91,13 @@ export default function SkillsSection() {
           viewport={{ once: true }}
           className="mb-14"
         >
-          <p className="font-mono text-sm text-amber mb-3">01 · Stack</p>
+          <p className="studio-kicker text-amber mb-5">03 / The toolkit</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-paper">
-              <ScrambleText text="Skills & Core Technologies" />
+            <h2 className="studio-section-title">
+              From interface<br />to <span className="studio-serif">silicon.</span>
             </h2>
             <p className="font-mono text-xs sm:text-sm text-paper-muted">
-              6 Core Engineering Pillars · Full-Stack to Bare-Metal
+              Six disciplines. One connected way of thinking.
             </p>
           </div>
         </motion.div>

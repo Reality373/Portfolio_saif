@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CarAEBSimulator from './CarAEBSimulator';
 import CanFirewallVisualizer from './CanFirewallVisualizer';
-import ScrambleText from './ScrambleText';
 import { FaCarSide, FaShieldAlt, FaEye, FaEyeSlash } from 'react-icons/fa';
 
 export default function InteractiveDemos() {
@@ -18,16 +17,15 @@ export default function InteractiveDemos() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <p className="font-mono text-sm text-amber">03 · Interactive Demos</p>
-              <span className="w-1.5 h-1.5 rounded-full bg-amber" />
-              <span className="font-mono text-xs text-paper-dim">Hands-On Engineering Visualizers</span>
+              <p className="studio-kicker text-amber">02 / The playground</p>
+
             </div>
 
-            <h2 className="font-display font-semibold text-3xl sm:text-4xl text-paper mb-3">
-              <ScrambleText text="Test the systems live" />
+            <h2 className="studio-section-title mb-5">
+              Less reading.<br /><span className="studio-serif">More tinkering.</span>
             </h2>
             <p className="text-paper-muted font-mono text-sm max-w-2xl leading-relaxed">
-              Interactive 2D visualizers illustrating real-world autonomous emergency braking and embedded automotive intrusion defense.
+              Change a parameter. Watch the response. Explore autonomous braking and CAN intrusion defense through interactive simulations.
             </p>
           </div>
 
@@ -37,6 +35,7 @@ export default function InteractiveDemos() {
               type="button"
               onClick={() => setIsVisible(!isVisible)}
               className="font-mono text-xs px-3.5 py-1.5 rounded-sm border border-ink-600 bg-ink-900 text-paper-muted hover:text-paper hover:border-amber transition-colors flex items-center gap-2 cursor-pointer"
+              aria-expanded={isVisible}
               title="Toggle interactive demo visibility"
             >
               {isVisible ? <FaEye className="text-trace" /> : <FaEyeSlash className="text-paper-dim" />}
@@ -52,6 +51,7 @@ export default function InteractiveDemos() {
               <button
                 type="button"
                 onClick={() => setActiveTab('AEB')}
+                aria-pressed={activeTab === 'AEB'}
                 className={`font-mono text-xs px-4 py-2 rounded-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'AEB'
                     ? 'bg-amber text-white dark:text-ink-950 font-semibold shadow-md'
@@ -65,6 +65,7 @@ export default function InteractiveDemos() {
               <button
                 type="button"
                 onClick={() => setActiveTab('FIREWALL')}
+                aria-pressed={activeTab === 'FIREWALL'}
                 className={`font-mono text-xs px-4 py-2 rounded-sm transition-all flex items-center gap-2 cursor-pointer ${
                   activeTab === 'FIREWALL'
                     ? 'bg-trace text-ink-950 font-semibold shadow-md'
