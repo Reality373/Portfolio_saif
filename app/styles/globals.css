@@ -5,28 +5,28 @@
 @layer base {
   :root {
     /* Light Mode */
-    --color-ink-950: 248 250 252;
-    --color-ink-900: 255 255 255;
-    --color-ink-800: 241 245 249;
-    --color-ink-700: 226 232 240;
-    --color-ink-600: 203 213 225;
-    --color-ink-500: 148 163 184;
+    --color-ink-950: 246 244 238;
+    --color-ink-900: 253 252 248;
+    --color-ink-800: 239 236 228;
+    --color-ink-700: 227 224 215;
+    --color-ink-600: 209 206 196;
+    --color-ink-500: 153 150 141;
 
-    --color-paper: 15 23 42;
-    --color-paper-muted: 71 85 105;
-    --color-paper-dim: 100 116 139;
+    --color-paper: 35 37 33;
+    --color-paper-muted: 87 90 80;
+    --color-paper-dim: 103 107 96;
 
-    --color-amber: 224 83 24;
-    --color-amber-dim: 194 65 12;
-    --color-amber-soft: 224 83 24;
+    --color-amber: 181 56 27;
+    --color-amber-dim: 153 43 19;
+    --color-amber-soft: 181 56 27;
 
-    --color-trace: 2 132 199;
-    --color-trace-dim: 3 105 161;
-    --color-trace-soft: 2 132 199;
+    --color-trace: 33 105 91;
+    --color-trace-dim: 25 87 75;
+    --color-trace-soft: 33 105 91;
 
     --grid-line-color: rgba(2, 132, 199, 0.07);
     --spotlight-color: rgba(224, 83, 24, 0.08);
-    --header-bg: rgba(248, 250, 252, 0.88);
+    --header-bg: rgba(246, 244, 238, 0.92);
     --scrollbar-track: #f1f5f9;
     --scrollbar-thumb: #cbd5e1;
     --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
@@ -34,28 +34,28 @@
 
   .dark {
     /* Dark Mode */
-    --color-ink-950: 10 10 15;
-    --color-ink-900: 16 16 21;
-    --color-ink-800: 19 19 24;
-    --color-ink-700: 27 27 34;
-    --color-ink-600: 38 38 46;
-    --color-ink-500: 58 58 69;
+    --color-ink-950: 24 26 23;
+    --color-ink-900: 30 33 29;
+    --color-ink-800: 36 39 34;
+    --color-ink-700: 45 49 43;
+    --color-ink-600: 62 66 57;
+    --color-ink-500: 87 92 80;
 
-    --color-paper: 242 242 242;
-    --color-paper-muted: 138 138 150;
-    --color-paper-dim: 92 92 104;
+    --color-paper: 242 241 232;
+    --color-paper-muted: 178 184 166;
+    --color-paper-dim: 145 154 133;
 
-    --color-amber: 255 107 53;
-    --color-amber-dim: 204 85 41;
-    --color-amber-soft: 255 107 53;
+    --color-amber: 255 124 85;
+    --color-amber-dim: 233 100 63;
+    --color-amber-soft: 255 124 85;
 
-    --color-trace: 76 201 240;
-    --color-trace-dim: 58 160 192;
-    --color-trace-soft: 76 201 240;
+    --color-trace: 160 201 175;
+    --color-trace-dim: 119 170 138;
+    --color-trace-soft: 160 201 175;
 
     --grid-line-color: rgba(76, 201, 240, 0.06);
     --spotlight-color: rgba(255, 107, 53, 0.08);
-    --header-bg: rgba(10, 10, 15, 0.85);
+    --header-bg: rgba(24, 26, 23, 0.92);
     --scrollbar-track: #0a0a0f;
     --scrollbar-thumb: #26262e;
     --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
