@@ -29,3 +29,13 @@ An independent engineer’s studio: expressive typography, carefully spaced proj
 ## Validation and branch policy
 
 Work on `redesign/engineering-studio` in focused commits. Leave the branch unmerged. Preserve pre-existing uncommitted changes and stage redesign files explicitly. Run ESLint and a production build; check responsive layouts, keyboard operation, theme contrast, and reduced motion in a browser when one is available. Project metrics remain sourced from existing repository data.
+
+## First-pass verification
+
+- `npm run lint`: passed without warnings.
+- `npm run build`: passed, including TypeScript validation and static page generation. Font downloads required network access.
+- Production HTTP checks: homepage returned 200; one main heading; 13 unique element IDs; all 10 rendered section links resolved; all four flagship projects present.
+- All 12 public resume PDFs returned valid PDF responses.
+- Preview: `npm start -- --hostname 127.0.0.1 --port 3210`.
+- Checks ran against the working tree, including the contributor’s pre-existing changes. Those changes remain uncommitted; only redesign changes were staged.
+- Browser automation was unavailable. Desktop/mobile screenshots, touch interactions, keyboard flows, and visual theme/reduced-motion checks still need browser review. Responsive CSS, native disclosure controls, keyboard preview handling, and reduced-motion settings are implemented; they have not been visually verified.
