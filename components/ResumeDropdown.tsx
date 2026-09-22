@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaDownload,
@@ -75,6 +75,20 @@ export default function ResumeDropdown({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', dismiss);
+    return () => window.removeEventListener('keydown', dismiss);
+  }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -88,8 +102,12 @@ export default function ResumeDropdown({
 
   if (mobile) {
     return (
-      <div className="w-full">
+      <div className="w-full" ref={dropdownRef}>
         <button
+          type="button"
+          ref={triggerRef}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? panelId : undefined}
           onClick={() => setIsOpen(!isOpen)}
           className="w-full text-center font-mono text-sm py-2.5 px-4 border border-amber/60 bg-amber text-white dark:text-ink-950 font-semibold rounded-sm flex items-center justify-center gap-2 shadow-md"
         >
@@ -102,7 +120,7 @@ export default function ResumeDropdown({
         </button>
 
         {isOpen && (
-          <div className="mt-2 flex flex-col gap-1.5 bg-ink-900/90 border border-ink-600 rounded-sm p-2">
+          <div id={panelId} className="mt-2 flex flex-col gap-1.5 bg-ink-900 border border-ink-600 rounded-sm p-2">
             {TAILORED_RESUMES.map((item) => {
               const Icon = item.icon;
               return (
@@ -136,8 +154,11 @@ export default function ResumeDropdown({
   return (
     <div className={`relative inline-block ${className}`} ref={dropdownRef}>
       <button
+          type="button"
+          ref={triggerRef}
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? panelId : undefined}
         onClick={() => setIsOpen(!isOpen)}
-        onMouseEnter={() => setIsOpen(true)}
         className="text-sm font-mono px-3.5 py-1.5 border border-ink-600 text-paper hover:border-amber hover:text-amber transition-colors rounded-sm bg-ink-900/40 flex items-center gap-1.5"
       >
         <span>Resume</span>
@@ -150,21 +171,21 @@ export default function ResumeDropdown({
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id={panelId}
             initial={{ opacity: 0, y: 6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            onMouseLeave={() => setIsOpen(false)}
-            className="absolute right-0 top-full mt-2 w-80 bg-ink-950/98 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-2.5 z-50 select-none"
+            className="absolute right-0 top-full mt-2 w-80 bg-ink-950 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-2.5 z-50 select-none"
           >
             <div className="px-2 py-1.5 border-b border-ink-600 mb-1 flex items-center justify-between">
               <span className="font-mono text-[10px] text-paper-dim uppercase tracking-wider font-semibold">
                 Tailored Domain Resumes
               </span>
-              <span className="font-mono text-[9px] text-amber">LaTeX Compiled</span>
+              <span className="font-mono text-[9px] text-amber">Choose a domain</span>
             </div>
 
-            <div className="flex flex-col gap-1 max-h-96 overflow-y-auto pr-0.5">
+            <div className="flex flex-col gap-1 max-h-[min(24rem,calc(100dvh-9rem))] overflow-y-auto pr-0.5">
               {TAILORED_RESUMES.map((item, idx) => {
                 const Icon = item.icon;
                 return (

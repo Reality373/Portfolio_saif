@@ -101,7 +101,7 @@ export default function GitHubHoverPreview({
 
   // The Card Content Component (Rendered instantaneously from cache)
   const cardContent = (
-    <div className="bg-ink-950/98 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-4 w-full max-w-[360px] sm:max-w-[390px] select-none text-left">
+    <div className="bg-ink-950 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-4 w-full max-w-[360px] sm:max-w-[390px] select-none text-left">
       {/* Header: Real Avatar & Live profile link */}
       <div className="flex items-center justify-between pb-3 border-b border-ink-600 h-11">
         <div className="flex items-center gap-2.5">

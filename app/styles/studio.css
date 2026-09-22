@@ -35,7 +35,7 @@ button, summary { cursor: pointer; }
 .studio-serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-style: italic; color: rgb(var(--color-amber)); letter-spacing: -.065em; }
 .studio-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin-top: 24px; }
 .editorial-hero { padding-top: 125px; }
-.editorial-headline { font-family: var(--font-display), sans-serif; font-size: clamp(48px, 9.5vw, 128px); line-height: 1.04; letter-spacing: -.065em; font-weight: 500; margin-block: 62px 58px; }
+.editorial-headline { font-family: var(--font-display), sans-serif; font-size: clamp(42px, 8vw, 106px); line-height: 1.2; padding-bottom: .12em; overflow: visible; letter-spacing: -.065em; font-weight: 500; margin-block: 62px 58px; }
 .editorial-headline .studio-serif { font-size: 1.12em; }
 .editorial-introduction { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; margin-bottom: 62px; }
 .editorial-byline { color: rgb(var(--color-paper-dim)); font-size: 10px; line-height: 2; padding-top: 8px; }
@@ -80,7 +80,7 @@ button, summary { cursor: pointer; }
 
 
 /* Retain the existing navigation actions and their state. */
-.studio-navigation > header { background: var(--header-bg); box-shadow: none; padding-block: 0; }
+.studio-navigation > header { background: rgb(var(--color-ink-950)); box-shadow: none; padding-block: 0; }
 .studio-navigation > header > div:first-child { min-height: 82px; }
 .studio-navigation nav { gap: 15px; }
 .studio-navigation nav > a { font-family: var(--font-sans), sans-serif; font-size: 12px; }

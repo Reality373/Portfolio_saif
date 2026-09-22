@@ -152,7 +152,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden border-b border-ink-600 bg-ink-950/98 backdrop-blur-xl overflow-hidden px-6 pb-6 pt-2"
+            className="lg:hidden border-b border-ink-600 bg-ink-950 max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pb-6 pt-2"
           >
             <div className="flex flex-col space-y-3 pt-2">
               {NAV_LINKS.map((link) => (
