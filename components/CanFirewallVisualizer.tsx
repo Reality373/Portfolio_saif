@@ -25,204 +25,186 @@ export type AttackScenario =
   | 'NORMAL_TELEMETRY'
   | 'SPOOF_RPM'
   | 'FUZZ_ATTACK'
-  | 'DOS_FLOOD'
+  | 'EARLY_REPLAY'
   | 'DIRECTION_VIOLATION';
+
+type CheckKey = 'ALLOWLIST' | 'DIRECTION' | 'DLC' | 'MASK' | 'TIMING';
+
+// Order matches the checks in the firmware's Gate 1.
+const GATE1_CHECKS: { key: CheckKey; label: string; question: string; fail: string }[] = [
+  {
+    key: 'ALLOWLIST',
+    label: 'ID Allowlist',
+    question: 'Is this identifier in the commissioned table?',
+    fail: 'UNKNOWN ID',
+  },
+  {
+    key: 'DIRECTION',
+    label: 'Direction Policy',
+    question: 'May this identifier travel from this side?',
+    fail: 'WRONG DIRECTION',
+  },
+  {
+    key: 'DLC',
+    label: 'Data Length',
+    question: 'Does the DLC match the policy entry?',
+    fail: 'DLC MISMATCH',
+  },
+  {
+    key: 'MASK',
+    label: 'Invariant Bit Mask',
+    question: 'Do the bits that never vary in benign traffic still match? (2+ differences drop)',
+    fail: 'MASK VIOLATION',
+  },
+  {
+    key: 'TIMING',
+    label: 'Rate Conformance',
+    question: 'Does the arrival time fit the GCRA schedule and its early-arrival floor?',
+    fail: 'TOO EARLY',
+  },
+];
+
+const GATE2_STEP = GATE1_CHECKS.length + 1;
+const FORWARD_STEP = GATE1_CHECKS.length + 2;
 
 interface ScenarioConfig {
   id: AttackScenario;
   title: string;
-  badge: string;
   frameId: string;
   payload: string;
   sourceNode: string;
   sourceType: 'TRUSTED' | 'COMPROMISED';
   sourceDesc: string;
-  gate1: {
-    passed: boolean;
-    reason: string;
-    idMatch: boolean;
-    directionMatch: boolean;
-    dlcMatch: boolean;
-    rateLimitMatch: boolean;
-  };
-  gate2: {
-    evaluated: boolean;
-    passed: boolean;
-    distance: number;
-    threshold: number;
-    reason: string;
-  };
-  treeStopNode: 'DIRECTION_FAIL' | 'ID_FAIL' | 'JITTER_FAIL' | 'GATE2_FAIL' | 'FORWARD_PASS';
-  activeStepIndex: number; // 0=Ingress, 1=Direction, 2=Whitelist, 3=RateLimit, 4=Gate2, 5=Forwarded
-  latency: string;
-  finalDecision: 'PASSED' | 'BLOCKED';
+  failedCheck: CheckKey | null;
+  reason: string;
+  cost: string;
   actionSummary: string;
 }
 
 const SCENARIOS: Record<AttackScenario, ScenarioConfig> = {
   NORMAL_TELEMETRY: {
     id: 'NORMAL_TELEMETRY',
-    title: 'Valid Wheel Speed Telemetry',
-    badge: 'Legitimate Frame',
-    frameId: '0x200',
-    payload: '3F 01 40 01 00 00 00 00',
-    sourceNode: 'Sensor Hub ECU',
+    title: 'Benign Periodic Frame',
+    frameId: '0x329',
+    payload: '40 A1 7F 14 11 20 00 14',
+    sourceNode: 'Expected ECU',
     sourceType: 'TRUSTED',
-    sourceDesc: 'Internal Authenticated Powertrain Bus',
-    gate1: {
-      passed: true,
-      reason: 'ID in whitelist, correct internal ingress interface, DLC=8 valid.',
-      idMatch: true,
-      directionMatch: true,
-      dlcMatch: true,
-      rateLimitMatch: true,
-    },
-    gate2: {
-      evaluated: true,
-      passed: true,
-      distance: 1.14,
-      threshold: 4.2,
-      reason: 'Mahalanobis distance DM=1.14 ≤ 4.2. Statistical distribution nominal.',
-    },
-    treeStopNode: 'FORWARD_PASS',
-    activeStepIndex: 5,
-    latency: '0.82 µs',
-    finalDecision: 'PASSED',
-    actionSummary: 'Forwarded to Engine/Brake ECUs without jitter.',
+    sourceDesc: 'Commissioned identifier at its normal period',
+    failedCheck: null,
+    reason: 'All five Gate 1 checks pass.',
+    cost: '1.75 µs full Gate 1 check (315 cycles, boot loop)',
+    actionSummary: 'Forwarded to the protected bus.',
   },
   SPOOF_RPM: {
     id: 'SPOOF_RPM',
-    title: 'RPM Spoofing (Gate 2 Anomaly)',
-    badge: 'Crafted Anomaly',
-    frameId: '0x0C4',
+    title: 'RPM Spoofing (Payload Mask)',
+    frameId: '0x316',
     payload: 'FF FF 21 00 00 00 00 00',
     sourceNode: 'Compromised OBD-II Port',
     sourceType: 'COMPROMISED',
-    sourceDesc: 'Rogue Dongle Mimicking Engine Broadcast',
-    gate1: {
-      passed: true,
-      reason: 'ID 0x0C4 is allowed, DLC=8 matches.',
-      idMatch: true,
-      directionMatch: true,
-      dlcMatch: true,
-      rateLimitMatch: true,
-    },
-    gate2: {
-      evaluated: true,
-      passed: false,
-      distance: 14.82,
-      threshold: 4.2,
-      reason: 'DM=14.82 > 4.2! Covariance matrix variance anomaly detected in payload distribution.',
-    },
-    treeStopNode: 'GATE2_FAIL',
-    activeStepIndex: 4,
-    latency: '5.92 µs',
-    finalDecision: 'BLOCKED',
-    actionSummary: 'Gate 2 Intercepted: Injected RPM spike deflected. Engine bus safe!',
+    sourceDesc: 'Injected frames reusing a legitimate identifier',
+    failedCheck: 'MASK',
+    reason: 'The identifier is allowed, but two or more invariant payload bits disagree.',
+    cost: 'Gate 1 live maximum 9.1 µs',
+    actionSummary: 'Dropped by Gate 1, so Gate 2 never scores it.',
   },
   FUZZ_ATTACK: {
     id: 'FUZZ_ATTACK',
-    title: 'Diagnostic Fuzzing (Gate 1 Block)',
-    badge: 'Malformed ID',
+    title: 'Fuzzed Identifier (Allowlist)',
     frameId: '0x7DF',
     payload: 'AA BB CC DD EE',
     sourceNode: 'Rogue Diagnostic Fuzzer',
     sourceType: 'COMPROMISED',
-    sourceDesc: 'External Attack Hardware Sweeping IDs',
-    gate1: {
-      passed: false,
-      reason: 'ID 0x7DF not on powertrain whitelist; DLC=5 mismatch (expected 8).',
-      idMatch: false,
-      directionMatch: true,
-      dlcMatch: false,
-      rateLimitMatch: true,
-    },
-    gate2: {
-      evaluated: false,
-      passed: false,
-      distance: 0,
-      threshold: 4.2,
-      reason: 'Skipped (Fast drop at Gate 1 static policy).',
-    },
-    treeStopNode: 'ID_FAIL',
-    activeStepIndex: 2,
-    latency: '0.45 µs',
-    finalDecision: 'BLOCKED',
-    actionSummary: 'Gate 1 Fast Drop: Unauthorized diagnostic frame discarded in 0.45µs.',
+    sourceDesc: 'External hardware sweeping identifiers',
+    failedCheck: 'ALLOWLIST',
+    reason: '0x7DF is not in the commissioned table, so no further check runs.',
+    cost: '0.39 µs allowlist miss (71 cycles, boot loop)',
+    actionSummary: 'Unknown identifier discarded at the first lookup.',
   },
-  DOS_FLOOD: {
-    id: 'DOS_FLOOD',
-    title: 'High-Rate DoS Bus Flooding',
-    badge: 'Jitter/Flood Attack',
-    frameId: '0x000',
-    payload: '00 00 00 00 00 00 00 00',
-    sourceNode: 'Compromised Node (DoS)',
+  EARLY_REPLAY: {
+    id: 'EARLY_REPLAY',
+    title: 'Early Replay (Timing)',
+    frameId: '0x329',
+    payload: '40 A1 7F 14 11 20 00 14',
+    sourceNode: 'Compromised Node',
     sourceType: 'COMPROMISED',
-    sourceDesc: 'Bus Arbitration Contention Generator',
-    gate1: {
-      passed: false,
-      reason: 'Timer window violated: Frame interval Δt=42µs < Min 500µs limit.',
-      idMatch: true,
-      directionMatch: true,
-      dlcMatch: true,
-      rateLimitMatch: false,
-    },
-    gate2: {
-      evaluated: false,
-      passed: false,
-      distance: 0,
-      threshold: 4.2,
-      reason: 'Skipped (Rate limiter triggered at Gate 1).',
-    },
-    treeStopNode: 'JITTER_FAIL',
-    activeStepIndex: 3,
-    latency: '0.38 µs',
-    finalDecision: 'BLOCKED',
-    actionSummary: 'Gate 1 Rate Limiter: DoS burst dropped, preserving bus bandwidth.',
+    sourceDesc: 'Valid-looking frame replayed 1 ms after the last one',
+    failedCheck: 'TIMING',
+    reason: 'A 1 ms gap is under the early-arrival floor of about 3.7 ms for this 10 ms identifier.',
+    cost: 'Gate 1 live maximum 9.1 µs',
+    actionSummary: 'Dropped on timing. A sustained flood raises a rate alarm and switches to a repeated-payload check.',
   },
   DIRECTION_VIOLATION: {
     id: 'DIRECTION_VIOLATION',
-    title: 'Steer Hijack over Infotainment',
-    badge: 'Direction Violation',
-    frameId: '0x180',
-    payload: '02 FC 00 14 00 00 00 00',
+    title: 'Wrong-Side Diagnostic Reply (Test Policy)',
+    frameId: '0x3A0',
+    payload: '03 7F 22 31 00 00 00 00',
     sourceNode: 'Compromised Gateway',
     sourceType: 'COMPROMISED',
-    sourceDesc: 'Infotainment Bridge Ingress Injected',
-    gate1: {
-      passed: false,
-      reason: 'Directional Policy Violation: 0x180 (Steering) only permitted from DBW Controller.',
-      idMatch: true,
-      directionMatch: false,
-      dlcMatch: true,
-      rateLimitMatch: true,
-    },
-    gate2: {
-      evaluated: false,
-      passed: false,
-      distance: 0,
-      threshold: 4.2,
-      reason: 'Skipped (Blocked at Gate 1 directional barrier).',
-    },
-    treeStopNode: 'DIRECTION_FAIL',
-    activeStepIndex: 1,
-    latency: '0.52 µs',
-    finalDecision: 'BLOCKED',
-    actionSummary: 'Gate 1 Direction Filter: Prevented rogue steering override command.',
+    sourceDesc: 'Protected-side reply ID injected from the untrusted side',
+    failedCheck: 'DIRECTION',
+    reason: 'The test policy only allows 0x3A0 from the protected side outwards.',
+    cost: 'Latency not measured',
+    actionSummary: 'Shows the direction rule. The replayed vehicle trace routes are all bidirectional; restrictions need a CAN matrix.',
   },
 };
+
+const SCENARIO_BUTTONS = [
+  {
+    id: 'NORMAL_TELEMETRY' as const,
+    label: 'Benign Frame',
+    badge: 'Forwarded',
+    note: '0x329 at its normal period passes every Gate 1 check.',
+    Icon: FaPlay,
+  },
+  {
+    id: 'SPOOF_RPM' as const,
+    label: 'RPM Spoofing',
+    badge: 'Payload Mask',
+    note: '0x316 is allowed, but the injected payload breaks invariant bits.',
+    Icon: FaSkull,
+  },
+  {
+    id: 'FUZZ_ATTACK' as const,
+    label: 'Identifier Fuzz',
+    badge: 'Allowlist',
+    note: '0x7DF is not a commissioned identifier.',
+    Icon: FaBug,
+  },
+  {
+    id: 'EARLY_REPLAY' as const,
+    label: 'Early Replay',
+    badge: 'Timing',
+    note: 'A copy of a valid frame arrives far ahead of schedule.',
+    Icon: FaExclamationTriangle,
+  },
+  {
+    id: 'DIRECTION_VIOLATION' as const,
+    label: 'Wrong-Side Diagnostic Reply',
+    badge: 'Test Policy',
+    note: '0x3A0 injected against its permitted direction.',
+    Icon: FaMicrochip,
+  },
+];
+
+const failIndex = (config: ScenarioConfig) =>
+  GATE1_CHECKS.findIndex((check) => check.key === config.failedCheck);
 
 export default function CanFirewallVisualizer() {
   const [selectedScenario, setSelectedScenario] = useState<AttackScenario>('NORMAL_TELEMETRY');
   const [activeTab, setActiveTab] = useState<'PIPELINE' | 'DECISION_TREE'>('PIPELINE');
-  const [stage, setStage] = useState<'IDLE' | 'TRANSMITTING' | 'GATE1' | 'GATE2' | 'DECIDED'>('IDLE');
+  const [stage, setStage] = useState<'IDLE' | 'TRANSMITTING' | 'GATE1' | 'DECIDED'>('IDLE');
   const [treeActiveStep, setTreeActiveStep] = useState<number>(0);
   const [engineRPM, setEngineRPM] = useState(2800);
-  const [stats, setStats] = useState({ passed: 142, blocked: 28 });
+  const [stats, setStats] = useState({ passed: 0, blocked: 0 });
   const [runId, setRunId] = useState(0);
   const timeoutRefs = useRef<NodeJS.Timeout[]>([]);
 
   const active = SCENARIOS[selectedScenario];
+  const passed = active.failedCheck === null;
+  const activeFailIndex = failIndex(active);
+  const visibleChecks = passed ? GATE1_CHECKS : GATE1_CHECKS.slice(0, activeFailIndex + 1);
+  const inspecting = stage === 'IDLE' || stage === 'TRANSMITTING';
 
   const clearAllTimeouts = () => {
     timeoutRefs.current.forEach((t) => clearTimeout(t));
@@ -242,8 +224,8 @@ export default function CanFirewallVisualizer() {
     setTreeActiveStep(0);
 
     // Tree step traversal animation
-    const stepDuration = 350;
-    const maxSteps = config.activeStepIndex;
+    const stepDuration = 250;
+    const maxSteps = config.failedCheck === null ? FORWARD_STEP : failIndex(config) + 1;
 
     for (let s = 1; s <= maxSteps; s++) {
       const ts = setTimeout(() => {
@@ -256,31 +238,18 @@ export default function CanFirewallVisualizer() {
     const t1 = setTimeout(() => {
       setStage('GATE1');
 
-      // Step 2: Gate 1 Inspection (0.6s)
+      // Step 2: Gate 1 inspection (0.9s)
       const t2 = setTimeout(() => {
-        if (!config.gate1.passed) {
-          // Blocked at Gate 1
-          setStage('DECIDED');
+        setStage('DECIDED');
+        if (config.failedCheck !== null) {
           setStats((prev) => ({ ...prev, blocked: prev.blocked + 1 }));
-        } else {
-          // Passed Gate 1, proceed to Gate 2
-          setStage('GATE2');
-
-          // Step 3: Gate 2 Mahalanobis Anomaly Inspection (0.7s)
-          const t3 = setTimeout(() => {
-            setStage('DECIDED');
-            if (config.finalDecision === 'PASSED') {
-              setEngineRPM(3200);
-              setStats((prev) => ({ ...prev, passed: prev.passed + 1 }));
-              const t4 = setTimeout(() => setEngineRPM(2800), 2500);
-              timeoutRefs.current.push(t4);
-            } else {
-              setStats((prev) => ({ ...prev, blocked: prev.blocked + 1 }));
-            }
-          }, 700);
-          timeoutRefs.current.push(t3);
+          return;
         }
-      }, 600);
+        setEngineRPM(3200);
+        setStats((prev) => ({ ...prev, passed: prev.passed + 1 }));
+        const t3 = setTimeout(() => setEngineRPM(2800), 2500);
+        timeoutRefs.current.push(t3);
+      }, 900);
       timeoutRefs.current.push(t2);
     }, 700);
     timeoutRefs.current.push(t1);
@@ -298,19 +267,19 @@ export default function CanFirewallVisualizer() {
       {/* Header & Specs */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="font-mono text-xs text-trace uppercase tracking-wider font-semibold">
-              STM32F446RE · Dual-Gate Real-Time IPS
+              STM32F446RE · Inline CAN Firewall
             </span>
             <span className="bg-trace/15 text-trace border border-trace/30 text-[9px] font-mono px-1.5 py-0.5 rounded-xs">
-              5.92 µs Latency
+              Gate 1 max observed 9.1 µs
             </span>
           </div>
           <h3 className="font-display font-semibold text-xl sm:text-2xl text-paper">
-            CAN Bus Hardware Firewall &amp; Decision Tree Engine
+            CAN Bus Hardware Firewall &amp; Decision Tree
           </h3>
-          <p className="text-paper-muted text-xs font-mono mt-0.5">
-            Simulate live automotive attacks and observe multi-stage Gate 1 &amp; Gate 2 hardware inspection paths.
+          <p className="text-paper-muted text-xs font-mono mt-0.5 max-w-xl">
+            Illustrative walkthrough with example payloads, not live hardware. Check order follows the firmware; timings are from the bench measurements.
           </p>
         </div>
 
@@ -353,12 +322,14 @@ export default function CanFirewallVisualizer() {
             </div>
           </div>
 
-          {/* Deflected Attacks Counter */}
+          {/* Blocked Frames Counter */}
           <div className="bg-ink-950 px-3 py-1.5 rounded-sm border border-ink-600 font-mono text-xs flex items-center gap-2.5 cursor-default select-none">
             <FaShieldAlt className="text-amber text-sm" />
             <div>
-              <div className="text-paper-dim text-[9px] uppercase tracking-wider">DEFLECTED</div>
-              <div className="text-amber font-semibold text-xs">{stats.blocked} Attacks</div>
+              <div className="text-paper-dim text-[9px] uppercase tracking-wider">THIS SESSION</div>
+              <div className="text-amber font-semibold text-xs">
+                {stats.blocked} blocked · {stats.passed} passed
+              </div>
             </div>
           </div>
         </div>
@@ -366,13 +337,13 @@ export default function CanFirewallVisualizer() {
 
       {/* VIEW 1: Live Hardware Pipeline Arena */}
       {activeTab === 'PIPELINE' && (
-        <div className="space-y-6">
+        <div className="space-y-6 mb-6">
           <div className="relative w-full h-48 sm:h-56 bg-ink-950 border border-ink-600 rounded-md overflow-hidden p-3 sm:p-6 flex items-center justify-between shadow-inner select-none">
             {/* Connecting CAN Differential Bus Lines */}
             <div className="absolute inset-x-10 sm:inset-x-16 top-1/2 -translate-y-1/2 h-1 bg-ink-700 z-0">
               <div
                 className={`absolute inset-0 transition-opacity duration-300 ${
-                  stage === 'TRANSMITTING' || stage === 'GATE1' || stage === 'GATE2'
+                  stage === 'TRANSMITTING' || stage === 'GATE1'
                     ? 'opacity-100 bg-gradient-to-r from-trace via-amber to-trace animate-pulse'
                     : 'opacity-30 bg-ink-600'
                 }`}
@@ -401,7 +372,7 @@ export default function CanFirewallVisualizer() {
                     active.sourceType === 'COMPROMISED' ? 'text-red-400' : 'text-green-400'
                   }`}
                 >
-                  {active.sourceType === 'COMPROMISED' ? 'ROGUE INJECTION' : 'TRUSTED SENSOR'}
+                  {active.sourceType === 'COMPROMISED' ? 'INJECTION' : 'BENIGN SENDER'}
                 </span>
               </div>
               <span className="text-[9px] font-mono text-paper-dim mt-1.5">Origin Node</span>
@@ -421,9 +392,9 @@ export default function CanFirewallVisualizer() {
                   animate={
                     stage === 'TRANSMITTING'
                       ? { left: '50%', scale: 1, opacity: 1 }
-                      : stage === 'GATE1' || stage === 'GATE2'
+                      : stage === 'GATE1'
                       ? { left: '50%', scale: 1.15, opacity: 1 }
-                      : stage === 'DECIDED' && active.finalDecision === 'PASSED'
+                      : passed
                       ? { left: '88%', scale: 1, opacity: 1 }
                       : { left: '50%', y: -45, opacity: 0, scale: 0.3 }
                   }
@@ -439,17 +410,15 @@ export default function CanFirewallVisualizer() {
               )}
             </AnimatePresence>
 
-            {/* Node 2: STM32 Dual-Gate Firewall Core */}
+            {/* Node 2: STM32 Firewall Core */}
             <div className="relative z-10 flex flex-col items-center">
               <div
                 className={`w-24 h-24 sm:w-32 sm:h-32 rounded-md border-2 flex flex-col items-center justify-center p-2.5 sm:p-3 shadow-2xl transition-all ${
                   stage === 'GATE1'
                     ? 'border-trace bg-trace/15 shadow-[0_0_30px_rgba(76,201,240,0.4)]'
-                    : stage === 'GATE2'
-                    ? 'border-amber bg-amber/15 shadow-[0_0_30px_rgba(255,107,53,0.45)]'
-                    : stage === 'DECIDED' && active.finalDecision === 'BLOCKED'
+                    : stage === 'DECIDED' && !passed
                     ? 'border-red-500 bg-red-950/40 shadow-[0_0_30px_rgba(239,68,68,0.5)]'
-                    : stage === 'DECIDED' && active.finalDecision === 'PASSED'
+                    : stage === 'DECIDED' && passed
                     ? 'border-green-500 bg-green-500/10 shadow-[0_0_30px_rgba(34,197,94,0.3)]'
                     : 'border-ink-600 bg-ink-900'
                 }`}
@@ -458,11 +427,9 @@ export default function CanFirewallVisualizer() {
                   className={`text-xl sm:text-3xl mb-1 transition-colors ${
                     stage === 'GATE1'
                       ? 'text-trace animate-pulse'
-                      : stage === 'GATE2'
-                      ? 'text-amber animate-pulse'
-                      : stage === 'DECIDED' && active.finalDecision === 'BLOCKED'
+                      : stage === 'DECIDED' && !passed
                       ? 'text-red-400'
-                      : stage === 'DECIDED' && active.finalDecision === 'PASSED'
+                      : stage === 'DECIDED' && passed
                       ? 'text-green-400'
                       : 'text-trace'
                   }`}
@@ -471,16 +438,16 @@ export default function CanFirewallVisualizer() {
                   FIREWALL CORE
                 </span>
                 <span className="text-[8px] font-mono text-trace">STM32F446RE</span>
-                <span className="text-[7px] font-mono text-paper-dim mt-0.5">Dual Gate IPS</span>
+                <span className="text-[7px] font-mono text-paper-dim mt-0.5">Gate 1 active</span>
               </div>
-              <span className="text-[9px] font-mono text-paper-dim mt-1.5">Hardware Arbiter</span>
+              <span className="text-[9px] font-mono text-paper-dim mt-1.5">Inline Bridge</span>
             </div>
 
             {/* Node 3: Safety-Critical Vehicle ECUs */}
             <div className="relative z-10 flex flex-col items-center">
               <div
                 className={`w-16 h-20 sm:w-24 sm:h-24 rounded-md border-2 flex flex-col items-center justify-center p-2 shadow-lg transition-all ${
-                  stage === 'DECIDED' && active.finalDecision === 'PASSED'
+                  stage === 'DECIDED' && passed
                     ? 'border-green-500 bg-green-500/20 shadow-[0_0_25px_rgba(34,197,94,0.4)]'
                     : 'border-ink-600 bg-ink-900'
                 }`}
@@ -491,9 +458,7 @@ export default function CanFirewallVisualizer() {
                 </span>
                 <span
                   className={`text-[7px] sm:text-[8px] font-mono mt-0.5 font-semibold ${
-                    stage === 'DECIDED' && active.finalDecision === 'PASSED'
-                      ? 'text-green-400'
-                      : 'text-paper-dim'
+                    stage === 'DECIDED' && passed ? 'text-green-400' : 'text-paper-dim'
                   }`}
                 >
                   PROTECTED BUS
@@ -503,228 +468,114 @@ export default function CanFirewallVisualizer() {
             </div>
           </div>
 
-          {/* Real-Time Dual-Gate Decision Breakdown Panel */}
+          {/* Gate Decision Breakdown Panel */}
           <div className="grid md:grid-cols-2 gap-4">
-            {/* Gate 1: Static Policy Engine */}
+            {/* Gate 1: Deterministic Policy Engine */}
             <div
               className={`p-4 rounded-md border transition-all ${
                 stage === 'GATE1'
                   ? 'border-trace bg-trace/10'
-                  : stage === 'DECIDED' && !active.gate1.passed
+                  : stage === 'DECIDED' && !passed
                   ? 'border-red-500/80 bg-red-950/20'
                   : 'border-ink-600 bg-ink-950/60'
               }`}
             >
-              <div className="flex items-center justify-between pb-2 border-b border-ink-600/70 mb-3">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-ink-600/70 mb-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-trace" />
                   <span className="font-mono text-xs font-semibold text-paper">
-                    Gate 1: Static Policy &amp; Rate Engine
+                    Gate 1: Policy &amp; Rate Engine
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-trace">0.82 µs Exec</span>
+                <span className="font-mono text-[10px] text-trace shrink-0">Default</span>
               </div>
 
               <div className="space-y-1.5 font-mono text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">1. Directional Ingress:</span>
-                  <span
-                    className={`font-semibold flex items-center gap-1 ${
-                      stage === 'IDLE' || stage === 'TRANSMITTING'
-                        ? 'text-paper-dim'
-                        : active.gate1.directionMatch
-                        ? 'text-green-400'
-                        : 'text-red-400'
-                    }`}
-                  >
-                    {stage === 'IDLE' || stage === 'TRANSMITTING' ? (
-                      '...'
-                    ) : active.gate1.directionMatch ? (
-                      <>
-                        <FaCheck size={10} /> VALID INTERFACE
-                      </>
-                    ) : (
-                      <>
-                        <FaTimes size={10} /> PORT VIOLATION
-                      </>
-                    )}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">2. ID Whitelist Match:</span>
-                  <span
-                    className={`font-semibold flex items-center gap-1 ${
-                      stage === 'IDLE' || stage === 'TRANSMITTING'
-                        ? 'text-paper-dim'
-                        : active.gate1.idMatch
-                        ? 'text-green-400'
-                        : 'text-red-400'
-                    }`}
-                  >
-                    {stage === 'IDLE' || stage === 'TRANSMITTING' ? (
-                      '...'
-                    ) : active.gate1.idMatch ? (
-                      <>
-                        <FaCheck size={10} /> MATCH ({active.frameId})
-                      </>
-                    ) : (
-                      <>
-                        <FaTimes size={10} /> UNKNOWN ID
-                      </>
-                    )}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">3. DLC Payload Length:</span>
-                  <span
-                    className={`font-semibold flex items-center gap-1 ${
-                      stage === 'IDLE' || stage === 'TRANSMITTING'
-                        ? 'text-paper-dim'
-                        : active.gate1.dlcMatch
-                        ? 'text-green-400'
-                        : 'text-red-400'
-                    }`}
-                  >
-                    {stage === 'IDLE' || stage === 'TRANSMITTING' ? (
-                      '...'
-                    ) : active.gate1.dlcMatch ? (
-                      <>
-                        <FaCheck size={10} /> DLC=8 BYTES
-                      </>
-                    ) : (
-                      <>
-                        <FaTimes size={10} /> MALFORMED DLC
-                      </>
-                    )}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">4. Jitter / Rate Limiter:</span>
-                  <span
-                    className={`font-semibold flex items-center gap-1 ${
-                      stage === 'IDLE' || stage === 'TRANSMITTING'
-                        ? 'text-paper-dim'
-                        : active.gate1.rateLimitMatch
-                        ? 'text-green-400'
-                        : 'text-red-400'
-                    }`}
-                  >
-                    {stage === 'IDLE' || stage === 'TRANSMITTING' ? (
-                      '...'
-                    ) : active.gate1.rateLimitMatch ? (
-                      <>
-                        <FaCheck size={10} /> Δt &gt; 500µs (OK)
-                      </>
-                    ) : (
-                      <>
-                        <FaTimes size={10} /> FLOOD / DoS BURST
-                      </>
-                    )}
-                  </span>
-                </div>
+                {GATE1_CHECKS.map((check, index) => {
+                  const failed = check.key === active.failedCheck;
+                  const reached = passed || index <= activeFailIndex;
+                  return (
+                    <div key={check.key} className="flex items-center justify-between gap-2">
+                      <span className="text-paper-muted">
+                        {index + 1}. {check.label}:
+                      </span>
+                      <span
+                        className={`font-semibold flex items-center gap-1 text-right ${
+                          inspecting || !reached
+                            ? 'text-paper-dim'
+                            : failed
+                            ? 'text-red-700 dark:text-red-400'
+                            : 'text-green-700 dark:text-green-400'
+                        }`}
+                      >
+                        {inspecting ? (
+                          '...'
+                        ) : !reached ? (
+                          'NOT REACHED'
+                        ) : failed ? (
+                          <>
+                            <FaTimes size={10} /> {check.fail}
+                          </>
+                        ) : (
+                          <>
+                            <FaCheck size={10} /> PASS
+                          </>
+                        )}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
+              <p className="font-mono text-[11px] text-paper-dim leading-relaxed mt-3">
+                {stage === 'DECIDED' ? active.reason : 'Pick a scenario to run it through the checks.'}
+              </p>
             </div>
 
             {/* Gate 2: Mahalanobis Anomaly Engine */}
-            <div
-              className={`p-4 rounded-md border transition-all ${
-                stage === 'GATE2'
-                  ? 'border-amber bg-amber/10'
-                  : stage === 'DECIDED' && active.gate1.passed && !active.gate2.passed
-                  ? 'border-red-500/80 bg-red-950/20'
-                  : 'border-ink-600 bg-ink-950/60'
-              }`}
-            >
-              <div className="flex items-center justify-between pb-2 border-b border-ink-600/70 mb-3">
+            <div className="p-4 rounded-md border border-dashed border-ink-600 bg-ink-950/60">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-ink-600/70 mb-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-amber" />
                   <span className="font-mono text-xs font-semibold text-paper">
-                    Gate 2: Mahalanobis Distance Engine
+                    Gate 2: Mahalanobis Anomaly Engine
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-amber">5.92 µs SIMD</span>
+                <span className="font-mono text-[10px] text-amber shrink-0">Disabled by default</span>
               </div>
 
               <div className="space-y-1.5 font-mono text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">Evaluation Status:</span>
-                  <span className="font-semibold text-paper">
-                    {stage === 'IDLE' || stage === 'TRANSMITTING' || stage === 'GATE1'
-                      ? 'Waiting Gate 1'
-                      : active.gate2.evaluated
-                      ? 'Active SIMD Math'
-                      : 'Fast-Skipped (Gate 1 Dropped)'}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">Anomaly Distance (DM):</span>
-                  <span
-                    className={`font-semibold ${
-                      stage === 'DECIDED'
-                        ? active.gate2.passed
-                          ? 'text-green-400'
-                          : 'text-red-400'
-                        : 'text-paper-dim'
-                    }`}
-                  >
-                    {stage === 'DECIDED' && active.gate2.evaluated
-                      ? `DM = ${active.gate2.distance.toFixed(2)}`
-                      : 'DM = ...'}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">Safety Threshold (τ):</span>
-                  <span className="font-semibold text-amber">τ = 4.20 (99% Confidence)</span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <span className="text-paper-muted">Covariance Classification:</span>
-                  <span
-                    className={`font-semibold flex items-center gap-1 ${
-                      stage === 'DECIDED'
-                        ? active.gate2.passed
-                          ? 'text-green-400'
-                          : 'text-red-400'
-                        : 'text-paper-dim'
-                    }`}
-                  >
-                    {stage === 'DECIDED' && active.gate2.evaluated ? (
-                      active.gate2.passed ? (
-                        <>
-                          <FaCheck size={10} /> STATISTICAL INLIER
-                        </>
-                      ) : (
-                        <>
-                          <FaTimes size={10} /> OUTLIER ANOMALY
-                        </>
-                      )
-                    ) : (
-                      '...'
-                    )}
-                  </span>
-                </div>
+                {[
+                  ['Features', 'Payload delta, burst density'],
+                  ['Rule when enabled', 'd² > τ = 41.77 (0.1% budget)'],
+                  ['Both gates, max observed', '14.2 µs (2,557 cycles)'],
+                  ['Gear spoof blocked', '97.57% → 95.50%'],
+                  ['Legitimate delivery', '0.6–4.3 points lower'],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex items-center justify-between gap-2">
+                    <span className="text-paper-muted">{label}:</span>
+                    <span className="font-semibold text-paper text-right">{value}</span>
+                  </div>
+                ))}
               </div>
+              <p className="font-mono text-[11px] text-paper-dim leading-relaxed mt-3">
+                Full hardware replays favoured Gate 1 alone, so Gate 2 is opt-in. The timing-alarm bypass also differs between the two setups, so the loss is not Gate 2&apos;s alone.
+              </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* VIEW 2: Interactive Real-Time Animated Decision Tree */}
+      {/* VIEW 2: Interactive Animated Decision Tree */}
       {activeTab === 'DECISION_TREE' && (
         <div className="bg-ink-950 border border-ink-600 rounded-md p-4 sm:p-6 mb-6 select-none">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-ink-600/70 mb-5 gap-2">
             <div className="flex items-center gap-2">
               <FaSitemap className="text-amber" />
               <span className="font-mono text-xs font-semibold text-paper uppercase tracking-wider">
-                Hierarchical Dual-Gate Inspection Engine
+                Inspection Order
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] text-trace">
                 Active Test: <strong className="text-paper">{active.title}</strong>
               </span>
@@ -741,13 +592,7 @@ export default function CanFirewallVisualizer() {
           {/* Hierarchical Decision Flow Chart */}
           <div className="flex flex-col items-center space-y-3 max-w-2xl mx-auto font-mono text-xs">
             {/* Step 0: Ingress CAN Frame Arrival */}
-            <div
-              className={`w-full rounded-md p-3 text-center border transition-all ${
-                treeActiveStep >= 0
-                  ? 'border-trace bg-ink-900 shadow-md ring-1 ring-trace/40'
-                  : 'border-ink-600 bg-ink-900/50 opacity-60'
-              }`}
-            >
+            <div className="w-full rounded-md p-3 text-center border transition-all border-trace bg-ink-900 shadow-md ring-1 ring-trace/40">
               <div className="text-[10px] text-trace font-semibold flex items-center justify-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-trace animate-pulse" />
                 <span>STEP 0 · INGRESS ARRIVAL</span>
@@ -760,200 +605,84 @@ export default function CanFirewallVisualizer() {
               </div>
             </div>
 
-            {/* Connecting Arrow */}
-            <div className="flex flex-col items-center">
-              <FaArrowDown className={`text-xs ${treeActiveStep >= 1 ? 'text-trace animate-bounce' : 'text-ink-600'}`} />
-            </div>
-
-            {/* Step 1: Directional Policy */}
-            <div className="w-full grid sm:grid-cols-3 gap-2.5 items-center">
-              <div
-                className={`sm:col-span-2 p-3 rounded-md border transition-all ${
-                  treeActiveStep >= 1
-                    ? active.treeStopNode === 'DIRECTION_FAIL'
-                      ? 'border-red-500 bg-red-950/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-                      : 'border-trace bg-ink-900/90 shadow-sm'
-                    : 'border-ink-600 bg-ink-900/40 opacity-60'
-                }`}
-              >
-                <div className="text-[10px] text-paper-dim">GATE 1.1 · DIRECTIONAL ENFORCEMENT</div>
-                <div className="font-semibold text-paper">Is ingress interface authorized for ID {active.frameId}?</div>
-              </div>
-              <div
-                className={`p-2.5 rounded-sm border text-center font-bold text-[11px] transition-all ${
-                  treeActiveStep >= 1
-                    ? active.treeStopNode === 'DIRECTION_FAIL'
-                      ? 'border-red-500 bg-red-500/25 text-red-300 animate-pulse'
-                      : 'border-green-500/50 bg-green-950/40 text-green-400'
-                    : 'border-ink-600 text-paper-dim bg-ink-950'
-                }`}
-              >
-                {treeActiveStep >= 1 ? (
-                  active.treeStopNode === 'DIRECTION_FAIL' ? '❌ DROP (0.52µs)' : '✅ PASS'
-                ) : (
-                  'Pending'
-                )}
-              </div>
-            </div>
-
-            {/* Connecting Arrow */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' && (
-              <div className="flex flex-col items-center">
-                <FaArrowDown className={`text-xs ${treeActiveStep >= 2 ? 'text-trace animate-bounce' : 'text-ink-600'}`} />
-              </div>
-            )}
-
-            {/* Step 2: ID Whitelist & DLC Check */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' && (
-              <div className="w-full grid sm:grid-cols-3 gap-2.5 items-center">
-                <div
-                  className={`sm:col-span-2 p-3 rounded-md border transition-all ${
-                    treeActiveStep >= 2
-                      ? active.treeStopNode === 'ID_FAIL'
-                        ? 'border-red-500 bg-red-950/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-                        : 'border-trace bg-ink-900/90 shadow-sm'
-                      : 'border-ink-600 bg-ink-900/40 opacity-60'
-                  }`}
-                >
-                  <div className="text-[10px] text-paper-dim">GATE 1.2 · WHITELIST &amp; DLC SYNTAX</div>
-                  <div className="font-semibold text-paper">Is ID in Flash Hash Table &amp; DLC = 8 Bytes?</div>
-                </div>
-                <div
-                  className={`p-2.5 rounded-sm border text-center font-bold text-[11px] transition-all ${
-                    treeActiveStep >= 2
-                      ? active.treeStopNode === 'ID_FAIL'
-                        ? 'border-red-500 bg-red-500/25 text-red-300 animate-pulse'
-                        : 'border-green-500/50 bg-green-950/40 text-green-400'
-                      : 'border-ink-600 text-paper-dim bg-ink-950'
-                  }`}
-                >
-                  {treeActiveStep >= 2 ? (
-                    active.treeStopNode === 'ID_FAIL' ? '❌ DROP: Fuzz (0.45µs)' : '✅ PASS'
-                  ) : (
-                    'Pending'
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Connecting Arrow */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' && active.treeStopNode !== 'ID_FAIL' && (
-              <div className="flex flex-col items-center">
-                <FaArrowDown className={`text-xs ${treeActiveStep >= 3 ? 'text-trace animate-bounce' : 'text-ink-600'}`} />
-              </div>
-            )}
-
-            {/* Step 3: Rate Limiter / Jitter */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' && active.treeStopNode !== 'ID_FAIL' && (
-              <div className="w-full grid sm:grid-cols-3 gap-2.5 items-center">
-                <div
-                  className={`sm:col-span-2 p-3 rounded-md border transition-all ${
-                    treeActiveStep >= 3
-                      ? active.treeStopNode === 'JITTER_FAIL'
-                        ? 'border-red-500 bg-red-950/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-                        : 'border-trace bg-ink-900/90 shadow-sm'
-                      : 'border-ink-600 bg-ink-900/40 opacity-60'
-                  }`}
-                >
-                  <div className="text-[10px] text-paper-dim">GATE 1.3 · HARDWARE TIMER RATE LIMITER</div>
-                  <div className="font-semibold text-paper">Inter-frame arrival Δt ≥ 500µs (No DoS Burst)?</div>
-                </div>
-                <div
-                  className={`p-2.5 rounded-sm border text-center font-bold text-[11px] transition-all ${
-                    treeActiveStep >= 3
-                      ? active.treeStopNode === 'JITTER_FAIL'
-                        ? 'border-red-500 bg-red-500/25 text-red-300 animate-pulse'
-                        : 'border-green-500/50 bg-green-950/40 text-green-400'
-                      : 'border-ink-600 text-paper-dim bg-ink-950'
-                  }`}
-                >
-                  {treeActiveStep >= 3 ? (
-                    active.treeStopNode === 'JITTER_FAIL' ? '❌ DROP: Flood (0.38µs)' : '✅ PASS'
-                  ) : (
-                    'Pending'
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Connecting Arrow */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' &&
-              active.treeStopNode !== 'ID_FAIL' &&
-              active.treeStopNode !== 'JITTER_FAIL' && (
-                <div className="flex flex-col items-center">
-                  <FaArrowDown className={`text-xs ${treeActiveStep >= 4 ? 'text-amber animate-bounce' : 'text-ink-600'}`} />
-                </div>
-              )}
-
-            {/* Step 4: Gate 2 Mahalanobis Anomaly Engine */}
-            {active.treeStopNode !== 'DIRECTION_FAIL' &&
-              active.treeStopNode !== 'ID_FAIL' &&
-              active.treeStopNode !== 'JITTER_FAIL' && (
-                <div className="w-full grid sm:grid-cols-3 gap-2.5 items-center">
-                  <div
-                    className={`sm:col-span-2 p-3 rounded-md border transition-all ${
-                      treeActiveStep >= 4
-                        ? active.treeStopNode === 'GATE2_FAIL'
-                          ? 'border-red-500 bg-red-950/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-                          : 'border-amber bg-ink-900/90 shadow-sm'
-                        : 'border-ink-600 bg-ink-900/40 opacity-60'
-                    }`}
-                  >
-                    <div className="text-[10px] text-amber font-semibold">GATE 2 · MAHALANOBIS DISTANCE (CMSIS-DSP)</div>
-                    <div className="font-semibold text-paper">
-                      Calculate DM = √((x-μ)ᵀ Σ⁻¹ (x-μ)) ≤ τ=4.20?
+            {/* Gate 1 checks, stopping at the one that fails */}
+            {visibleChecks.map((check, index) => {
+              const step = index + 1;
+              const reached = treeActiveStep >= step;
+              const failed = check.key === active.failedCheck;
+              return (
+                <div key={check.key} className="w-full flex flex-col items-center space-y-3">
+                  <FaArrowDown className={`text-xs ${reached ? 'text-trace animate-bounce' : 'text-ink-600'}`} />
+                  <div className="w-full grid sm:grid-cols-3 gap-2.5 items-center">
+                    <div
+                      className={`sm:col-span-2 p-3 rounded-md border transition-all ${
+                        reached
+                          ? failed
+                            ? 'border-red-500 bg-red-950/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
+                            : 'border-trace bg-ink-900/90 shadow-sm'
+                          : 'border-ink-600 bg-ink-900/40 opacity-60'
+                      }`}
+                    >
+                      <div className="text-[10px] text-paper-dim uppercase">
+                        Gate 1.{step} · {check.label}
+                      </div>
+                      <div className="font-semibold text-paper">{check.question}</div>
+                    </div>
+                    <div
+                      className={`p-2.5 rounded-sm border text-center font-bold text-[11px] transition-all ${
+                        reached
+                          ? failed
+                            ? 'border-red-500 bg-red-500/25 text-red-800 dark:text-red-300 animate-pulse'
+                            : 'border-green-500/50 bg-green-500/15 text-green-800 dark:text-green-400'
+                          : 'border-ink-600 text-paper-dim bg-ink-950'
+                      }`}
+                    >
+                      {reached ? (failed ? `❌ DROP: ${check.fail}` : '✅ PASS') : 'Pending'}
                     </div>
                   </div>
-                  <div
-                    className={`p-2.5 rounded-sm border text-center font-bold text-[11px] transition-all ${
-                      treeActiveStep >= 4
-                        ? active.treeStopNode === 'GATE2_FAIL'
-                          ? 'border-red-500 bg-red-500/25 text-red-300 animate-pulse'
-                          : 'border-green-500/50 bg-green-950/40 text-green-400'
-                        : 'border-ink-600 text-paper-dim bg-ink-950'
-                    }`}
-                  >
-                    {treeActiveStep >= 4 ? (
-                      active.treeStopNode === 'GATE2_FAIL' ? '❌ DROP: DM=14.82 (5.92µs)' : '✅ PASS: DM=1.14'
-                    ) : (
-                      'Pending'
-                    )}
+                </div>
+              );
+            })}
+
+            {/* Gate 2 is off unless enabled from the debug console */}
+            {passed && (
+              <div className="w-full flex flex-col items-center space-y-3">
+                <FaArrowDown
+                  className={`text-xs ${treeActiveStep >= GATE2_STEP ? 'text-amber animate-bounce' : 'text-ink-600'}`}
+                />
+                <div className="w-full p-3 rounded-md border border-dashed border-ink-600 bg-ink-900/40">
+                  <div className="text-[10px] text-amber font-semibold">GATE 2 · OPT-IN ANOMALY SCORE</div>
+                  <div className="font-semibold text-paper">
+                    Skipped by default. When enabled: d² = (x−μ)ᵀ Σ⁻¹ (x−μ), drop if above τ = 41.77.
                   </div>
                 </div>
-              )}
-
-            {/* Connecting Arrow */}
-            {active.treeStopNode === 'FORWARD_PASS' && (
-              <div className="flex flex-col items-center">
-                <FaArrowDown className={`text-xs ${treeActiveStep >= 5 ? 'text-green-400 animate-bounce' : 'text-ink-600'}`} />
+                <FaArrowDown
+                  className={`text-xs ${treeActiveStep >= FORWARD_STEP ? 'text-green-400 animate-bounce' : 'text-ink-600'}`}
+                />
               </div>
             )}
 
-            {/* Step 5: Final Forwarding Destination */}
+            {/* Final Destination */}
             <div
               className={`w-full p-3 rounded-md border text-center transition-all ${
-                active.treeStopNode === 'FORWARD_PASS'
-                  ? treeActiveStep >= 5
-                    ? 'border-green-500 bg-green-950/35 shadow-[0_0_20px_rgba(34,197,94,0.3)] text-green-300'
+                passed
+                  ? treeActiveStep >= FORWARD_STEP
+                    ? 'border-green-500 bg-green-500/15 shadow-[0_0_20px_rgba(34,197,94,0.3)] text-green-800 dark:text-green-300'
                     : 'border-green-500/40 bg-green-950/15 text-paper-dim'
-                  : 'border-red-500/50 bg-red-950/20 text-red-400 shadow-inner'
+                  : 'border-red-500/50 bg-red-500/10 text-red-800 dark:text-red-400 shadow-inner'
               }`}
             >
               <div className="text-[10px] uppercase font-bold tracking-wider">
-                {active.treeStopNode === 'FORWARD_PASS' ? '✅ FORWARDED TO ACTUATORS' : '⛔ DEFLECTED BY ARBITER'}
+                {passed ? '✅ FORWARDED TO PROTECTED BUS' : '⛔ BLOCKED AT GATE 1'}
               </div>
-              <div className="font-bold text-paper text-xs sm:text-sm mt-0.5">
-                {active.treeStopNode === 'FORWARD_PASS'
-                  ? 'Transmitted to Engine & Brake ECUs (0.82 µs)'
-                  : `Attack Blocked at ${active.treeStopNode.replace('_FAIL', '')} · ECUs Protected`}
-              </div>
+              <div className="font-bold text-paper text-xs sm:text-sm mt-0.5">{active.cost}</div>
             </div>
           </div>
         </div>
       )}
 
       {/* Decision Summary Banner */}
-      <div className="mb-6 select-none">
+      <div className="mb-6 select-none" aria-live="polite">
         <AnimatePresence mode="wait">
           {stage === 'DECIDED' && (
             <motion.div
@@ -961,36 +690,36 @@ export default function CanFirewallVisualizer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className={`p-3 sm:p-4 rounded-sm font-mono text-xs border shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-                active.finalDecision === 'PASSED'
-                  ? 'bg-green-500/15 border-green-500/60 text-green-400'
-                  : 'bg-red-500/20 border-red-500/70 text-red-300'
+                passed
+                  ? 'bg-green-500/15 border-green-500/60 text-green-800 dark:text-green-400'
+                  : 'bg-red-500/20 border-red-500/70 text-red-800 dark:text-red-300'
               }`}
             >
               <div className="flex items-start sm:items-center gap-2.5">
-                {active.finalDecision === 'PASSED' ? (
-                  <FaCheck className="text-sm shrink-0 text-green-400 mt-0.5 sm:mt-0" />
+                {passed ? (
+                  <FaCheck className="text-sm shrink-0 mt-0.5 sm:mt-0" />
                 ) : (
-                  <FaShieldAlt className="text-base shrink-0 text-red-400 mt-0.5 sm:mt-0" />
+                  <FaShieldAlt className="text-base shrink-0 mt-0.5 sm:mt-0" />
                 )}
                 <div>
-                  <span className="font-bold uppercase tracking-wider block sm:inline mr-2">
-                    {active.finalDecision === 'PASSED'
-                      ? 'PACKET FORWARDED (0.82 µs)'
-                      : `ATTACK DEFLECTED (${active.latency})`}
+                  <span className="font-bold block mr-2">
+                    <span className="uppercase tracking-wider">{passed ? 'Frame forwarded' : 'Frame blocked'}</span>
+                    {' · '}
+                    {active.cost}
                   </span>
                   <span>{active.actionSummary}</span>
                 </div>
               </div>
 
               <div className="font-bold whitespace-nowrap bg-ink-950/80 px-2.5 py-1 rounded-xs border border-ink-600 self-start sm:self-auto">
-                {active.finalDecision === 'PASSED' ? 'Gate 1 & 2 Clear' : active.gate1.passed ? 'Gate 2 Drop' : 'Gate 1 Drop'}
+                {passed ? 'Gate 1 Clear' : 'Gate 1 Drop'}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Scenario Attack Launchers */}
+      {/* Scenario Launchers */}
       <div className="space-y-3 select-none">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs text-paper-dim uppercase tracking-wider font-semibold">
@@ -1006,125 +735,43 @@ export default function CanFirewallVisualizer() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {/* Scenario 1: Normal Telemetry */}
-          <button
-            type="button"
-            onClick={() => triggerRun('NORMAL_TELEMETRY')}
-            disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
-            className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 cursor-pointer ${
-              selectedScenario === 'NORMAL_TELEMETRY'
-                ? 'bg-trace/15 border-trace text-paper shadow-md'
-                : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-trace/60 hover:text-paper'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs text-trace flex items-center gap-1.5">
-                <FaPlay size={9} /> Valid Telemetry
-              </span>
-              <span className="text-[9px] bg-trace/20 text-trace px-1 py-0.5 rounded-xs">
-                Pass Both
-              </span>
-            </div>
-            <div className="text-[10px] text-paper-muted leading-tight">
-              0x200 Wheel Speed from authenticated internal sensor hub.
-            </div>
-          </button>
-
-          {/* Scenario 2: RPM Spoofing */}
-          <button
-            type="button"
-            onClick={() => triggerRun('SPOOF_RPM')}
-            disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
-            className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 cursor-pointer ${
-              selectedScenario === 'SPOOF_RPM'
-                ? 'bg-amber/20 border-amber text-paper shadow-md'
-                : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-amber/60 hover:text-paper'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs text-amber flex items-center gap-1.5">
-                <FaSkull size={10} /> RPM Spoofing
-              </span>
-              <span className="text-[9px] bg-amber/20 text-amber px-1 py-0.5 rounded-xs">
-                Gate 2 Anomaly
-              </span>
-            </div>
-            <div className="text-[10px] text-paper-muted leading-tight">
-              0x0C4 Valid ID spoofed, but flagged by Mahalanobis DM=14.82.
-            </div>
-          </button>
-
-          {/* Scenario 3: Fuzzing Attack */}
-          <button
-            type="button"
-            onClick={() => triggerRun('FUZZ_ATTACK')}
-            disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
-            className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 cursor-pointer ${
-              selectedScenario === 'FUZZ_ATTACK'
-                ? 'bg-red-500/20 border-red-500 text-paper shadow-md'
-                : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-red-500/60 hover:text-paper'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs text-red-400 flex items-center gap-1.5">
-                <FaBug size={10} /> Diagnostic Fuzz
-              </span>
-              <span className="text-[9px] bg-red-500/20 text-red-400 px-1 py-0.5 rounded-xs">
-                Gate 1 Drop
-              </span>
-            </div>
-            <div className="text-[10px] text-paper-muted leading-tight">
-              0x7DF Diagnostic ID not allowed on powertrain bus; DLC=5 mismatch.
-            </div>
-          </button>
-
-          {/* Scenario 4: DoS Flooding */}
-          <button
-            type="button"
-            onClick={() => triggerRun('DOS_FLOOD')}
-            disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
-            className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 cursor-pointer ${
-              selectedScenario === 'DOS_FLOOD'
-                ? 'bg-purple-500/20 border-purple-500 text-paper shadow-md'
-                : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-purple-500/60 hover:text-paper'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs text-purple-400 flex items-center gap-1.5">
-                <FaExclamationTriangle size={10} /> DoS Flood
-              </span>
-              <span className="text-[9px] bg-purple-500/20 text-purple-400 px-1 py-0.5 rounded-xs">
-                Rate Limiter
-              </span>
-            </div>
-            <div className="text-[10px] text-paper-muted leading-tight">
-              0x000 High-priority flood violating inter-arrival Δt &lt; 500µs.
-            </div>
-          </button>
-
-          {/* Scenario 5: Direction Violation */}
-          <button
-            type="button"
-            onClick={() => triggerRun('DIRECTION_VIOLATION')}
-            disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
-            className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 sm:col-span-2 lg:col-span-2 cursor-pointer ${
-              selectedScenario === 'DIRECTION_VIOLATION'
-                ? 'bg-amber/20 border-amber text-paper shadow-md'
-                : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-amber/60 hover:text-paper'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs text-amber flex items-center gap-1.5">
-                <FaMicrochip size={10} /> Steer Hijack via Infotainment
-              </span>
-              <span className="text-[9px] bg-amber/20 text-amber px-1 py-0.5 rounded-xs">
-                Direction Barrier
-              </span>
-            </div>
-            <div className="text-[10px] text-paper-muted leading-tight">
-              0x180 Steering actuation injected from infotainment gateway instead of DBW ECU.
-            </div>
-          </button>
+          {SCENARIO_BUTTONS.map(({ id, label, badge, note, Icon }) => {
+            const benign = SCENARIOS[id].failedCheck === null;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => triggerRun(id)}
+                disabled={stage !== 'IDLE' && stage !== 'DECIDED'}
+                aria-pressed={selectedScenario === id}
+                className={`p-3 rounded-sm border text-left transition-all font-mono disabled:opacity-50 cursor-pointer ${
+                  id === 'DIRECTION_VIOLATION' ? 'sm:col-span-2 lg:col-span-2' : ''
+                } ${
+                  selectedScenario === id
+                    ? benign
+                      ? 'bg-trace/15 border-trace text-paper shadow-md'
+                      : 'bg-amber/20 border-amber text-paper shadow-md'
+                    : 'bg-ink-950 border-ink-600/70 text-paper-dim hover:border-amber/60 hover:text-paper'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span
+                    className={`font-semibold text-xs flex items-center gap-1.5 ${benign ? 'text-trace' : 'text-amber'}`}
+                  >
+                    <Icon size={10} /> {label}
+                  </span>
+                  <span
+                    className={`text-[9px] px-1 py-0.5 rounded-xs shrink-0 ${
+                      benign ? 'bg-trace/20 text-trace' : 'bg-amber/20 text-amber'
+                    }`}
+                  >
+                    {badge}
+                  </span>
+                </div>
+                <div className="text-[10px] text-paper-muted leading-tight">{note}</div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
