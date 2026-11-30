@@ -50,12 +50,17 @@ compile_tex "$SCRIPT_DIR/resume.tex" "Saif_Shikalgar_Resume"
 cp -f "$SCRIPT_DIR/resume.pdf" "$PUBLIC_DIR/resume.pdf"
 
 # 2. Tailored Resumes
+compile_tex "$SCRIPT_DIR/tailored/resume_cloud_data_engineer.tex" "Saif_Shikalgar_Cloud_Data_Engineer"
+compile_tex "$SCRIPT_DIR/tailored/resume_java_fullstack.tex" "Saif_Shikalgar_Java_FullStack"
 compile_tex "$SCRIPT_DIR/tailored/resume_web_dev.tex" "Saif_Shikalgar_Web_Dev"
 compile_tex "$SCRIPT_DIR/tailored/resume_android.tex" "Saif_Shikalgar_Android"
 compile_tex "$SCRIPT_DIR/tailored/resume_automotive_cybersecurity.tex" "Saif_Shikalgar_Automotive_Cybersecurity"
 compile_tex "$SCRIPT_DIR/tailored/resume_cybersecurity.tex" "Saif_Shikalgar_Cybersecurity"
 compile_tex "$SCRIPT_DIR/tailored/resume_robotics.tex" "Saif_Shikalgar_Robotics"
 compile_tex "$SCRIPT_DIR/tailored/resume_embedded_systems.tex" "Saif_Shikalgar_Embedded_Systems"
+if [ -f "$SCRIPT_DIR/tailored/resume_sde_intern.tex" ]; then
+  compile_tex "$SCRIPT_DIR/tailored/resume_sde_intern.tex" "Saif_Shikalgar_SDE_Intern_Elastik"
+fi
 
 echo ""
 echo "=== All 7 Resumes Built Successfully! ==="

@@ -86,7 +86,7 @@
         \small{\textbf{Automotive Protocols \& Security:}{ CAN Bus 2.0B / CAN-FD, ISO 11898, OBD-II (J1979), TWAI, ISO/SAE 21434 Concepts, UN R155/R156, Threat Analysis \& Risk Assessment (TARA), SecOC, Hardware Firewalls, CAN IDS/IPS.}} \\ \vspace{1.5pt}
         \small{\textbf{Embedded Systems \& Hardware:}{ STM32 (HAL/LL/CMSIS), ARM Cortex-M4, ESP32, FreeRTOS, Bare-Metal C/C++, Microsecond Timing, Hardware Interrupts (ISR), MCP2515, Logic Analyzers, Oscilloscopes, SPI, I2C, UART.}} \\ \vspace{1.5pt}
         \small{\textbf{Security Tools \& Analysis:}{ Wireshark, CANalyzer/CANoe concepts, SavvyCAN, Metasploit, Exploit-DB, Packet Fuzzing, Jitter Statistical Analysis, Mahalanobis Distance Engine, Reverse Engineering.}} \\ \vspace{1.5pt}
-        \small{\textbf{Programming \& Platforms:}{ C, C++ (C11/C++20), Python, Bash, Linux Kernel Networking, Docker, NVIDIA Jetson Nano/Orin.}}
+        \small{\textbf{Programming \& Platforms:}{ C, C++ (C11/C++20), Python, Bash, Linux Kernel Networking, Docker, NVIDIA Jetson Orin NX.}}
     }
   \resumeSubHeadingListEnd
 
@@ -96,59 +96,59 @@
 
     \resumeSubheading
       {Team Abhyuday Racing}{Pune, India}
-      {Technical Lead \& Department Head -- Drive-by-Wire (Automotive R\&D)}{Jan 2025 \textbf{--} Present}
+      {Technical Lead \& Department Head -- Drive-by-Wire}{Jan 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Designed and deployed a distributed \textbf{3-ECU network (NVIDIA Jetson Nano + STM32F446RE + ESP32)} over CAN 2.0B bus with priority message arbitration and 99.9\% packet reliability under severe EMI noise.}
-            \resumeItem{Programmed real-time deterministic \textbf{Autonomous Emergency Braking (AEB)} control logic, securing \textbf{1st Place Nationally at aBAJA 2026} by halting safely at \textbf{6.2m} at 30 km/h with \textbf{40 bar hydraulic line pressure}.}
-            \resumeItem{Implemented automotive-grade \textbf{failsafe supervision} with a \textbf{50 Hz CAN heartbeat loop}, 10 Hz telemetry scheduling, node-loss detection, and visual fault indicators, winning \textbf{1st Place in ACC} at aBAJA 2025.}
-            \resumeItem{Engineered a modular Brake-by-Wire linear actuator system mounted parallel to the tandem master cylinder, cutting costs by \textbf{50\%} and winning the \textbf{1st Place Manufacturing Excellence Award}.}
+            \resumeItem{Lead a distributed drive-by-wire stack (\textbf{ESP32} throttle, brake and steer ECUs under \textbf{FreeRTOS}) over \textbf{CAN}, integrated with an \textbf{NVIDIA Jetson Orin NX} compute node, with heartbeat supervision between nodes.}
+            \resumeItem{Programmed autonomous emergency braking and a \textbf{40 bar} brake-by-wire actuator, winning \textbf{1st Place nationally at aBAJA 2026} (100/100; \textbf{6.2 m} halt from 30 km/h) and an overall \textbf{Top 5} finish.}
+            \resumeItem{Won \textbf{1st Place in Adaptive Cruise Control} at aBAJA 2025 after an emergency \textbf{8-hour} STM32-to-ESP32 hardware rebuild.}
+            \resumeItem{Engineered a modular brake-by-wire actuator mounted parallel to the tandem master cylinder, contributing to a \textbf{$\sim$50\%} hardware cost reduction and the \textbf{1st Place Manufacturing Excellence Award}.}
         \resumeItemListEnd
 
     \resumeSubheading
       {AuraByte Studios (Independent Venture)}{Pune, India}
-      {Lead Systems Developer \& Founder}{Dec 2025 \textbf{--} Present}
+      {Lead Developer \& Founder}{Dec 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Architected secure data handling mechanisms with atomic persistence and cryptographic token verification for over \textbf{5.73K+ total installs and 2.09K+ active devices}.}
-            \resumeItem{Implemented secure cloud communication pipelines using HTTPS, REST APIs, and GCP serverless infrastructure for license verification and webhook processing.}
+            \resumeItem{Shipped \textbf{FiberOpticCalc} to Google Play as sole developer (\textbf{730+ commits}): \textbf{6.29K installs, 2.29K active devices, 1.62K MAU, 4.6$\star$} rating (Sept 2026) with subscription revenue.}
+            \resumeItem{Hardened releases through security and privacy audits, \textbf{App Check / Play Integrity}, atomic file persistence and automated tests across app, shared core, functions and database rules.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
-\section{Flagship Automotive Security Projects}
-    \vspace{1pt}
-    \resumeSubHeadingListStart
+\section{Automotive Security Projects}
+  \vspace{1pt}
+  \resumeSubHeadingListStart
 
       \resumeProjectHeading
-        {\textbf{Dual-Gate STM32 Hardware CAN Firewall \& Anomaly IDS/IPS} $|$ \emph{STM32F446RE, C11, CMSIS/HAL, FreeRTOS, CAN 2.0B}}{}
-          \resumeItemListStart
-            \resumeItem{Engineered an inline dual-transceiver CAN bus firewall intercepting OBD-II injection, fuzzing, and RPM spoofing attacks with a deterministic \textbf{5.92 $\mu$s processing latency} (1,065 clock cycles at 180 MHz).}
-            \resumeItem{Implemented fixed-point Mahalanobis distance anomaly detection and jitter statistical analysis, rejecting \textbf{88.5\% of noise} and achieving a \textbf{99\%+ threat mitigation rate} with zero bus contention.}
-            \resumeItem{Integrated an isolated secondary CAN transceiver pipeline with automatic hardware fail-safe bypass in the event of microcontroller power disruption.}
-          \resumeItemListEnd
-      
-      \resumeProjectHeading
-        {\textbf{Automotive Telematics \& 24S BMS Security Monitor} $|$ \emph{ESP32, FreeRTOS, BLE GATT, Python, C++}}{}
-          \resumeItemListStart
-            \resumeItem{Reverse-engineered industrial JK BMS BLE GATT protocols to inspect encrypted telemetry payloads across a 76.8V 24S LiFePO4 battery pack, identifying unauthenticated GATT read vulnerabilities.}
-            \resumeItem{Implemented real-time anomaly alerts for unauthorized parameter modification and abnormal cell voltage deltas ($<$15mV) with hardware contactor cutoff.}
-          \resumeItemListEnd
+        {\textbf{Two-Gate Inline CAN Firewall (IEEE ICTBIG 2026)} $|$ \emph{STM32F446RE, C, STM32 HAL, bxCAN, Python, SocketCAN}}{}
+        \resumeItemListStart
+            \resumeItem{Built an inline STM32 gateway whose policy gate blocked \textbf{97.6--100\%} of spoofing and fuzzing injections in full hardware replays of HCRL traces while delivering \textbf{99.95\%+} of legitimate frames.}
+            \resumeItem{Measured the worst two-gate cost at \textbf{14.2 $\mu$s} (7.1\% of a 200 $\mu$s budget) and made the Mahalanobis anomaly gate opt-in when data showed it reduced delivery; co-authored paper \textbf{accepted at IEEE ICTBIG 2026}.}
+            \resumeItem{Reported the open limit: a spoofer matching a legitimate ID and cadence cannot be reliably stopped without sender authentication.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{Suraksha360: Hardware Security Scanner} $|$ \emph{C++, ESP8266, Arduino, Exploit-DB, Windows Registry API}}{}
-          \resumeItemListStart
-            \resumeItem{Created a plug-and-play USB hardware penetration testing tool that auto-executes non-destructive vulnerability audits on host machines, cross-referencing software configurations against Exploit-DB for known CVEs.}
-          \resumeItemListEnd
-      
-    \resumeSubHeadingListEnd
+        {\textbf{24S Battery Telemetry over BLE} $|$ \emph{ESP32, NimBLE, C++, JBD/Xiaoxiang protocol}}{}
+        \resumeItemListStart
+            \resumeItem{Integrated a 24S LiFePO4 BMS over BLE, fixing connect-during-scan drops, write-without-response permissions, a wrong command byte and \textbf{20-byte MTU fragmentation} to parse live pack telemetry.}
+        \resumeItemListEnd
 
-\section{Honors \& Awards}
+      \resumeProjectHeading
+        {\textbf{Suraksha360: SMB Security Monitoring} $|$ \emph{React Native, Expo, Supabase, PowerShell}}{}
+        \resumeItemListStart
+            \resumeItem{Built the companion app with live device geolocation and a PowerShell auditor (AV/firewall state, autoruns, AMSI providers) feeding device risk scores.}
+        \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+\section{Publication \& Honors}
   \vspace{1pt}
   \resumeSubHeadingListStart
     \small{\item{
-        \textbf{1st Place, Autonomous Emergency Braking (AEB):}{ National aBAJA 2026 Competition; achieved a 6.2m halt on a 6.0m autonomous target threshold at 30 km/h.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Manufacturing Excellence Award:}{ National aBAJA 2026 Competition; recognized for modular Drive-by-Wire and Brake-by-Wire actuator design.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Adaptive Cruise Control (ACC):}{ aBAJA 2025; achieved following an 8-hour high-stakes crisis hardware migration from STM32 to ESP32.} \\ \vspace{1.5pt}
-        \textbf{1st Runner Up, MATLAB Advanced Simulation:}{ National aBAJA 2026 Competition; developed a GPS-based autonomous traversal algorithm.}
+        \textbf{Publication:}{ Co-author, ``A Two-Gate Inline CAN Firewall on a Commodity Microcontroller: Measured Active Intrusion Prevention'', accepted at IEEE ICTBIG 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Autonomous Emergency Braking:}{ National aBAJA 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Manufacturing Excellence:}{ National aBAJA 2026, for the drive-by-wire design.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Adaptive Cruise Control:}{ National aBAJA 2025.} \\ \vspace{1.5pt}
+        \textbf{1st Runner-Up, MATLAB Advanced Simulation:}{ National aBAJA 2026.}
     }}
   \resumeSubHeadingListEnd
 

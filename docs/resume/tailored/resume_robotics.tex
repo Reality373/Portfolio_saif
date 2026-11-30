@@ -83,8 +83,8 @@
   \vspace{1pt}
   \resumeSubHeadingListStart
     \item{
-        \small{\textbf{Robotics \& Control Systems:}{ Closed-Loop PID Control, Drive-by-Wire (DBW), Brake-by-Wire (BBW), Autonomous Emergency Braking (AEB), Adaptive Cruise Control (ACC), PWM/DAC Actuation, AS5600 12-Bit Encoders, Pneumatics.}} \\ \vspace{1.5pt}
-        \small{\textbf{Perception \& Edge Computing:}{ NVIDIA Jetson Nano/Orin, Sensor Fusion (Radar, IMU, Camera), YOLOv8 Object Detection, OpenCV, PyTorch, Real-Time Edge Inference, CUDA Acceleration.}} \\ \vspace{1.5pt}
+        \small{\textbf{Robotics \& Control Systems:}{ Closed-Loop PID Control, Drive-by-Wire (DBW), Brake-by-Wire (BBW), Autonomous Emergency Braking (AEB), Adaptive Cruise Control (ACC), PWM/DAC Actuation, AS5600 12-Bit Encoders.}} \\ \vspace{1.5pt}
+        \small{\textbf{Perception \& Edge Computing:}{ NVIDIA Jetson Orin NX, Sensor Fusion (Radar, IMU, Camera), YOLOv8 Object Detection, OpenCV, PyTorch, Real-Time Edge Inference, CUDA Acceleration.}} \\ \vspace{1.5pt}
         \small{\textbf{Embedded Platforms \& Protocols:}{ STM32 (HAL/LL/CMSIS), ARM Cortex-M4, ESP32, FreeRTOS, CAN Bus 2.0B / TWAI, SPI, I2C, UART, BLE GATT, Microsecond-level Hardware Interrupts.}} \\ \vspace{1.5pt}
         \small{\textbf{Languages \& Simulation:}{ C, C++ (C11/C++20), Python, MATLAB/Simulink, Docker, Linux (Ubuntu/Debian), Git.}}
     }
@@ -96,63 +96,58 @@
 
     \resumeSubheading
       {Team Abhyuday Racing}{Pune, India}
-      {Technical Lead \& Department Head -- Drive-by-Wire (Robotics R\&D)}{Jan 2025 \textbf{--} Present}
+      {Technical Lead \& Department Head -- Drive-by-Wire}{Jan 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Designed and deployed a distributed \textbf{3-ECU network (NVIDIA Jetson Nano + STM32F446RE + ESP32)} over CAN 2.0B bus with priority arbitration and 99.9\% packet reliability under high EMI.}
-            \resumeItem{Programmed real-time deterministic \textbf{Autonomous Emergency Braking (AEB)} control logic, securing \textbf{1st Place Nationally at aBAJA 2026} by halting safely at \textbf{6.2m} at 30 km/h with \textbf{40 bar hydraulic line pressure}.}
-            \resumeItem{Implemented automotive-grade \textbf{failsafe supervision} with a \textbf{50 Hz CAN heartbeat loop}, 10 Hz telemetry scheduling, node-loss detection, and visual fault indicators, winning \textbf{1st Place in ACC} at aBAJA 2025.}
-            \resumeItem{Engineered a modular Brake-by-Wire linear actuator system mounted parallel to the tandem master cylinder, cutting costs by \textbf{50\%} and winning the \textbf{1st Place Manufacturing Excellence Award}.}
-            \resumeItem{Developed MATLAB/Simulink vehicle kinematics models for autonomous trajectory execution, winning \textbf{1st Runner Up in MATLAB Advanced Simulation}.}
+            \resumeItem{Lead a distributed drive-by-wire stack (\textbf{ESP32} throttle, brake and steer ECUs under \textbf{FreeRTOS}) over \textbf{CAN}, integrated with an \textbf{NVIDIA Jetson Orin NX} compute node, with heartbeat supervision between nodes.}
+            \resumeItem{Programmed autonomous emergency braking and a \textbf{40 bar} brake-by-wire actuator, winning \textbf{1st Place nationally at aBAJA 2026} (100/100; \textbf{6.2 m} halt from 30 km/h) and an overall \textbf{Top 5} finish.}
+            \resumeItem{Won \textbf{1st Place in Adaptive Cruise Control} at aBAJA 2025 after an emergency \textbf{8-hour} STM32-to-ESP32 hardware rebuild.}
+            \resumeItem{Engineered a modular brake-by-wire actuator mounted parallel to the tandem master cylinder, contributing to a \textbf{$\sim$50\%} hardware cost reduction and the \textbf{1st Place Manufacturing Excellence Award}.}
+            \resumeItem{Configured CAN autostart and \textbf{systemd} services on the Jetson for boot-time drive-by-wire communication, with a WebSocket IMU/telemetry dashboard.}
         \resumeItemListEnd
 
     \resumeSubheading
       {AuraByte Studios (Independent Venture)}{Pune, India}
-      {Lead Systems Developer \& Founder}{Dec 2025 \textbf{--} Present}
+      {Lead Developer \& Founder}{Dec 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Built a graph-traversal algorithmic engine to compute complex fiber route loss models and sub-meter geospatial GPS plotting for 2.09K+ active users.}
+            \resumeItem{Shipped \textbf{FiberOpticCalc} to Google Play as sole developer (\textbf{730+ commits}): \textbf{6.29K installs, 2.29K active devices, 1.62K MAU, 4.6$\star$} rating (Sept 2026) with subscription revenue.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
-\section{Key Robotics \& Autonomous Projects}
-    \vspace{1pt}
-    \resumeSubHeadingListStart
+\section{Robotics \& Autonomous Projects}
+  \vspace{1pt}
+  \resumeSubHeadingListStart
 
       \resumeProjectHeading
-        {\textbf{Dual-Stage Drive-by-Wire \& Pneumatic Brake Actuation System} $|$ \emph{STM32F446RE, AS5600, C++, FreeRTOS, CAN Bus}}{}
-          \resumeItemListStart
-            \resumeItem{Engineered a closed-loop pneumatic brake control unit utilizing 12-bit magnetic angle encoders and fast-switching solenoid valves, achieving full 120 PSI brake pressure buildup in under 18ms.}
-            \resumeItem{Implemented dual-channel cross-checking encoder logic to eliminate EMI-induced angle drift and guarantee fail-safe mechanical lockups.}
-          \resumeItemListEnd
+        {\textbf{Two-Gate Inline CAN Firewall (IEEE ICTBIG 2026)} $|$ \emph{STM32F446RE, C, STM32 HAL, bxCAN, Python, SocketCAN}}{}
+        \resumeItemListStart
+            \resumeItem{Built an inline STM32 gateway whose policy gate blocked \textbf{97.6--100\%} of spoofing and fuzzing injections in full hardware replays of HCRL traces while delivering \textbf{99.95\%+} of legitimate frames.}
+            \resumeItem{Measured the worst two-gate cost at \textbf{14.2 $\mu$s} (7.1\% of a 200 $\mu$s budget) and made the Mahalanobis anomaly gate opt-in when data showed it reduced delivery; co-authored paper \textbf{accepted at IEEE ICTBIG 2026}.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{Dual-Gate STM32 Hardware CAN Firewall \& Bus Guardian} $|$ \emph{STM32F446RE, C11, CMSIS/HAL, FreeRTOS}}{}
-          \resumeItemListStart
-            \resumeItem{Created an inline deterministic CAN firewall intercepting malicious control signals with a \textbf{5.92 $\mu$s processing latency}, preventing unauthorized throttle or steering overrides on robotic actuator buses.}
-          \resumeItemListEnd
-      
-      \resumeProjectHeading
-        {\textbf{24S LiFePO4 Battery Management System (BMS) Telematics Platform} $|$ \emph{ESP32, FreeRTOS, BLE GATT, Python, C++}}{}
-          \resumeItemListStart
-            \resumeItem{Reverse-engineered industrial JK BMS BLE GATT protocols to extract real-time cell voltage deltas ($<$15mV), current draws, and temperatures across a 76.8V 24S LiFePO4 battery pack with automated thermal runaway cutoff.}
-          \resumeItemListEnd
+        {\textbf{24S Battery Telemetry over BLE} $|$ \emph{ESP32, NimBLE, C++, JBD/Xiaoxiang protocol}}{}
+        \resumeItemListStart
+            \resumeItem{Integrated a 24S LiFePO4 BMS over BLE, fixing connect-during-scan drops, write-without-response permissions, a wrong command byte and \textbf{20-byte MTU fragmentation} to parse live pack telemetry.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{CYO: Edge AI Computer Vision Pipeline} $|$ \emph{PyTorch, YOLOv8, NVIDIA Jetson, CUDA, FastAPI}}{}
-          \resumeItemListStart
-            \resumeItem{Deployed YOLOv8 real-time object detection models with TensorRT optimization on edge hardware for dynamic obstacle identification and spatial bounding box estimation.}
-          \resumeItemListEnd
-      
-    \resumeSubHeadingListEnd
+        {\textbf{CYO: Local-First Multimodal Image Search} $|$ \emph{Python, FastAPI, CLIP, YOLOv8, EasyOCR, FAISS, React, Docker}}{}
+        \resumeItemListStart
+            \resumeItem{Built fully local text-to-image search; benchmark-driven fixes raised tag recall from \textbf{0.60 to 0.72} and cut peak GPU memory from \textbf{1.96 to 1.12 GB}.}
+        \resumeItemListEnd
 
-\section{Honors \& Awards}
+  \resumeSubHeadingListEnd
+
+\section{Publication \& Honors}
   \vspace{1pt}
   \resumeSubHeadingListStart
     \small{\item{
-        \textbf{1st Place, Autonomous Emergency Braking (AEB):}{ National aBAJA 2026 Competition; achieved a 6.2m halt on a 6.0m autonomous target threshold at 30 km/h.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Manufacturing Excellence Award:}{ National aBAJA 2026 Competition; recognized for modular Drive-by-Wire and Brake-by-Wire actuator design.} \\ \vspace{1.5pt}
-        \textbf{1st Runner Up, MATLAB Advanced Simulation:}{ National aBAJA 2026 Competition; developed a GPS-based Point-A to Point-B autonomous traversal algorithm.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Adaptive Cruise Control (ACC):}{ aBAJA 2025; achieved following an 8-hour high-stakes crisis hardware migration from STM32 to ESP32.}
+        \textbf{Publication:}{ Co-author, ``A Two-Gate Inline CAN Firewall on a Commodity Microcontroller: Measured Active Intrusion Prevention'', accepted at IEEE ICTBIG 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Autonomous Emergency Braking:}{ National aBAJA 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Manufacturing Excellence:}{ National aBAJA 2026, for the drive-by-wire design.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Adaptive Cruise Control:}{ National aBAJA 2025.} \\ \vspace{1.5pt}
+        \textbf{1st Runner-Up, MATLAB Advanced Simulation:}{ National aBAJA 2026.}
     }}
   \resumeSubHeadingListEnd
 

@@ -12,6 +12,8 @@ import {
   FaMobileAlt,
   FaLaptopCode,
   FaLock,
+  FaJava,
+  FaDatabase,
 } from 'react-icons/fa';
 
 export const TAILORED_RESUMES = [
@@ -49,6 +51,20 @@ export const TAILORED_RESUMES = [
     href: '/resumes/Saif_Shikalgar_Android.pdf',
     icon: FaMobileAlt,
     badge: 'Google Play',
+  },
+  {
+    title: 'Cloud Data Engineer',
+    subtitle: 'Python, SQL, GCP, PySpark, FAISS Vector, RAG',
+    href: '/resumes/Saif_Shikalgar_Cloud_Data_Engineer.pdf',
+    icon: FaDatabase,
+    badge: 'Cloud & Data',
+  },
+  {
+    title: 'Java Full-Stack Trainee',
+    subtitle: 'Spring Boot, React, PostgreSQL, REST, JWT',
+    href: '/resumes/Saif_Shikalgar_Java_FullStack.pdf',
+    icon: FaJava,
+    badge: 'Java Full-Stack',
   },
   {
     title: 'Web Dev & Full-Stack',

@@ -1,0 +1,172 @@
+%-------------------------
+% Tailored Resume: Cloud Data Engineer Trainee (Campus Hire, college placement cell)
+% Author : Saif Shikalgar
+%
+% Education sits directly below the summary: placement cells screen on branch,
+% CGPA and graduation year before anything else.
+% Every "built" claim traces to code in FiberOpticCalc/ or Cyo_Image_Search/.
+% PySpark, BigQuery, Dataflow, Composer and Pandas appear ONLY under Foundations.
+%------------------------
+
+\documentclass[letterpaper,10pt]{extarticle}
+
+\usepackage[letterpaper,top=0.4in,bottom=0.4in,left=0.5in,right=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage[english]{babel}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\pagestyle{empty}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\normalsize\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-2pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{1pt}\item
+    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+% Skills row: label on its own indent, generous gap between rows
+\newcommand{\skillrow}[2]{\small{\textbf{#1} \hspace{2pt} #2}\\[4.5pt]}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.08in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-3pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=2.5pt, parsep=0pt, topsep=2pt, label=$\bullet$]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+%-------------------------------------------
+
+\begin{document}
+
+%---------- HEADING ----------
+
+\begin{center}
+    \textbf{\LARGE \scshape Saif Shikalgar} \\ \vspace{2pt}
+    \small Cloud Data Engineer Trainee \\ \vspace{3pt}
+    \small
+    Pune, India
+    $|$
+    +91 9130900338
+    $|$
+    \href{mailto:15974saif@gmail.com}{15974saif@gmail.com}
+    $|$
+    \href{https://saifx.space}{saifx.space}
+    $|$
+    \href{https://www.linkedin.com/in/reality373}{linkedin.com/in/reality373}
+    $|$
+    \href{https://github.com/Reality373}{github.com/Reality373}
+\end{center}
+\vspace{-4pt}
+
+%----------- SUMMARY -----------
+
+\section{Summary}
+  \vspace{3pt}
+  \small{B.Tech CSE (Cybersecurity) candidate with \textbf{production data pipelines shipped on Google Cloud}: a \textbf{Cloud Pub/Sub} streaming subscriber serving a published app with \textbf{2.29K active devices}, and an \textbf{incremental ETL pipeline} with checkpointing.}
+  \vspace{2pt}
+
+%----------- EDUCATION -----------
+
+\section{Education \& Honors}
+  \vspace{2pt}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {G. H. Raisoni College of Engineering and Management, Pune}{Sep 2023 \textbf{--} May 2027}
+      {B.Tech, Computer Science \& Engineering (Cybersecurity Specialization)}{CGPA: 8.10/10.0}
+      \vspace{-1pt}
+      \item{
+        \small{\textbf{Coursework:} DBMS, Data Structures \& Algorithms, Operating Systems, Computer Networks, Data Analytics.} \\ \vspace{4pt}
+        \small{\textbf{Honors:} 3x 1st Place (Autonomous Emergency Braking, Manufacturing Excellence, Adaptive Cruise Control) + 1st Runner-Up, National aBAJA 2025--26. \textbf{Google Play:} 6.29K installs, 4.6/5. \textbf{IEEE ICTBIG 2026} co-author.}
+      }
+  \resumeSubHeadingListEnd
+
+%----------- SKILLS -----------
+
+\section{Technical Skills}
+  \vspace{4pt}
+
+  \skillrow{Cloud (GCP)}{Cloud Functions, Cloud Pub/Sub, Firestore, IAM \& Service Accounts, Cloud Logging \& Monitoring, Docker.}
+  \skillrow{Data Engineering}{ETL/ELT, batch \& streaming ingestion, incremental loading, data quality, metadata, lineage, governance, data catalog.}
+  \skillrow{SQL \& Modeling}{SQL (joins, aggregations, subqueries, CASE, JSON), indexing \& query optimization, partitioning, DDL; SQLAlchemy, SQLite, PostgreSQL, NoSQL; ER \& dimensional modeling, normalization, keys, referential integrity.}
+  \skillrow{Python}{OOP, iterators, generators, decorators, exception handling, logging, unit testing, virtual environments; NumPy, Matplotlib, Seaborn, Requests, JSON, Datetime, OS module, regular expressions; Pydantic, FastAPI.}
+  \skillrow{GenAI \& Vector Data}{LLM APIs from Python, prompt engineering, query generation, RAG, FAISS, CLIP, GitHub Copilot.}
+  \small{\textbf{Foundations (coursework / in progress)} \hspace{2pt} Data warehousing \& EDW, star/snowflake schema, SCD Types 1--3, OLTP vs OLAP, Data Lake \& Lakehouse; PySpark (RDDs, DataFrames, Spark SQL), Parquet; BigQuery, Cloud Storage, Dataflow (Apache Beam), Dataproc, Cloud Composer; Pandas, CTEs \& window functions, stored procedures, NLP basics.}
+
+%----------- EXPERIENCE -----------
+
+\section{Experience}
+  \vspace{2pt}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AuraByte Studios (Independent Venture)}{Dec 2025 \textbf{--} Present}
+      {Founder \& Lead Engineer --- Cloud Backend}{Pune, India}
+        \resumeItemListStart
+            \resumeItem{Deployed \textbf{serverless Cloud Functions}, including a \textbf{Cloud Pub/Sub} streaming subscriber that decodes base64/JSON payloads, reconciles them against an external REST API, and updates subscription state for a published app.}
+            \resumeItem{Designed the \textbf{Firestore} data model across \textbf{5 collections} with subcollections and \textbf{collection-group queries}, resolving a record to its owning user in a single indexed lookup.}
+            \resumeItem{Built a paged \textbf{batch-write} job capped at \textbf{400 writes} under Firestore's \textbf{500-write} limit, enforcing \textbf{governance and PII} controls: \textbf{SHA-256} audit hashing and \textbf{IAM} scoping.}
+        \resumeItemListEnd
+
+    \resumeSubheading
+      {Team Abhyuday Racing (Automotive R\&D)}{Jan 2025 \textbf{--} Present}
+      {Technical Lead \& Department Head --- Drive-by-Wire Systems}{Pune, India}
+        \resumeItemListStart
+            \resumeItem{Led throttle-, brake-, and steer-by-wire development over \textbf{CAN}, winning \textbf{1st Place nationally} at aBAJA 2026 for autonomous emergency braking and an overall \textbf{Top 5} finish.}
+            \resumeItem{Programmed AEB control logic and a \textbf{40 bar} brake-by-wire actuator halting the vehicle in \textbf{6.2 m from 30 km/h}, with \textbf{FreeRTOS} firmware on ESP32.}
+        \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------- PROJECTS -----------
+
+\section{Projects}
+    \vspace{2pt}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+        {\textbf{CYO --- Multimodal Data Pipeline \& Vector Search} $|$ \emph{Python, FastAPI, SQLAlchemy, SQLite, FAISS, Docker}}{}
+          \resumeItemListStart
+            \resumeItem{Built a \textbf{batch ETL pipeline} --- source discovery, filtering, CLIP/YOLOv8/EasyOCR enrichment, relational load --- with \textbf{incremental processing} for idempotent re-runs and \textbf{persisted pause/resume jobs}.}
+            \resumeItem{Modeled it in \textbf{SQLAlchemy} (fact table, dimension, bridge table, \textbf{cascading foreign keys}, indexed predicates) ; benchmark-driven fixes raised tag recall \textbf{0.60 to 0.72}, plus a \textbf{RAG} layer doing \textbf{prompt-engineered} expansion over \textbf{FAISS}.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+        {\textbf{Two-Gate Inline CAN Firewall} $|$ \emph{STM32, C, STM32 HAL, Python, Flask}}{}
+          \resumeItemListStart
+            \resumeItem{Built a real-time \textbf{streaming validation} gateway whose rule engine blocked \textbf{97.6--100\%} of injected records in hardware replays while passing \textbf{99.95\%+} of legitimate ones.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+        {\textbf{Suraksha360 --- SMB Security Monitoring Platform} $|$ \emph{React Native, Supabase (PostgreSQL), PowerShell}}{}
+          \resumeItemListStart
+            \resumeItem{Built a mobile client and a PowerShell agent feeding host metadata into a \textbf{PostgreSQL} risk model.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+    \vspace{3pt}
+
+\end{document}

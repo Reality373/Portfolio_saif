@@ -84,7 +84,7 @@
   \resumeSubHeadingListStart
     \item{
         \small{\textbf{Frontend \& UI:}{ Next.js 14, React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Framer Motion, Zustand, Responsive Web Design.}} \\ \vspace{1.5pt}
-        \small{\textbf{Backend \& APIs:}{ Python, FastAPI, Node.js, Express.js, RESTful API Design, GraphQL, WebSockets, Google Drive REST API, Webhooks.}} \\ \vspace{1.5pt}
+        \small{\textbf{Backend \& APIs:}{ Python, FastAPI, Node.js, Express.js, RESTful API Design, WebSockets, Google Drive REST API, Webhooks.}} \\ \vspace{1.5pt}
         \small{\textbf{Databases \& Cloud:}{ PostgreSQL, Supabase, Firebase (Firestore, Cloud Functions), SQLite, FAISS Vector DB, GCP, Docker Containerization.}} \\ \vspace{1.5pt}
         \small{\textbf{Architecture \& Tools:}{ MVC, MVVM, Microservices, CI/CD, Git, GitHub Actions, Linux (Ubuntu/Debian), Postman, PyTorch AI Integration.}}
     }
@@ -98,56 +98,60 @@
       {AuraByte Studios (Independent Venture)}{Pune, India}
       {Lead Full-Stack Developer \& Founder}{Dec 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Engineered full-stack backend architecture and cloud synchronization pipeline serving \textbf{5.73K+ total installs, 2.09K+ active devices, and 1.54K+ MAU} with verified recurring subscription revenue.}
-            \resumeItem{Deployed serverless microservices on \textbf{Google Cloud Platform (GCP Cloud Functions)} for automated Play Billing subscription verification, webhook processing, and database state updates.}
-            \resumeItem{Architected a schema-aware cloud synchronization engine via the \textbf{Google Drive REST API} featuring atomic persistence to prevent data corruption during offline-to-online state transitions.}
-            \resumeItem{Designed high-performance API endpoints and data serialization pipelines handling real-time telemetry, map routing overlays, and geospatial calculation payloads.}
+            \resumeItem{Shipped \textbf{FiberOpticCalc} to Google Play as sole developer (\textbf{730+ commits}): \textbf{6.29K installs, 2.29K active devices, 1.62K MAU, 4.6$\star$} rating (Sept 2026) with subscription revenue.}
+            \resumeItem{Added server-authoritative export credits in \textbf{Cloud Functions} (reserve/commit/release, AdMob server-side verification, Play Billing packs) and a Pro-gated web portal on Firebase Hosting.}
+            \resumeItem{Built a recursive PON power-budget engine (\textbf{1:2 to 1:128} splitters) in \textbf{Kotlin Multiplatform}, reused by a web portal, plus a map-based network designer and OTDR fault locator with cycle detection.}
         \resumeItemListEnd
 
     \resumeSubheading
       {Team Abhyuday Racing}{Pune, India}
-      {Full-Stack Telematics Lead}{Jan 2025 \textbf{--} Present}
+      {Technical Lead \& Department Head -- Drive-by-Wire}{Jan 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Built a real-time web telemetry dashboard utilizing \textbf{React.js}, \textbf{TypeScript}, and \textbf{WebSockets} to visualize live sensor data (speed, brake line pressure, CAN bus traffic) from autonomous test runs.}
-            \resumeItem{Integrated data serialization pipelines streaming telemetry from on-vehicle Jetson edge nodes to local diagnostic stations with sub-20ms round-trip latency.}
+            \resumeItem{Configured CAN autostart and \textbf{systemd} services on the Jetson for boot-time drive-by-wire communication, with a WebSocket IMU/telemetry dashboard.}
+            \resumeItem{Programmed autonomous emergency braking and a \textbf{40 bar} brake-by-wire actuator, winning \textbf{1st Place nationally at aBAJA 2026} (100/100; \textbf{6.2 m} halt from 30 km/h) and an overall \textbf{Top 5} finish.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
 \section{Key Full-Stack Projects}
-    \vspace{1pt}
-    \resumeSubHeadingListStart
+  \vspace{1pt}
+  \resumeSubHeadingListStart
 
       \resumeProjectHeading
-        {\textbf{CYO: Local-First Multimodal AI Image Search Platform} $|$ \emph{React.js, Next.js, FastAPI, Python, PyTorch, Docker, FAISS}}{}
-          \resumeItemListStart
-            \resumeItem{Engineered a full-stack semantic image intelligence application with a modern React.js frontend and high-throughput FastAPI backend for natural-language text-to-image queries with zero third-party cloud API costs.}
-            \resumeItem{Implemented FAISS vector indexing with cosine similarity search achieving \textbf{sub-100ms retrieval latency} across 1,000+ high-res images; containerized with Docker GPU runtimes for bare-metal CUDA acceleration.}
-            \resumeItem{Built responsive gallery UI with real-time vector search filtering, asynchronous image loading, and dynamic bounding box annotations.}
-          \resumeItemListEnd
+        {\textbf{CYO: Local-First Multimodal Image Search} $|$ \emph{Python, FastAPI, CLIP, YOLOv8, EasyOCR, FAISS, React, Docker}}{}
+        \resumeItemListStart
+            \resumeItem{Built fully local text-to-image search; benchmark-driven fixes raised tag recall from \textbf{0.60 to 0.72} and cut peak GPU memory from \textbf{1.96 to 1.12 GB}.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{Cloud-Integrated BMS Telematics Dashboard} $|$ \emph{React.js, TypeScript, Node.js, WebSockets, Python, Docker}}{}
-          \resumeItemListStart
-            \resumeItem{Developed a real-time web monitoring platform for a 76.8V 24S LiFePO4 battery pack, displaying live individual cell voltage deltas ($<$15mV), current draws, and temperatures via WebSocket streaming.}
-            \resumeItem{Implemented automated threshold monitoring with audio-visual alerts for over-voltage, cell imbalance, and thermal runaway prevention.}
-          \resumeItemListEnd
+        {\textbf{BillStudio: Offline-First GST Billing (in development)} $|$ \emph{Flutter, Dart, SQLite, Supabase, Postgres RLS}}{}
+        \resumeItemListStart
+            \resumeItem{Built GST invoicing, stock, expenses and reports with integer-paise money maths, row-level-secured sync backend and edge functions; \textbf{131 host tests} passing.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{Suraksha360: Centralized Security Dashboard \& Vulnerability Monitor} $|$ \emph{Node.js, Express, React, REST APIs}}{}
-          \resumeItemListStart
-            \resumeItem{Created a centralized SOC web dashboard consolidating automated system audit reports from IoT hardware probes, cross-referencing software versions against Exploit-DB for CVE risk scoring.}
-          \resumeItemListEnd
-      
-    \resumeSubHeadingListEnd
+        {\textbf{Dum: Interactive Cooking Story (live)} $|$ \emph{JavaScript, SVG, CSS, Web Audio}}{}
+        \resumeItemListStart
+            \resumeItem{Shipped a zero-dependency 12-chapter web experience; cut a heavy scene from \textbf{108 ms to 16.6 ms} per frame by scoping CSS style invalidation.}
+        \resumeItemListEnd
 
-\section{Honors \& Awards}
+      \resumeProjectHeading
+        {\textbf{Suraksha360: SMB Security Monitoring} $|$ \emph{React Native, Expo, Supabase, PowerShell}}{}
+        \resumeItemListStart
+            \resumeItem{Built the companion app with live device geolocation and a PowerShell auditor (AV/firewall state, autoruns, AMSI providers) feeding device risk scores.}
+        \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+\section{Publication \& Honors}
   \vspace{1pt}
   \resumeSubHeadingListStart
     \small{\item{
-        \textbf{1st Runner Up, MATLAB Advanced Simulation:}{ National aBAJA 2026 Competition; developed a GPS-based Point-A to Point-B autonomous traversal algorithm.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Manufacturing Excellence Award:}{ National aBAJA 2026 Competition; recognized for modular electronic architecture and telematics integration.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Autonomous Emergency Braking (AEB):}{ National aBAJA 2026 Competition; engineered sensor telemetry pipeline.}
+        \textbf{Publication:}{ Co-author, ``A Two-Gate Inline CAN Firewall on a Commodity Microcontroller: Measured Active Intrusion Prevention'', accepted at IEEE ICTBIG 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Autonomous Emergency Braking:}{ National aBAJA 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Manufacturing Excellence:}{ National aBAJA 2026, for the drive-by-wire design.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Adaptive Cruise Control:}{ National aBAJA 2025.} \\ \vspace{1.5pt}
+        \textbf{1st Runner-Up, MATLAB Advanced Simulation:}{ National aBAJA 2026.}
     }}
   \resumeSubHeadingListEnd
 
