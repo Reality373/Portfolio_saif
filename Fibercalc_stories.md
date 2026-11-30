@@ -1035,3 +1035,91 @@ As of **August 28, 2026**, FiberOpticCalc represents a mature, hardened, multipl
 - **Field Tested:** Trusted by telecom engineers and field technicians worldwide for high-precision optical network design.
 
 *Document compiled from full git repository history (Commits `18e1827` through `f885eb2`).*
+
+---
+
+## Field Notes Added November 2026
+
+### PDF Export Failed Only for Free Users, and the PDF Generator Was Innocent
+
+- **Category:** Android & Mobile
+- **Date:** Nov 2026
+- **Key Metrics / Impact:** Before: App Check 403 | After: 200 / VALID | Code Change: None
+- **Tech Stack:** Firebase App Check, Play Integrity, Play App Signing, Cloud Functions, Debugging
+
+#### Summary
+Free accounts on a release build got "Couldn't create the report" and no credit was spent. The export credit call required App Check or Pro; App Check answered 403 because Firebase did not know the certificate Google Play signs installs with. Registering the SHA-256 fixed Play installs with no code change or redeploy.
+
+#### The Mistake
+The only SHA-256 registered in Firebase matched neither the upload key nor the Play app-signing key, and the app showed a generic export error for what was really a permission failure.
+
+#### Pro Worked, Free Did Not
+Pro accounts skip the App Check requirement, so the failure was visible only to free users. Release builds strip logs, so a temporary build with that rule disabled was needed to see PERMISSION_DENIED on reserveCredits.
+
+#### Following the 403
+The Play Integrity token request returned "App attestation failed". The SHA-1 of the Play signing key was registered, which explains why sign-in worked, but Play Integrity matches on SHA-256.
+
+> Sign-in working told us nothing about attestation.
+
+#### A One-Line Production Config Fix
+Adding the Play app-signing SHA-256 to the Firebase app turned the next export from a Play install into reserveCredits and commitCredits calls with a valid App Check token. Sideloaded builds still fail attestation by design, and the generic error message remains on the open list.
+
+#### The Core Engineering Lesson
+With Play App Signing there are several certificates. Check which one signs the build users actually run, and never let an attestation failure surface as a generic feature error.
+
+---
+
+### The Release Build Compiled Cleanly and Crashed After Sign-In
+
+- **Category:** Android & Mobile
+- **Date:** Nov 2026
+- **Key Metrics / Impact:** Skew: 1.70.0 vs 1.62.2 | Crashes: 2 stacked | Guard: Strict constraint
+- **Tech Stack:** Gradle, R8, gRPC, Firestore, Release Engineering
+
+#### Summary
+The signed release APK crashed straight after "Sign in with Google" while debug builds were fine. A newer Google API client pulled grpc-api to 1.70.0 while Firestore stayed on 1.62.2, and a -dontwarn rule had silenced the missing-class warning. A second crash behind it came from an auth library I had excluded as unused.
+
+#### The Mistake
+I bumped a dependency, silenced the R8 warning and excluded a transitive library without smoke-testing a release build on a device.
+
+#### Two Crashes, One Behind the Other
+First: NoClassDefFoundError for io.grpc.InternalGlobalInterceptors inside Firestore. Second, once that was fixed: a missing HttpCredentialsAdapter on every Drive call.
+
+#### Reading the Jars
+grpc-api 1.62.2 contains the class and 1.70.0 does not, so the older grpc-core was calling something that no longer existed. The excluded oauth2-http library was a required dependency of the Drive client.
+
+> The build was green because I had told it not to complain.
+
+#### Make the Next Mismatch Fail the Build
+I pinned grpc-api and grpc-context strictly to Firestore's version, restored the auth library and removed the -dontwarn so a future skew fails R8 instead of a user. A dex scan of the release APK checked for other missing classes.
+
+#### The Core Engineering Lesson
+A -dontwarn is a promise that the class is optional. Verify it, and give every dependency bump a release-build smoke test.
+
+---
+
+### Changing a Splitter Type Silently Deleted Everything Downstream
+
+- **Category:** Android & Mobile
+- **Date:** Nov 2026
+- **Key Metrics / Impact:** Layer Fixed: :core engine | Branches Lost: None, trayed | Locales Updated: 7
+- **Tech Stack:** Kotlin Multiplatform, Data Integrity, TDD, Schema Parity
+
+#### Summary
+Resizing a node to fewer ports removed the extra outputs along with every child hanging from them. The fix moves dropped branches into a detached tray that remembers the parent and port they came from, and the web portal schema was updated so a web save cannot strip that data.
+
+#### The Mistake
+I handled destructive resizing in one editor path and left the shared engine free to discard children from every other path.
+
+#### The Wrong Layer
+The editor only truncated its own draft. The real loss happened in NetworkEngine.calculateNode, which every type change, ratio change and import passes through.
+
+#### A Tray Instead of a Delete
+Each dropped port's child now moves to the detached-branch tray with the parent ID, port index and port role. Tests were written first and seen failing.
+
+> The warning dialog was accurate. The behaviour was the bug.
+
+#### The Core Engineering Lesson
+Enforce data-loss invariants where the data actually changes, not in whichever dialog happens to call it.
+
+---
