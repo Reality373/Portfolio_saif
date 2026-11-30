@@ -8,6 +8,7 @@ import CircuitCanvas from './CircuitCanvas';
 import ScrambleText from './ScrambleText';
 import RoleSpyglass from './RoleSpyglass';
 import GitHubHoverPreview from './GitHubHoverPreview';
+import { useHUD } from './HUDProvider';
 
 const MARQUEE_ITEMS = [
   'STM32',
@@ -51,6 +52,8 @@ function RotatingTagline() {
 }
 
 export default function HeroSection() {
+  const { openRecruiterModal } = useHUD();
+
   return (
     <section className="min-h-screen bg-ink-950 flex flex-col justify-center relative overflow-hidden pt-28 pb-16">
       {/* Interactive Circuit & Logic Node Grid */}
@@ -103,10 +106,39 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-paper-muted text-sm sm:text-lg max-w-2xl leading-relaxed mb-8 sm:mb-10"
+          className="text-paper-muted text-sm sm:text-lg max-w-2xl leading-relaxed mb-6 sm:mb-8"
         >
           {SITE.pitch}
         </motion.p>
+
+        {/* Recruiter Custom Search / JD Match Launcher Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mb-8"
+        >
+          <button
+            type="button"
+            onClick={openRecruiterModal}
+            className="w-full sm:w-auto px-4 py-2.5 rounded-sm bg-ink-900/90 border border-amber/50 hover:border-amber hover:bg-ink-900 text-left font-mono text-xs text-paper transition-all flex items-center justify-between gap-3 shadow-md group cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="text-base">🎯</span>
+              <div>
+                <span className="font-semibold text-paper group-hover:text-amber transition-colors">
+                  Hiring for a specific role?
+                </span>{' '}
+                <span className="text-paper-dim hidden xs:inline">
+                  Paste your JD into the Recruiter Match Engine →
+                </span>
+              </div>
+            </div>
+            <span className="bg-amber text-ink-950 font-bold px-2 py-0.5 rounded-xs text-[10px] shrink-0">
+              Match JD
+            </span>
+          </button>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

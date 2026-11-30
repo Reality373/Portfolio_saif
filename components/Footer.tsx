@@ -7,8 +7,8 @@ import GitHubHoverPreview from './GitHubHoverPreview';
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-ink-950 border-t border-ink-600 py-20 px-6 relative">
-      <div className="max-w-6xl mx-auto">
+    <footer id="contact" className="studio-contact">
+      <div className="studio-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,10 +16,11 @@ export default function Footer() {
           transition={{ duration: 0.6 }}
           className="mb-14"
         >
-          <p className="font-mono text-sm text-amber mb-3">05 · Contact</p>
-          <h2 className="font-display font-semibold text-3xl sm:text-5xl text-paper mb-6 max-w-2xl leading-tight">
-            Building something that needs embedded, AI, or full-stack work?
+          <p className="studio-kicker text-amber mb-6">05 / Start a conversation</p>
+          <h2 className="studio-contact-title">
+            Have a hard problem?<br />Let’s <span className="studio-serif">build</span> something.
           </h2>
+          <p className="studio-contact-copy">A role, a collaboration, or an interesting engineering question — I’d love to hear about it.</p>
           <motion.a
             href={`mailto:${SITE.email}`}
             whileHover={{ x: 6 }}
@@ -32,7 +33,7 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 border-t border-ink-600 pt-8">
           <p className="text-paper-dim text-xs font-mono">
-            © 2026 {SITE.name} · Built with Next.js &amp; Tailwind CSS
+            © 2026 {SITE.name} · Curious by nature. Engineer by practice.
           </p>
           <div className="flex items-center gap-6">
             <GitHubHoverPreview placement="top">

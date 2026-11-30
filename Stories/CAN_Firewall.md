@@ -273,3 +273,65 @@ The transmit queue handler was redesigned with mailbox timeout recovery (`Docs/h
 
 #### 5. The Core Engineering Lesson
 In inline store-and-forward gateways, hardware retransmission buffers can become a severe denial-of-service vector if downstream links fail. Always implement software abort watchdogs on hardware transmit mailboxes to prevent unacknowledged frames from deadlocking your entire bridging pipeline.
+
+---
+
+## Field Notes Added November 2026
+
+### I Built an Anomaly Gate, Measured It on Hardware, and Turned It Off
+
+- **Category:** Cybersecurity & Systems / Electronics & Embedded
+- **Date:** Nov 2026
+- **Key Metrics / Impact:** RPM Spoof Blocked (G1): 654,896 / 654,896 | Gear Spoof Blocked (G1): 97.57% | Worst Gate Cost: 14.2 µs
+- **Tech Stack:** STM32F446, CAN IPS, Ablation, Hardware Replay, IEEE ICTBIG
+
+#### Summary
+The firewall was designed around two gates: a deterministic policy engine and a Mahalanobis anomaly detector. On complete processed HCRL replays on the STM32, Gate 1 alone blocked 99.97% of fuzzing, 97.57% of gear-spoof and all RPM-spoof injections while delivering at least 99.95% of legitimate frames. Enabling both added one blocked fuzzing frame, blocked 12,328 fewer gear frames and delivered less legitimate traffic, so Gate 2 now ships disabled.
+
+#### The Mistake
+The design assumed a second detection stage would improve results, and a 20-second gear window overstated complete-replay gear blocking by 1.5 points.
+
+#### The Short Window Flattered Us
+The 20-second gear window blocked 6,700 of 6,764 injections (99.05%) in all five runs. It was perfectly repeatable and still not representative: on the complete processed replay Gate 1 blocked 582,725 of 597,250 gear injections (97.57%).
+
+#### Both Gates, Measured Together
+With both gates enabled, gear blocking fell to 95.50%, and legitimate delivery fell by 0.6, 2.3, 3.5 and 4.3 percentage points on the fuzzing, gear, RPM and benign replays. The timing-alarm bypass also differs between the two configurations, so the whole loss cannot be pinned on Gate 2 alone. The paper says that plainly.
+
+> Repeatable is not the same as representative.
+
+#### Shipping It Off
+Gate 1 is the default and Gate 2 is opt-in over the debug console. The largest observed two-gate cost was 2,557 cycles (14.2 µs), 7.1% of the 200 µs design budget, so the reason to disable it was detection and delivery, not compute. The work was accepted for presentation at IEEE ICTBIG 2026.
+
+#### The Core Engineering Lesson
+A detector earns its place on end-to-end hardware results, on the complete data, with delivery measured next to blocking. If it does not, ship it off and say so.
+
+---
+
+### The Results File Said -O2. The Firmware Was Built -Og.
+
+- **Category:** Electronics & Embedded / Cybersecurity & Systems
+- **Date:** Oct 2026
+- **Key Metrics / Impact:** Wrong Reading: 1,245 cycles | Build Penalty: -Og vs -O2 | Fix: Full re-run
+- **Tech Stack:** Benchmarking, Provenance, Makefile, STM32, Reproducibility
+
+#### Summary
+A fresh measurement run reported Gate 2 at 1,245 cycles against the 832 documented everywhere else. The flash script built with the default -Og, while the collector wrote "firmware built at -O2" into its output unconditionally. I rebuilt clean at -O2, reflashed and re-ran the full collection instead of patching the numbers.
+
+#### The Mistake
+I flashed through a convenience script that did not pass the optimisation level, and the collector asserted the build flags without checking them.
+
+#### A Number That Did Not Fit
+1,245 / 832 is about 1.5x, close to the 1.75x penalty already documented for building Gate 2 at -Og. Detection and delivery were unaffected because both builds compile the same logic, but every cycle figure from that run was wrong.
+
+#### Root Cause
+The Nucleo flash script called plain make, and the Makefile default was -Og. The collector flashed whatever binary was in the build directory and stamped it as -O2.
+
+> The pipeline was confident because nobody had asked it to check.
+
+#### Re-measure, Do Not Estimate
+Clean build with OPT=-O2, reflash, confirm the boot record, and run every capture through both arms again, including the fuzzing corpus at roughly 49 minutes per arm.
+
+#### The Core Engineering Lesson
+A measurement tool must read provenance from the artefact it measured. A hardcoded string is a claim, not evidence.
+
+---

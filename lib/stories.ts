@@ -2,6 +2,405 @@ import { Story } from '@/types';
 
 export const STORIES: Story[] = [
   // ==========================================
+  // SEPTEMBER - NOVEMBER 2026 FIELD NOTES
+  // ==========================================
+  {
+    id: 'can-gate2-demoted',
+    title: 'I Built an Anomaly Gate, Measured It on Hardware, and Turned It Off',
+    subtitle: 'Full processed replays showed the two-gate configuration blocked fewer gear-spoof frames and delivered less legitimate traffic than Gate 1 alone',
+    category: 'Cybersecurity & Systems',
+    categories: ['Cybersecurity & Systems', 'Electronics & Embedded'],
+    date: 'Nov 2026',
+    readTime: '2 min read',
+    badge: 'Gate 1 Default',
+    storyType: 'deep-dive',
+    summary:
+      'The firewall was designed around two gates: a deterministic policy engine and a Mahalanobis anomaly detector. On complete processed HCRL replays on the STM32, Gate 1 alone blocked 99.97% of fuzzing, 97.57% of gear-spoof and all RPM-spoof injections while delivering at least 99.95% of legitimate frames. Enabling both added one blocked fuzzing frame, blocked 12,328 fewer gear frames and delivered less legitimate traffic, so Gate 2 now ships disabled.',
+    theMistake:
+      'The design assumed a second detection stage would improve results, and a 20-second gear window overstated complete-replay gear blocking by 1.5 points.',
+    theLesson:
+      'A detector earns its place on end-to-end hardware results, on the complete data, with delivery measured next to blocking. If it does not, ship it off and say so.',
+    sections: [
+      {
+        heading: 'The Short Window Flattered Us',
+        content:
+          'The 20-second gear window blocked 6,700 of 6,764 injections (99.05%) in all five runs. It was perfectly repeatable and still not representative: on the complete processed replay Gate 1 blocked 582,725 of 597,250 gear injections (97.57%).',
+        type: 'mistake',
+      },
+      {
+        heading: 'Both Gates, Measured Together',
+        content:
+          'With both gates enabled, gear blocking fell to 95.50%, and legitimate delivery fell by 0.6, 2.3, 3.5 and 4.3 percentage points on the fuzzing, gear, RPM and benign replays. The timing-alarm bypass also differs between the two configurations, so the whole loss cannot be pinned on Gate 2 alone. The paper says that plainly.',
+        callout:
+          'Repeatable is not the same as representative.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'Shipping It Off',
+        content:
+          'Gate 1 is the default and Gate 2 is opt-in over the debug console. The largest observed two-gate cost was 2,557 cycles (14.2 µs), 7.1% of the 200 µs design budget, so the reason to disable it was detection and delivery, not compute. The work was accepted for presentation at IEEE ICTBIG 2026.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'RPM Spoof Blocked (G1)', value: '654,896 / 654,896' },
+      { label: 'Gear Spoof Blocked (G1)', value: '97.57%' },
+      { label: 'Worst Gate Cost', value: '14.2 µs' },
+    ],
+    tags: ['STM32F446', 'CAN IPS', 'Ablation', 'Hardware Replay', 'IEEE ICTBIG'],
+    relatedProjectId: 'can-firewall',
+  },
+  {
+    id: 'can-og-provenance',
+    title: 'The Results File Said -O2. The Firmware Was Built -Og.',
+    subtitle: 'A collector script that hardcoded its own provenance string recorded a false claim next to real measurements',
+    category: 'Electronics & Embedded',
+    categories: ['Electronics & Embedded', 'Cybersecurity & Systems'],
+    date: 'Oct 2026',
+    readTime: '1 min read',
+    badge: 'Re-ran Everything',
+    storyType: 'war-story',
+    summary:
+      'A fresh measurement run reported Gate 2 at 1,245 cycles against the 832 documented everywhere else. The flash script built with the default -Og, while the collector wrote "firmware built at -O2" into its output unconditionally. I rebuilt clean at -O2, reflashed and re-ran the full collection instead of patching the numbers.',
+    theMistake:
+      'I flashed through a convenience script that did not pass the optimisation level, and the collector asserted the build flags without checking them.',
+    theLesson:
+      'A measurement tool must read provenance from the artefact it measured. A hardcoded string is a claim, not evidence.',
+    sections: [
+      {
+        heading: 'A Number That Did Not Fit',
+        content:
+          '1,245 / 832 is about 1.5x, close to the 1.75x penalty already documented for building Gate 2 at -Og. Detection and delivery were unaffected because both builds compile the same logic, but every cycle figure from that run was wrong.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Root Cause',
+        content:
+          'The Nucleo flash script called plain make, and the Makefile default was -Og. The collector flashed whatever binary was in the build directory and stamped it as -O2.',
+        callout:
+          'The pipeline was confident because nobody had asked it to check.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'Re-measure, Do Not Estimate',
+        content:
+          'Clean build with OPT=-O2, reflash, confirm the boot record, and run every capture through both arms again, including the fuzzing corpus at roughly 49 minutes per arm.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'Wrong Reading', value: '1,245 cycles' },
+      { label: 'Build Penalty', value: '-Og vs -O2' },
+      { label: 'Fix', value: 'Full re-run' },
+    ],
+    tags: ['Benchmarking', 'Provenance', 'Makefile', 'STM32', 'Reproducibility'],
+    relatedProjectId: 'can-firewall',
+  },
+  {
+    id: 'fibercalc-appcheck-sha256',
+    title: 'PDF Export Failed Only for Free Users, and the PDF Generator Was Innocent',
+    subtitle: 'App Check rejected Play installs because the Play app-signing SHA-256 was never registered, while Google sign-in kept working on the SHA-1',
+    category: 'Android & Mobile',
+    categories: ['Android & Mobile'],
+    date: 'Nov 2026',
+    readTime: '2 min read',
+    badge: '403 → 200',
+    storyType: 'war-story',
+    summary:
+      'Free accounts on a release build got "Couldn\'t create the report" and no credit was spent. The export credit call required App Check or Pro; App Check answered 403 because Firebase did not know the certificate Google Play signs installs with. Registering the SHA-256 fixed Play installs with no code change or redeploy.',
+    theMistake:
+      'The only SHA-256 registered in Firebase matched neither the upload key nor the Play app-signing key, and the app showed a generic export error for what was really a permission failure.',
+    theLesson:
+      'With Play App Signing there are several certificates. Check which one signs the build users actually run, and never let an attestation failure surface as a generic feature error.',
+    sections: [
+      {
+        heading: 'Pro Worked, Free Did Not',
+        content:
+          'Pro accounts skip the App Check requirement, so the failure was visible only to free users. Release builds strip logs, so a temporary build with that rule disabled was needed to see PERMISSION_DENIED on reserveCredits.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Following the 403',
+        content:
+          'The Play Integrity token request returned "App attestation failed". The SHA-1 of the Play signing key was registered, which explains why sign-in worked, but Play Integrity matches on SHA-256.',
+        callout:
+          'Sign-in working told us nothing about attestation.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'A One-Line Production Config Fix',
+        content:
+          'Adding the Play app-signing SHA-256 to the Firebase app turned the next export from a Play install into reserveCredits and commitCredits calls with a valid App Check token. Sideloaded builds still fail attestation by design, and the generic error message remains on the open list.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'Before', value: 'App Check 403' },
+      { label: 'After', value: '200 / VALID' },
+      { label: 'Code Change', value: 'None' },
+    ],
+    tags: ['Firebase App Check', 'Play Integrity', 'Play App Signing', 'Cloud Functions', 'Debugging'],
+    relatedProjectId: 'fiberopticcalc',
+  },
+  {
+    id: 'fibercalc-grpc-skew',
+    title: 'The Release Build Compiled Cleanly and Crashed After Sign-In',
+    subtitle: 'A transitive gRPC bump and a broad -dontwarn rule hid a missing class until it reached a phone',
+    category: 'Android & Mobile',
+    categories: ['Android & Mobile'],
+    date: 'Nov 2026',
+    readTime: '2 min read',
+    badge: 'One gRPC Version',
+    storyType: 'war-story',
+    summary:
+      'The signed release APK crashed straight after "Sign in with Google" while debug builds were fine. A newer Google API client pulled grpc-api to 1.70.0 while Firestore stayed on 1.62.2, and a -dontwarn rule had silenced the missing-class warning. A second crash behind it came from an auth library I had excluded as unused.',
+    theMistake:
+      'I bumped a dependency, silenced the R8 warning and excluded a transitive library without smoke-testing a release build on a device.',
+    theLesson:
+      'A -dontwarn is a promise that the class is optional. Verify it, and give every dependency bump a release-build smoke test.',
+    sections: [
+      {
+        heading: 'Two Crashes, One Behind the Other',
+        content:
+          'First: NoClassDefFoundError for io.grpc.InternalGlobalInterceptors inside Firestore. Second, once that was fixed: a missing HttpCredentialsAdapter on every Drive call.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Reading the Jars',
+        content:
+          'grpc-api 1.62.2 contains the class and 1.70.0 does not, so the older grpc-core was calling something that no longer existed. The excluded oauth2-http library was a required dependency of the Drive client.',
+        callout:
+          'The build was green because I had told it not to complain.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'Make the Next Mismatch Fail the Build',
+        content:
+          'I pinned grpc-api and grpc-context strictly to Firestore\'s version, restored the auth library and removed the -dontwarn so a future skew fails R8 instead of a user. A dex scan of the release APK checked for other missing classes.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'Skew', value: '1.70.0 vs 1.62.2' },
+      { label: 'Crashes', value: '2 stacked' },
+      { label: 'Guard', value: 'Strict constraint' },
+    ],
+    tags: ['Gradle', 'R8', 'gRPC', 'Firestore', 'Release Engineering'],
+    relatedProjectId: 'fiberopticcalc',
+  },
+  {
+    id: 'fibercalc-type-change-branch-loss',
+    title: 'Changing a Splitter Type Silently Deleted Everything Downstream',
+    subtitle: 'The engine trimmed output ports with a bare removeAt, so a ratio or type change dropped whole branches of a field engineer\'s network',
+    category: 'Android & Mobile',
+    categories: ['Android & Mobile'],
+    date: 'Nov 2026',
+    readTime: '1 min read',
+    badge: 'Zero Silent Loss',
+    storyType: 'deep-dive',
+    summary:
+      'Resizing a node to fewer ports removed the extra outputs along with every child hanging from them. The fix moves dropped branches into a detached tray that remembers the parent and port they came from, and the web portal schema was updated so a web save cannot strip that data.',
+    theMistake:
+      'I handled destructive resizing in one editor path and left the shared engine free to discard children from every other path.',
+    theLesson:
+      'Enforce data-loss invariants where the data actually changes, not in whichever dialog happens to call it.',
+    sections: [
+      {
+        heading: 'The Wrong Layer',
+        content:
+          'The editor only truncated its own draft. The real loss happened in NetworkEngine.calculateNode, which every type change, ratio change and import passes through.',
+        type: 'mistake',
+      },
+      {
+        heading: 'A Tray Instead of a Delete',
+        content:
+          'Each dropped port\'s child now moves to the detached-branch tray with the parent ID, port index and port role. Tests were written first and seen failing.',
+        callout:
+          'The warning dialog was accurate. The behaviour was the bug.',
+        type: 'breakthrough',
+      },
+    ],
+    metrics: [
+      { label: 'Layer Fixed', value: ':core engine' },
+      { label: 'Branches Lost', value: 'None, trayed' },
+      { label: 'Locales', value: '7' },
+    ],
+    tags: ['Kotlin Multiplatform', 'Data Integrity', 'TDD', 'Schema Parity'],
+    relatedProjectId: 'fiberopticcalc',
+  },
+  {
+    id: 'lockedin-backup-overwrite',
+    title: 'The Daily Backup That Could Overwrite Good Data With Nothing',
+    subtitle: 'Checking the recovery flag one step too early meant a corrupted store was backed up as a valid empty one',
+    category: 'Android & Mobile',
+    categories: ['Android & Mobile'],
+    date: 'Oct 2026',
+    readTime: '2 min read',
+    badge: '16 New Tests',
+    storyType: 'deep-dive',
+    summary:
+      'An audit probe showed the daily backup read the recovery flag before loading the data. Loading is what discovers corruption, so the flag flipped after the check and an empty replacement was written over a good same-day copy. The fix rechecks after loading, writes atomically, and reports failures honestly.',
+    theMistake:
+      'I assumed a flag read at the start of an operation still described the data by the time it was written.',
+    theLesson:
+      'Check validity after the read that can invalidate it, and never prune or overwrite a good copy until the replacement is durable.',
+    sections: [
+      {
+        heading: 'Check, Then Corrupt',
+        content:
+          'A corruption handler flagged recovery and handed back an empty document during the snapshot. The service had already decided the data was healthy, wrote it, and could then prune older copies.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Proving It First',
+        content:
+          'An isolated probe with a repository that flags corruption on its first read returned success and wrote the empty file. Related probes showed failed internal writes reported as success and an import rollback that could claim nothing had changed.',
+        callout:
+          'A backup system that lies is worse than no backup.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'The Fix',
+        content:
+          'Recheck recovery after both stores load, write to a synced temporary file with an atomic move and no truncating fallback, retry transient worker failures twice, and restore both stores under non-cancellable cleanup when an import fails. Process death between two legacy writes is still open until storage moves to one transaction.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'New Tests', value: '16' },
+      { label: 'Overwrite Path', value: 'Closed' },
+      { label: 'Write Strategy', value: 'Atomic move' },
+    ],
+    tags: ['Kotlin', 'DataStore', 'Backup', 'WorkManager', 'Failure Testing'],
+    relatedProjectId: 'lockedin',
+  },
+  {
+    id: 'speeddemon-rustfmt-loc',
+    title: 'Code Golf Lost to rustfmt',
+    subtitle: 'Cramming statements onto one line made wc report 346 lines while the scorer measured 630',
+    category: 'Cybersecurity & Systems',
+    categories: ['Cybersecurity & Systems'],
+    date: 'Nov 2026',
+    readTime: '2 min read',
+    badge: '630 → 342 LOC',
+    storyType: 'war-story',
+    summary:
+      'Speed Demon 2026 scores runtime, memory, source size and dependencies. I compacted the ingestion solver by stacking statements, then the board reformatted it with canonical rustfmt and scored 630 lines, with slower runtime and more memory. Only removing real structure lowered the count.',
+    theMistake:
+      'I optimised the number my terminal showed instead of the number the scorer computed.',
+    theLesson:
+      'Read the scoring harness before optimising for it. Measure with the judge\'s tool, not a proxy.',
+    sections: [
+      {
+        heading: 'The Proxy Metric',
+        content:
+          'The scorer formats every file with default rustfmt, strips comments and blank lines, then counts. The compaction attempt was a net regression: S 630, 33.3 ms and 22 MB.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Delete Structure, Not Newlines',
+        content:
+          'A later rewrite reached a board-verified 342 lines by removing logic and helpers. It also got slower, because inlining the hot loop into a large closure starved the register allocator.',
+        callout:
+          'Fewer lines is one axis. Runtime has the larger exponent.',
+        type: 'breakthrough',
+      },
+      {
+        heading: 'Where It Landed',
+        content:
+          'On the board at code freeze the best ingestion run took 24 ms against a 32.0 s Python reference, placing 30th of 134 teams on that track. A projected first place was a target in my notes, never a result.',
+        type: 'lesson',
+      },
+    ],
+    metrics: [
+      { label: 'Ingest Runtime', value: '24 ms' },
+      { label: 'Python Reference', value: '32.0 s' },
+      { label: 'Track Rank', value: '30 / 134' },
+    ],
+    tags: ['Rust', 'rustfmt', 'Benchmarking', 'AVX2', 'mmap'],
+    relatedProjectId: 'speed-demon',
+  },
+  {
+    id: 'dum-style-recalc',
+    title: 'Two CSS Variables Were Eating 85% of Every Frame',
+    subtitle: 'Parallax values inherited from the scene root forced style recalculation across about 17,000 SVG elements',
+    category: 'Web Dev & Web3',
+    categories: ['Web Dev & Web3'],
+    date: 'Nov 2026',
+    readTime: '1 min read',
+    badge: '108 → 16.6 ms',
+    storyType: 'deep-dive',
+    summary:
+      'The rice-layering scene ran at 108 ms a frame. Profiling showed style recalculation taking about 85% of it: changing inherited custom properties on the scene root every frame invalidated every descendant. Registering them as non-inherited and setting them only on the moving planes, plus ending an endless pulse animation, brought the scene to 16.6 ms.',
+    theMistake:
+      'I drove parallax through inherited custom properties on the root and let a hint ring pulse forever over dense art.',
+    theLesson:
+      'In large SVG scenes, ask what each per-frame write invalidates. Measure, then change one suspect at a time.',
+    sections: [
+      {
+        heading: 'Slow Without Heavy Maths',
+        content:
+          'Script time was not the problem. Every frame recalculated style for the whole scene.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Scope the Invalidation',
+        content:
+          '--cx and --cy are now registered with @property as non-inherited and written on the parallax planes. The hint ring pulses once and holds.',
+        callout:
+          'The cheapest element to restyle is the one you never invalidate.',
+        type: 'breakthrough',
+      },
+    ],
+    metrics: [
+      { label: 'Before', value: '108 ms' },
+      { label: 'After', value: '16.6 ms' },
+      { label: 'Elements', value: '~17,000' },
+    ],
+    tags: ['CSS @property', 'SVG', 'Performance', 'Chrome DevTools', 'Animation'],
+    relatedProjectId: 'dum-biryani',
+  },
+  {
+    id: 'cyo-silent-fallbacks',
+    title: 'Benchmark First: The Accurate Mode That Was Never Running',
+    subtitle: 'A swallowed import error silently replaced RT-DETR with YOLO, and a document false alarm erased every scene tag',
+    category: 'AI & Computer Vision',
+    categories: ['AI & Computer Vision'],
+    date: 'Sep 2026',
+    readTime: '2 min read',
+    badge: 'Recall 0.60 → 0.72',
+    storyType: 'deep-dive',
+    summary:
+      'After adding a small repeatable benchmark I found two quiet failures: RT-DETR imported a module that did not exist, so the engine factory fell back to YOLO, and a CLIP label such as "form" replaced all scene tags even with no readable text. Fixing these and ensembling prompts raised tag recall from 0.603 to 0.718.',
+    theMistake:
+      'I let a fallback swallow errors and let one classifier signal overwrite everything else.',
+    theLesson:
+      'A silent fallback hides broken features. Build the ruler before tuning, even if it starts with thirteen images.',
+    sections: [
+      {
+        heading: 'Failures That Looked Like Behaviour',
+        content:
+          'Nothing crashed. "Accurate" mode returned results, just from the other model, and photographs mistaken for documents lost their tags.',
+        type: 'mistake',
+      },
+      {
+        heading: 'Measured Fixes',
+        content:
+          'Documents now need OCR text and keep their scene tags, recall moving from 0.603 to 0.641. A five-template prompt ensemble reached 0.718, and caching label embeddings cut peak VRAM from 1,956 to 1,121 MB with identical results.',
+        callout:
+          'The benchmark is small. It is a ruler for regressions, not a claim about all photos.',
+        type: 'breakthrough',
+      },
+    ],
+    metrics: [
+      { label: 'Tag Recall', value: '0.603 → 0.718' },
+      { label: 'Peak VRAM', value: '1.96 → 1.12 GB' },
+      { label: 'Benchmark', value: '13 images' },
+    ],
+    tags: ['CLIP', 'RT-DETR', 'Benchmarking', 'Prompt Ensembling', 'PyTorch'],
+    relatedProjectId: 'cyo-image-search',
+  },
+  // ==========================================
   // 1. CAN FIREWALL FORENSIC STORIES
   // ==========================================
   {

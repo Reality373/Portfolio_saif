@@ -24,7 +24,6 @@ import {
   FaChevronDown,
   FaChevronUp,
 } from 'react-icons/fa';
-import ScrambleText from './ScrambleText';
 
 interface DomainCategory {
   id: string;
@@ -41,7 +40,7 @@ const DOMAIN_CATEGORIES: DomainCategory[] = [
     label: 'All Engineering Domains',
     shortLabel: 'All Domains',
     icon: FaBookOpen,
-    description: '44 unvarnished technical post-mortems, hardware bring-up notes, microsecond optimizations, and solo-shipping milestones.',
+    description: 'Technical post-mortems, hardware bring-up notes, microsecond optimizations, and solo-shipping milestones.',
     techHighlight: 'Embedded · Android/KMP · Local AI · Security · Web3 · Systems',
   },
   {
@@ -49,31 +48,31 @@ const DOMAIN_CATEGORIES: DomainCategory[] = [
     label: 'Electronics & Embedded',
     shortLabel: 'Electronics & Embedded',
     icon: FaMicrochip,
-    description: 'STM32F446RE & ESP32-S3 firmware, CAN 2.0B / TWAI networks, FreeRTOS multi-core task pinning, 40-bar hydraulic actuators, and 1.5kV isolated power nodes.',
-    techHighlight: 'CAN 2.0B · FreeRTOS · STM32 HAL · Hardware Bring-up · EMI Shielding',
+    description: 'STM32F446RE & ESP32 firmware, CAN 2.0B / TWAI networks, FreeRTOS multi-core task pinning, hydraulic brake actuation, and isolated motor nodes.',
+    techHighlight: 'CAN 2.0B · FreeRTOS · STM32 HAL · Hardware Bring-up · BLE',
   },
   {
     id: 'Android & Mobile',
     label: 'Android & Mobile',
     shortLabel: 'Android & Mobile',
     icon: FaMobileAlt,
-    description: 'Jetpack Compose, Kotlin Multiplatform (KMP), Room DB with SQLCipher, offline-first sync, foreground services, and sub-16ms smooth 60fps scrolling.',
-    techHighlight: 'Jetpack Compose · Kotlin Multiplatform · Room · Android Vitals · Performance',
+    description: 'Jetpack Compose, Kotlin Multiplatform (KMP), Flutter, offline-first persistence, billing, release builds, and backup safety.',
+    techHighlight: 'Jetpack Compose · Kotlin Multiplatform · Flutter · Play Billing · Performance',
   },
   {
     id: 'AI & Computer Vision',
     label: 'AI & Computer Vision',
     shortLabel: 'AI & Vision',
     icon: FaBrain,
-    description: 'Local-first ONNX runtime inference, CLIP ViT-B/32 cosine vector embeddings, YOLOv8 30fps edge tracking, and offline vector indexing on Jetson & mobile.',
-    techHighlight: 'ONNX Runtime · Vector Embeddings · YOLOv8 · Edge AI · Quantization',
+    description: 'Local-first CLIP, YOLOv8 and OCR pipelines, FAISS vector search, prompt ensembling, and GPU memory tuning without cloud APIs.',
+    techHighlight: 'PyTorch · Vector Embeddings · YOLOv8 · FAISS · Benchmarking',
   },
   {
     id: 'Cybersecurity & Systems',
     label: 'Cybersecurity & Systems',
     shortLabel: 'Cybersecurity & Systems',
     icon: FaShieldAlt,
-    description: 'CAN frame anomaly detection, replay attack mitigation, frame-rate timing analysis, memory safety bug fixes, and race condition elimination.',
+    description: 'CAN frame filtering and anomaly detection, timing analysis, systems performance work in Rust, and race condition elimination.',
     techHighlight: 'Intrusion Prevention · Anomaly Detection · Timing Analysis · Memory Safety',
   },
   {
@@ -253,18 +252,17 @@ export default function StoriesSection() {
           className="mb-8 sm:mb-12"
         >
           <div className="flex items-center gap-2 mb-3">
-            <p className="font-mono text-sm text-amber">02 · Stories &amp; Field Notes</p>
-            <span className="w-1.5 h-1.5 rounded-full bg-amber" />
-            <span className="font-mono text-xs text-paper-dim">Forensic Engineering Logs &amp; Field Lessons</span>
+            <p className="studio-kicker text-amber">04 / Field notes</p>
+
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
             <div>
-              <h2 className="font-display font-semibold text-2xl sm:text-4xl text-paper mb-2 sm:mb-3">
-                <ScrambleText text="Experience from the trenches" />
+              <h2 className="studio-section-title mb-5">
+                The messy part.<br /><span className="studio-serif">The good lessons.</span>
               </h2>
               <p className="text-paper-muted font-mono text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Raw technical breakthroughs, midnight hardware bring-up crisis migrations, microsecond assembly optimizations, and 44 production field stories across 6 specialized engineering domains.
+                Hardware that refused to cooperate. Optimizations that finally clicked. Notes on the experiments, wrong turns, and breakthroughs behind the finished work.
               </p>
             </div>
 

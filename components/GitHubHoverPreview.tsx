@@ -101,16 +101,26 @@ export default function GitHubHoverPreview({
 
   // The Card Content Component (Rendered instantaneously from cache)
   const cardContent = (
-    <div className="bg-ink-950/98 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-4 w-full max-w-[360px] sm:max-w-[390px] select-none text-left">
+    <div className="bg-ink-950 backdrop-blur-xl border border-ink-600 rounded-md shadow-2xl p-4 w-full max-w-[360px] sm:max-w-[390px] select-none text-left">
       {/* Header: Real Avatar & Live profile link */}
       <div className="flex items-center justify-between pb-3 border-b border-ink-600 h-11">
         <div className="flex items-center gap-2.5">
           {/* Real User Avatar from GitHub */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={data?.avatarUrl || 'https://avatars.githubusercontent.com/u/86972716?v=4'}
+            src={data?.avatarUrl || 'https://github.com/Reality373.png'}
             alt="Saif Shikalgar GitHub Avatar"
-            className="w-8 h-8 rounded-full border border-ink-600 object-cover flex-shrink-0"
+            width={32}
+            height={32}
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== 'https://github.com/Reality373.png') {
+                target.src = 'https://github.com/Reality373.png';
+              }
+            }}
+            className="w-8 h-8 rounded-full border border-ink-600 object-cover flex-shrink-0 bg-ink-900"
           />
           <div>
             <div className="flex items-center gap-1.5 leading-none">

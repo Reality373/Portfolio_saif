@@ -83,7 +83,7 @@
   \vspace{1pt}
   \resumeSubHeadingListStart
     \item{
-        \small{\textbf{Android \& Mobile:}{ Kotlin, Java, Android SDK, Jetpack Compose, Coroutines, Flow, StateFlow, Room Database, Navigation Component, ViewModels, Material Design 3, React Native, Gradle Build System.}} \\ \vspace{1.5pt}
+        \small{\textbf{Android \& Mobile:}{ Kotlin, Java, Android SDK, Jetpack Compose, Coroutines, Flow, StateFlow, Navigation Component, ViewModels, Material Design 3, React Native, Gradle Build System.}} \\ \vspace{1.5pt}
         \small{\textbf{Architecture \& Patterns:}{ MVVM, MVI, Clean Architecture, Dependency Injection, SOLID Principles, Repository Pattern, Multi-Engine Map Integration, Atomic Persistence.}} \\ \vspace{1.5pt}
         \small{\textbf{SDKs \& Cloud Services:}{ Google Play Billing SDK, Google Drive REST API, OpenStreetMap (OSM) SDK, Google Maps SDK, Firebase (Auth, Firestore, Cloud Functions), REST APIs.}} \\ \vspace{1.5pt}
         \small{\textbf{Tools \& Practices:}{ Git, GitHub Actions, Android Studio Profiler (Memory/CPU/Battery), Postman, Docker, Linux, CI/CD for Mobile.}}
@@ -98,51 +98,55 @@
       {AuraByte Studios (Independent Venture)}{Pune, India}
       {Lead Android App Developer \& Founder}{Dec 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Designed, developed, and deployed \textbf{FiberOpticCalc} on Google Play Store, managing Gradle build flavors and scaling to \textbf{5.73K+ installs, 2.09K+ active devices, 1.54K+ MAU, and a 4.6$\star$ rating} with recurring subscription revenue.}
-            \resumeItem{Architected native UI/UX utilizing \textbf{Kotlin}, \textbf{Jetpack Compose}, and \textbf{MVVM} clean architecture, strictly adhering to SOLID principles and eliminating runtime UI jank and memory leaks.}
-            \resumeItem{Engineered a recursive optical power budget calculation engine and link-loss mathematical modeling algorithms for fiber optic telecommunication technicians.}
-            \resumeItem{Built a multi-engine mapping system (\textbf{OpenStreetMap / Google Maps SDK}) with a custom graph-traversal \textbf{OTDR fault localization algorithm} to pinpoint fiber cable break coordinates with sub-meter street precision.}
-            \resumeItem{Implemented an \textbf{Atomic Persistence Engine} with Room DB ensuring 0\% data corruption during offline usage and schema-aware cloud synchronization via the \textbf{Google Drive REST API}.}
-            \resumeItem{Integrated \textbf{Google Play Billing SDK} with serverless \textbf{GCP Cloud Functions} for tamper-proof in-app subscription validation, receipt verification, and webhook processing.}
+            \resumeItem{Shipped \textbf{FiberOpticCalc} to Google Play as sole developer (\textbf{730+ commits}): \textbf{6.29K installs, 2.29K active devices, 1.62K MAU, 4.6$\star$} rating (Sept 2026) with subscription revenue.}
+            \resumeItem{Built a recursive PON power-budget engine (\textbf{1:2 to 1:128} splitters) in \textbf{Kotlin Multiplatform}, reused by a web portal, plus a map-based network designer and OTDR fault locator with cycle detection.}
+            \resumeItem{Added server-authoritative export credits in \textbf{Cloud Functions} (reserve/commit/release, AdMob server-side verification, Play Billing packs) and a Pro-gated web portal on Firebase Hosting.}
+            \resumeItem{Hardened releases through security and privacy audits, \textbf{App Check / Play Integrity}, atomic file persistence and automated tests across app, shared core, functions and database rules.}
         \resumeItemListEnd
 
     \resumeSubheading
       {Team Abhyuday Racing}{Pune, India}
-      {Telemetry \& Mobile Interface Lead}{Jan 2025 \textbf{--} Present}
+      {Technical Lead \& Department Head -- Drive-by-Wire}{Jan 2025 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Developed an Android diagnostic application connecting via Bluetooth Low Energy (BLE) to on-vehicle STM32/ESP32 ECUs, streaming live vehicle telemetry (speed, brake pressure, error codes) with sub-15ms refresh rates.}
-            \resumeItem{Engineered low-latency packet decoders for automotive CAN bus frame logs, enabling trackside engineers to analyze sensor performance during dynamic autonomous testing.}
+            \resumeItem{Lead a distributed drive-by-wire stack (\textbf{ESP32} throttle, brake and steer ECUs under \textbf{FreeRTOS}) over \textbf{CAN}, integrated with an \textbf{NVIDIA Jetson Orin NX} compute node, with heartbeat supervision between nodes.}
+            \resumeItem{Programmed autonomous emergency braking and a \textbf{40 bar} brake-by-wire actuator, winning \textbf{1st Place nationally at aBAJA 2026} (100/100; \textbf{6.2 m} halt from 30 km/h) and an overall \textbf{Top 5} finish.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
 \section{Key Mobile Projects}
-    \vspace{1pt}
-    \resumeSubHeadingListStart
+  \vspace{1pt}
+  \resumeSubHeadingListStart
 
       \resumeProjectHeading
-        {\textbf{FiberOpticCalc: Professional FTTH Platform} $|$ \emph{Kotlin, Jetpack Compose, MVVM, Room DB, Google Drive API, OSM}}{}
-          \resumeItemListStart
-            \resumeItem{Published commercial Android application on Google Play Store featuring optical budget calculators, OTDR trace analyzers, PON network topology estimators, and offline map route plotting.}
-            \resumeItem{Implemented custom canvas drawing components for real-time optical power distribution graphing and dark/light theme switching with dynamic Material 3 color palettes.}
-          \resumeItemListEnd
+        {\textbf{LockedIN: Countdown Wallpaper App (in development)} $|$ \emph{Kotlin, Compose, KMP, WorkManager}}{}
+        \resumeItemListStart
+            \resumeItem{Built a multi-module app with a shared KMP core and \textbf{30 procedural themes}; fixed a backup path that could overwrite good data after detecting corruption and added \textbf{16 regression tests}.}
+        \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{24S Smart BMS Mobile Telematics App} $|$ \emph{React Native, Kotlin, BLE GATT, TypeScript}}{}
-          \resumeItemListStart
-            \resumeItem{Built a cross-platform mobile application interfacing via BLE GATT with industrial JK Battery Management Systems, visualizing real-time cell voltage deltas ($<$15mV), current draws, and temperatures for a 76.8V LiFePO4 pack.}
-            \resumeItem{Implemented background BLE notification listeners with push alarms for individual cell over-voltage, under-voltage, and thermal runaway prevention.}
-          \resumeItemListEnd
-      
-    \resumeSubHeadingListEnd
+        {\textbf{BillStudio: Offline-First GST Billing (in development)} $|$ \emph{Flutter, Dart, SQLite, Supabase, Postgres RLS}}{}
+        \resumeItemListStart
+            \resumeItem{Built GST invoicing, stock, expenses and reports with integer-paise money maths, row-level-secured sync backend and edge functions; \textbf{131 host tests} passing.}
+        \resumeItemListEnd
 
-\section{Honors \& Awards}
+      \resumeProjectHeading
+        {\textbf{PACT: Share-to-Action Android App (early build)} $|$ \emph{Kotlin, Jetpack Compose, Material 3}}{}
+        \resumeItemListStart
+            \resumeItem{Built share-sheet capture and app foundations with \textbf{128 unit and 13 instrumented tests} at the capture milestone.}
+        \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+\section{Publication \& Honors}
   \vspace{1pt}
   \resumeSubHeadingListStart
     \small{\item{
-        \textbf{1st Place, Manufacturing Excellence Award:}{ National aBAJA 2026 Competition; recognized for modular electronic controls and mobile telematics design.} \\ \vspace{1.5pt}
-        \textbf{1st Runner Up, MATLAB Advanced Simulation:}{ National aBAJA 2026 Competition; developed a GPS-based autonomous traversal algorithm.} \\ \vspace{1.5pt}
-        \textbf{1st Place, Autonomous Emergency Braking (AEB):}{ National aBAJA 2026 Competition; achieved a 6.2m halt on a 6.0m autonomous target threshold.}
+        \textbf{Publication:}{ Co-author, ``A Two-Gate Inline CAN Firewall on a Commodity Microcontroller: Measured Active Intrusion Prevention'', accepted at IEEE ICTBIG 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Autonomous Emergency Braking:}{ National aBAJA 2026.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Manufacturing Excellence:}{ National aBAJA 2026, for the drive-by-wire design.} \\ \vspace{1.5pt}
+        \textbf{1st Place, Adaptive Cruise Control:}{ National aBAJA 2025.} \\ \vspace{1.5pt}
+        \textbf{1st Runner-Up, MATLAB Advanced Simulation:}{ National aBAJA 2026.}
     }}
   \resumeSubHeadingListEnd
 

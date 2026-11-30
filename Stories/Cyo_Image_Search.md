@@ -343,3 +343,33 @@ When building local AI appliances in Docker, remember that user files live on th
 | **Indexing Status** | `backend/app/core/indexing_status.py` | Thread-safe singleton tracking progress, throughput, and ETA |
 | **Docker Debug Notes** | `docs/Docker_Debug.md` | NVIDIA driver synchronization and host volume mount architecture |
 | **Performance Report** | `performance_report.md` | Live subsystem benchmarking (CLIP 0.14s, YOLO 0.10s, OCR 4.10s) |
+
+---
+
+## Field Notes Added November 2026
+
+### Benchmark First: The Accurate Mode That Was Never Running
+
+- **Category:** AI & Computer Vision
+- **Date:** Sep 2026
+- **Key Metrics / Impact:** Tag Recall: 0.603 → 0.718 | Peak VRAM: 1.96 → 1.12 GB | Benchmark: 13 images
+- **Tech Stack:** CLIP, RT-DETR, Benchmarking, Prompt Ensembling, PyTorch
+
+#### Summary
+After adding a small repeatable benchmark I found two quiet failures: RT-DETR imported a module that did not exist, so the engine factory fell back to YOLO, and a CLIP label such as "form" replaced all scene tags even with no readable text. Fixing these and ensembling prompts raised tag recall from 0.603 to 0.718.
+
+#### The Mistake
+I let a fallback swallow errors and let one classifier signal overwrite everything else.
+
+#### Failures That Looked Like Behaviour
+Nothing crashed. "Accurate" mode returned results, just from the other model, and photographs mistaken for documents lost their tags.
+
+#### Measured Fixes
+Documents now need OCR text and keep their scene tags, recall moving from 0.603 to 0.641. A five-template prompt ensemble reached 0.718, and caching label embeddings cut peak VRAM from 1,956 to 1,121 MB with identical results.
+
+> The benchmark is small. It is a ruler for regressions, not a claim about all photos.
+
+#### The Core Engineering Lesson
+A silent fallback hides broken features. Build the ruler before tuning, even if it starts with thirteen images.
+
+---

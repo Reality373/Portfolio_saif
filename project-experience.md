@@ -1,22 +1,22 @@
 # Saif Shikalgar (Reality373) — Project Experience & Technical Portfolio
 
-> Compiled from Git commit history across all local repositories (author-filtered to `Reality373` / `15974saif@gmail.com`), tracked source files only (build artifacts, `node_modules`, and other `.gitignore`-excluded paths omitted). Intended as raw source material for a resume/portfolio — trim to fit space constraints.
+> Compiled from Git commit history across all local repositories (author-filtered to `Reality373` / `15974saif@gmail.com`), tracked source files only (build artifacts, `node_modules`, and other `.gitignore`-excluded paths omitted). Intended as raw source material for a resume/portfolio — trim to fit space constraints. Updated 30 November 2026.
 
 ---
 
 ## 1. Skills Summary
 
-**Languages:** Kotlin, TypeScript, JavaScript, Python, C, C++, MQL5 (algorithmic trading), Pine Script, SQL, Bash/PowerShell
+**Languages:** Kotlin, TypeScript, JavaScript, Python, C, C++, Rust, Dart, MQL5 (algorithmic trading), Pine Script, SQL, Bash/PowerShell
 
-**Embedded Systems & IoT:** ESP32 (Arduino core, FreeRTOS, TWAI/CAN), STM32 (HAL, CMSIS-DSP/NN, bare-metal C/C++), CAN bus protocol design & DBC parsing, real-time sensor interfacing (IMU/BNO08x/MPU6886, Hall-effect speed sensors, AS5600 magnetic encoders, BLE/BMS telemetry), FreeRTOS task design, register-level driver development
+**Embedded Systems & IoT:** ESP32 (Arduino core, FreeRTOS, TWAI/CAN), STM32 (HAL, CMSIS, bare-metal C/C++), CAN bus protocol design & DBC parsing, real-time sensor interfacing (IMU/BNO08x/MPU6886, Hall-effect speed sensors, AS5600 magnetic encoders, BLE/BMS telemetry), FreeRTOS task design, register-level driver development
 
-**Mobile Development:** Native Android (Kotlin, Jetpack, MVVM), React Native / Expo, Flutter (prototyping)
+**Mobile Development:** Native Android (Kotlin, Jetpack Compose, MVVM), Kotlin Multiplatform, Flutter, React Native / Expo
 
 **Frontend:** React, Next.js, Vite, Tailwind CSS, Framer Motion, Zustand, Radix UI, Leaflet (interactive maps)
 
 **Backend & Cloud:** Node.js/Express, FastAPI, Firebase (Firestore, Auth, Cloud Functions, Remote Config), Supabase (Postgres, Auth, RLS), Google Cloud Platform, Docker & Docker Compose, REST API design, WebSockets
 
-**AI / Machine Learning:** PyTorch, OpenAI CLIP (zero-shot classification), YOLO/Ultralytics (object detection), EasyOCR, FAISS (vector search), LangChain, Google Gemini / OpenAI API integration, statistical & TinyML anomaly detection (Mahalanobis distance, Isolation Forest evaluation)
+**AI / Machine Learning:** PyTorch, OpenAI CLIP (zero-shot classification), YOLO/Ultralytics (object detection), EasyOCR, FAISS (vector search), LangChain, Google Gemini / OpenAI API integration, statistical anomaly detection (Mahalanobis distance, Isolation Forest evaluation)
 
 **Blockchain / Web3:** Solidity, OpenZeppelin, ethers.js, Uniswap SDK, Coinbase Developer Platform (CDP) SDK, wallet/agent infrastructure
 
@@ -30,13 +30,13 @@
 
 | Category | Technologies |
 |---|---|
-| Languages | Kotlin, TypeScript/JavaScript, Python, C/C++, MQL5, Pine Script |
+| Languages | Kotlin, TypeScript/JavaScript, Python, C/C++, Rust, Dart, MQL5, Pine Script |
 | Frontend | React, Next.js, Vite, Tailwind CSS, Framer Motion, Zustand, Radix UI |
 | Backend | Node.js, Express, FastAPI, Firebase Functions |
 | Data/Auth | Firebase Firestore, Supabase (Postgres), SQLAlchemy, Firebase Auth, Google OAuth |
 | AI/ML | PyTorch, CLIP, YOLOv8 (Ultralytics), EasyOCR, FAISS, LangChain, Gemini/OpenAI APIs |
 | Embedded | ESP32 (FreeRTOS/TWAI), STM32 (HAL/CMSIS), Arduino, CAN bus, BLE |
-| Mobile | Android (Kotlin/Jetpack), React Native/Expo |
+| Mobile | Android (Kotlin/Compose), Kotlin Multiplatform, Flutter, React Native/Expo |
 | Blockchain | Solidity, ethers.js, OpenZeppelin, Uniswap, Coinbase CDP |
 | DevOps/Infra | Docker, Docker Compose, GCP, Firebase Hosting, Git |
 | Security | CAN-IDS design, PowerShell auditing, disk sanitization, attack simulation |
@@ -46,83 +46,77 @@
 ## 3. Projects
 
 ### 3.1 CAN Firewall — Inline Automotive Intrusion Prevention System
-*Personal/academic research project · IEEE-style research paper in progress · Aug 2026 – ongoing*
-**Repo:** `Reality373/CAN_Firewall` · **71 of 107 commits** (lead developer)
+*Research project · accepted for presentation at IEEE ICTBIG 2026 · Aug – Nov 2026*
+**Repo:** `Reality373/CAN_Firewall` · **104 of 143 commits** (lead developer)
 
-An inline, hardware-isolated Intrusion Prevention System for automotive CAN buses, built on an STM32F446RE and designed to protect safety-critical ECUs (engine, brakes, steering) from spoofing and DoS attacks — a real gap in vehicles that lack CAN-layer authentication or encryption.
+An inline, hardware-isolated Intrusion Prevention System for automotive CAN buses on an STM32F446RE, sitting between an untrusted segment and a protected one. Classical CAN has no source authentication or replay protection.
 
 **My contributions:**
-- Designed and implemented **Gate 1**, a statistical policy engine doing ID allowlisting, directional traffic enforcement between untrusted/protected CAN buses, DLC verification, and microsecond-resolution jitter/DoS detection using hardware timers (TIM5).
-- Designed and implemented **Gate 2**, a Mahalanobis-distance anomaly detector running on-device, evaluated against an Isolation Forest baseline and reduced from 4 features to 2 after empirically ruling out timing/entropy features against HCRL attack captures.
-- Built a **native C++ high-precision benchmarking engine** (kernel timestamping, `g++ -O3 -std=c++20`) to validate Gate 1 policy decisions with microsecond accuracy.
-- Built a **Flask + SocketIO + python-can attack-simulation dashboard** with live CAN frame monitoring, signal decoding, and injected spoofing/fuzzing/DoS attacks, plus a background ECU traffic simulator for realistic load testing.
-- Wrote and iterated the accompanying **IEEE-format research paper** (LaTeX), including literature review, benchmark tooling, and a submission/review cycle (multiple project review reports and presentations).
-- Performed hardware bring-up on a custom CAN carrier board (dual TJA1050 transceivers, level shifting) and ran bench validation against a Kvaser USBcan Light interface.
+- Designed and implemented **Gate 1**, a deterministic policy engine: ID allowlist, direction, DLC, a per-ID bit-invariant payload mask, GCRA rate conformance and a flood-tier repeated-payload check.
+- Designed and implemented **Gate 2**, an on-device Mahalanobis-distance anomaly detector over payload change and burst density, evaluated against an Isolation Forest baseline.
+- Built a **native C++ benchmarking engine**, a **Python/Kvaser measurement bench** and a **Flask + SocketIO attack-simulation dashboard**.
+- Wrote the accompanying **IEEE-format paper** as co-author.
+- Performed hardware bring-up on a custom CAN carrier board (dual TJA1050 transceivers, level shifting).
 
-**Measured results (from `findings.md`, generated directly from bench data):**
-- Both detection gates run in **1,065 CPU cycles/frame (5.92 µs)** — 3% of the 200 µs real-time deadline at 180 MHz.
-- **99.9% of RPM-spoofing and 99.0% of gear-spoofing attacks blocked**, with 96.9–97.1% of legitimate traffic still delivered.
-- **88.5% of fuzzing attacks blocked** at 99.0% legitimate throughput; 99.4% benign-traffic pass-through with zero false drops in the baseline capture.
-- Optimized Gate 2 from 2,284 → 832 cycles (2.7x) via compiler flag tuning (`-O2` vs `-Og`) and feature-set reduction.
+**Measured results (complete processed HCRL replays on hardware):**
+- Gate 1 blocked all 654,896 RPM-spoof, 582,725 of 597,250 gear-spoof (97.57%) and 6,679 of 6,681 fuzzing injections, delivering at least 99.95% of legitimate frames.
+- Largest observed two-gate cost: **2,557 cycles (14.2 µs)**, 7.1% of the 200 µs design budget.
+- Enabling both gates lowered gear blocking to 95.50% and cut legitimate delivery by 0.6–4.3 points (the timing-alarm bypass also differs), so **Gate 2 is disabled by default**.
 
-**Tech stack:** C/C++ (STM32 HAL, CMSIS-DSP), Python, Flask, SocketIO, python-can, LaTeX
+**Tech stack:** C/C++ (STM32 HAL, CMSIS), bxCAN, Python, SocketCAN, Flask, SocketIO, LaTeX
 
 ---
 
 ### 3.2 FiberOpticCalc — Professional PON Network Design App (Android)
-*Personal project · Published on Google Play · Jan 2026 – present*
-**Repo:** `Reality373/FiberOpticCalc` · **252 of 252 commits (100%)** — sole developer
+*Personal product, AuraByte Studios · Published on Google Play · Dec 2025 – present*
+**Repo:** `Reality373/FiberOpticCalc` · **730+ commits** — sole developer
 
-A native Android application for telecom engineers and field technicians to design and calculate optical power budgets for Passive Optical Networks (PON), combining precision optical-loss math with live geospatial network mapping. Published on the Google Play Store (`com.reality.fiberopticcalc`).
+A native Android application for telecom engineers and field technicians to design and calculate optical power budgets for Passive Optical Networks. Google Play (`com.reality.fiberopticcalc`): **6.29K installs, 2.29K active devices, 1.62K monthly active users, 4.6★** (Play Console, September 2026).
 
 **My contributions (sole developer, end-to-end):**
-- Built a **recursive optical power-budget calculator** supporting a full PON component library (OLTs, 1:2–1:128 splitters, asymmetric couplers, ODFs, splices, ONTs) with user-overridable loss constants (import/export via custom `.loss` files).
-- Implemented a **live map-based network designer** (OSM/OSMDroid + Google Maps) with GPS coordinate tagging, draggable route-bending for real-world cable paths, and a Haversine-based multi-segment distance engine.
-- Built an **OTDR fault-locator simulator** that traverses the network graph through asymmetric couplers with cycle detection, dropping interactive fault pins with GPS/"Open in Maps" integration.
-- Implemented **multi-identifier authentication** (email, username, phone, Google One-Tap) backed by Firestore user profiles, with cross-identifier password recovery.
-- Built the full **monetization stack**: Google Play Billing (v8) subscriptions, a 5-tier one-time "Buy Me a Coffee" flow (including anonymous purchases), real-time ad-free entitlement sync, and remote ad control via Firebase Remote Config.
-- Wrote and maintained Firebase Cloud Functions (Node.js) for backend billing/entitlement logic.
-- Sustained **252 commits over 8 months** as the sole engineer, from architecture through to a live Play Store release.
+- Built a **recursive optical power-budget calculator** over a full PON component library (OLTs, 1:2–1:128 splitters, asymmetric couplers, ODFs, splices, ONTs), with the engine in a pure **Kotlin Multiplatform** module reused by a web portal.
+- Implemented a **map-based network designer** (OSM/OSMDroid and Google Maps) with route bending and Haversine distances, and an **OTDR fault locator** with cycle detection.
+- Implemented multi-identifier authentication (email, username, phone, Google One-Tap) backed by Firestore.
+- Built the monetization stack: Google Play Billing, a Pro tier, and **server-authoritative export credits** in Cloud Functions with AdMob server-side verification.
+- Shipped a Pro-gated web portal on Firebase Hosting (fiber.aurabyte.pro) and ran security, privacy and Android-quality audits with automated tests.
 
-**Tech stack:** Kotlin, Android Jetpack (MVVM), Firebase (Auth, Firestore, Functions, Remote Config), Google Play Billing, OSMDroid, Google Maps SDK
+**Tech stack:** Kotlin, Jetpack Compose, Kotlin Multiplatform, Firebase, Cloud Functions, Google Play Billing, TypeScript, OSMDroid, Google Maps SDK
 
 ---
 
 ### 3.3 Abhyuday E-BAJA — Drive-by-Wire & Vehicle Telemetry System
-*Team engineering project (BAJA SAE-style vehicle team) · Jun 2025 – Aug 2026, spanning two seasons*
+*Team Abhyuday Racing (aBAJA) · Technical Lead & Department Head · Jan 2025 – present, two seasons*
 **Repos:** `Reality373/Abhyuday_DBW` (2025 season, 26/40 commits) · `Reality373/Abhyuday_DBW_2026` (2026 season, 35/87 commits) · `Reality373/DBW_2026_LOG` (4/4 commits, sole author)
 
-Embedded drive-by-wire (throttle, brake, and steer-by-wire) and telemetry system for an off-road racing vehicle, built across two seasons with a small embedded-systems team.
+Drive-by-wire (throttle, brake and steer) and telemetry system for an autonomous BAJA vehicle.
 
 **My contributions:**
-- Implemented **steer-by-wire and throttle-by-wire ECU logic on FreeRTOS**, communicating over CAN, replacing an earlier single-threaded design.
-- Built a **brake-by-wire controller** with dual-stage bang-bang actuation and CAN-based safety monitoring, later simplified by removing an unreliable WiFi control path in favor of hardened CAN.
-- Wrote low-level **sensor drivers**: Hall-effect wheel-speed sensing, AS5600 magnetic encoder interfacing, BNO08x/MPU6886 IMU integration via direct I2C register access (no vendor library), and a FlySky IBUS-to-CAN bridge with failsafe signal scaling.
-- Built a **real-time IMU/telemetry web dashboard**: an ESP32 web server streaming orientation and sensor data over WebSockets to a live 3D visualizer.
-- Integrated **BLE-based BMS telemetry**, reverse-engineering a JBD/Xiaoxiang 24S BMS's serial protocol after diagnosing MTU and connection-stability issues (documented in the accompanying engineering log).
-- Authored a standalone **engineering journal repo** (`DBW_2026_LOG`) documenting hardware bring-up, root-cause debugging (e.g., Kvaser CAN driver install on Fedora 43, BLE reconnect instability), and architecture decisions.
-- Refactored the WiFi/CAN handling architecture into dedicated FreeRTOS tasks for switch and sensor management to improve real-time reliability.
+- Implemented **steer-by-wire and throttle-by-wire ECU logic on FreeRTOS** over CAN.
+- Built a **brake-by-wire controller** with dual-stage bang-bang actuation and CAN-based safety monitoring.
+- Wrote **sensor drivers**: Hall-effect wheel speed, AS5600 magnetic encoder, BNO08x/MPU6886 IMUs via direct I2C register access, and a FlySky IBUS-to-CAN bridge with failsafe scaling.
+- Set up the **NVIDIA Jetson Orin NX** compute node, with CAN autostart and systemd services.
+- Built an IMU/telemetry web dashboard over WebSockets and **BLE BMS telemetry** after reverse-engineering a JBD/Xiaoxiang protocol.
+- Kept a standalone engineering journal of bring-up and root-cause debugging.
 
-**Tech stack:** C/C++ (Arduino/ESP-IDF), ESP32 (WROOM, C3, S3/Xiao), FreeRTOS, TWAI/CAN, Python (host-side control/plotting), MCP4725 DAC, BLE
+**Results:** 1st Place Autonomous Emergency Braking, aBAJA 2026 (100/100; 6.2 m halt) · overall Top 5 · 1st Place Manufacturing Excellence · 1st Runner-Up MATLAB Advanced Simulation · 1st Place Adaptive Cruise Control, aBAJA 2025 · about 50% DBW hardware cost reduction.
+
+**Tech stack:** C/C++ (Arduino/ESP-IDF, STM32 HAL), ESP32 (WROOM, C3, S3), STM32 Nucleo, Jetson Orin NX, FreeRTOS, TWAI/CAN, BLE, Python
 
 ---
 
 ### 3.4 CYO Image Search — Local-First Semantic Image Search Engine
-*Personal project · Jan – Jun 2026*
-**Repo:** `Reality373/Cyo_Image_Search` · **41 of 41 commits (100%)** — sole developer
+*Personal project · Jan – Sep 2026*
+**Repo:** `Reality373/Cyo_Image_Search` · **56 of 56 commits (100%)** — sole developer
 
-A privacy-first, fully local semantic image search engine ("Cognitive Yield Orchestrator") letting users search their personal photo library with natural-language queries, without any cloud upload.
+A fully local semantic image search engine ("Cognitive Yield Orchestrator"): natural-language search over a personal photo library with no cloud upload.
 
 **My contributions (sole developer):**
-- Built the full-stack architecture: **FastAPI backend** with a SQLAlchemy-backed indexing database, and a **React + Vite + Tailwind v4** frontend with a glassmorphism gallery UI.
-- Integrated a multi-model **AI vision pipeline**: OpenAI CLIP for zero-shot semantic classification, YOLOv8/RT-DETR for object detection, and EasyOCR for text-in-image extraction, unified into FAISS-backed vector search.
-- Implemented **tag contradiction resolution logic** to reconcile conflicting model outputs (e.g., people counts, scene classification) across the detection pipeline.
-- Built **document classification and metadata extraction** services layered on top of the OCR pipeline.
-- Designed **directory-based indexing** with a folder picker, host filesystem browsing, path-based image serving, and real-time indexing-status updates via a global Zustand store.
-- Containerized the system with **Docker/Docker Compose** for both dev and production, including GPU-aware setup scripting for Fedora 43 + NVIDIA CUDA.
-- Wrote architecture, implementation-status, and performance-benchmark documentation for the project.
+- Built the **FastAPI** backend with a SQLAlchemy indexing database and a **React + Vite + Tailwind** gallery.
+- Integrated **CLIP**, **YOLOv8/RT-DETR** and **EasyOCR** into FAISS vector search, with tag-contradiction resolution.
+- Added a repeatable benchmark, then fixed what it exposed: tag recall **0.603 → 0.718**, F1 0.459 → 0.503, peak GPU memory **1,956 → 1,121 MB**.
+- Added pause/resume indexing with persisted jobs, and Docker Compose with GPU-aware CUDA setup.
 
-**Tech stack:** Python, FastAPI, SQLAlchemy, PyTorch, CLIP, YOLOv8, EasyOCR, FAISS, React, Vite, Tailwind CSS, Zustand, Docker
+**Tech stack:** Python, FastAPI, SQLAlchemy, PyTorch, CLIP, YOLOv8, EasyOCR, FAISS, React, Docker
 
 ---
 
@@ -205,10 +199,10 @@ A cross-platform "snapshot & overlay" translator that captures on-screen content
 ---
 
 ### 3.10 Portfolio Website
-*Personal project · May 2026*
-**Repo:** `Reality373/Portfolio_saif` · **4 of 4 commits (100%)** — sole developer
+*Personal project · May 2026 – present*
+**Repo:** `Reality373/Portfolio_saif` · **30 of 30 commits (100%)** — sole developer
 
-Personal portfolio site built with Next.js and Tailwind CSS, featuring animated page transitions.
+Personal portfolio (saifx.space) with project case studies, a field-notes library and interactive CAN and braking demos.
 
 **Tech stack:** Next.js, TypeScript, Tailwind CSS, Framer Motion
 
@@ -224,9 +218,59 @@ Small-scale natural language processing experiments in Python (exploratory/learn
 
 ---
 
-## 4. Other Notable Utilities (not under version control)
+### 3.12 Speed Demon 2026 — Performance Rust
+*Competition, solo (team Roschefein) · Oct – Nov 2026*
+**Repo:** `Roschefein_SpeedDemon` · **91 commits**
 
-These are standalone scripts/tools present locally without Git history, included for completeness — worth a brief portfolio mention rather than a full case study:
+- Four **standard-library-only** Rust solvers: log ingestion, text indexing, CSV joins, shortest paths.
+- Ingestion: 32.0 s Python reference → **24 ms** on the official scoring box.
+- Public board at code freeze: ingest 30th/134, CSV join 31st/111, index 40th/104, paths 43rd/113.
+
+**Tech stack:** Rust, AVX2, mmap, Linux, Docker
+
+---
+
+### 3.13 LockedIN — Goal Countdown Wallpapers (Android)
+*Personal project, in development · Sep – Oct 2026* · **93 commits**, sole developer
+
+- Kotlin Multiplatform core under a Jetpack Compose app with 30 procedural themes, routines, streaks and widgets.
+- Fixed a backup-safety bug so a detected corruption no longer overwrites good daily copies.
+- 211 passing tests at the October audit, followed by 16 backup regression tests.
+
+---
+
+### 3.14 BillStudio — Offline-First GST Billing
+*In development · Nov 2026* · product owner & developer
+
+- Flutter app for GST invoicing, stock, expenses and reports; integer-paise money maths; Supabase backend with row-level security and edge functions.
+- 131 host tests passing; tenant isolation checked with a 9-check script.
+
+---
+
+### 3.15 Dum — Interactive Cooking Story
+*Personal project · Nov 2026* · **131 commits** · live at hyderabadi-biryani.vercel.app
+**Repo:** `Reality373/TheBiryani`
+
+- Zero-build, zero-dependency web piece across twelve chapters (ES modules, SVG, CSS, Web Audio).
+- Cut a heavy scene from 108 ms to 16.6 ms per frame; keyboard and tap alternatives for every drag.
+
+---
+
+### 3.16 PACT — Saved Reels to Actions (Android)
+*Early build · Sep – Nov 2026* · **43 commits**, sole developer
+
+- Share-sheet capture flow in Kotlin and Jetpack Compose against a simulated processing layer; the extraction backend is designed, not built.
+- 128 unit tests and 13 instrumented tests at the capture milestone.
+
+---
+
+## 4. Other Notable Utilities
+
+- **CMT AutoFiller** — Manifest V3 extension that fills Microsoft CMT submission forms from saved author and paper profiles.
+- **FiberOpticAdmin** — local-only Next.js dashboard for the FiberOpticCalc Firebase project.
+- **Fedora Hyprland setup** — keyboard-first desktop configuration with Material 3 theming and an installer.
+
+Standalone tools without Git history:
 
 - **ZeroByte** — a PySide6 desktop GUI for secure, certified disk wiping (drive detection, wipe engine, and wipe-completion certificate generation), aimed at NIST/DoD-style data sanitization workflows.
 - **VulnScan** — a Windows PowerShell system security auditor (OS/.NET fingerprinting, AMSI provider enumeration, installed AV/firewall rule inspection, autorun analysis) plus disk-image test fixtures for validating the scanner.
@@ -240,29 +284,34 @@ These are standalone scripts/tools present locally without Git history, included
 
 | Project | My Commits | Total Commits | Share | Active Period | Role |
 |---|---|---|---|---|---|
-| FiberOpticCalc | 252 | 252 | 100% | Jan 2026 – present (8 mo) | Sole developer |
-| CAN Firewall | 71 | 107 | 66% | Aug 2026 (ongoing) | Lead developer |
+| FiberOpticCalc | 762 | 773 | 99% | Jan 2026 – present | Sole developer |
+| CAN Firewall | 104 | 143 | 73% | Aug – Nov 2026 | Lead developer |
 | Abhyuday_DBW_2026 | 35 | 87 | 40% | May – Aug 2026 | Core contributor |
-| Cyo_Image_Search | 41 | 41 | 100% | Jan – Jun 2026 | Sole developer |
+| Cyo_Image_Search | 56 | 56 | 100% | Jan – Sep 2026 | Sole developer |
 | Abhyuday_DBW (2025) | 26 | 40 | 65% | Jun 2025 – Jan 2026 | Core contributor |
 | innovateyou (Suraksha360) | 20 | 38 | 53% | Feb – Aug 2026 | Core contributor |
 | CottonX | 13 | 16 | 81% | Apr 2026 (hackathon) | Lead developer |
 | DevClash_GoblinGang (ChainPilot) | 8 | 28 | 29% | Apr 2026 (hackathon) | Contributor |
 | Expert_Advisors | 9 | 15 | 60% | Feb – Jun 2026 | Primary developer |
-| Portfolio_saif | 4 | 4 | 100% | May 2026 | Sole developer |
+| Portfolio_saif | 30 | 30 | 100% | May – Sep 2026 | Sole developer |
 | DBW_2026_LOG | 4 | 4 | 100% | May 2026 | Sole author |
 | FloatingTranslator | 3 | 3 | 100% | Mar 2026 | Sole developer |
 | NLP | 2 | 2 | 100% | Jan 2026 | Sole author |
-| **Total** | **~488** | — | — | **Jun 2025 – Aug 2026 (~14 mo)** | **13 active repositories** |
+| TheBiryani (Dum) | 131 | 131 | 100% | Nov 2026 | Creator |
+| LockedIN | 93 | 93 | 100% | Sep – Oct 2026 | Sole developer |
+| Roschefein_SpeedDemon | 91 | 91 | 100% | Oct – Nov 2026 | Solo |
+| Billing-tool (BillStudio) | 77 | 77 | 100% | Nov 2026 | Product owner & developer |
+| PACT | 43 | 43 | 100% | Sep – Nov 2026 | Sole developer |
+
+The rows above are a selection. Across 26 repositories, 1,505 unique commits were authored between 24 June 2025 and 30 November 2026.
 
 **Headline numbers for resume use:**
-- **~488 commits** authored across **13 active repositories** over a 14-month span, spanning embedded systems, full-stack web, AI/ML, and blockchain domains.
-- **Sole developer** on 6 shipped/working projects (FiberOpticCalc, Cyo_Image_Search, Portfolio_saif, FloatingTranslator, DBW_2026_LOG, NLP), including one **published Google Play Store app**.
-- **Lead or majority contributor** (>50% of commits) on 6 of 13 team/collaborative repositories.
-- Built and validated an embedded intrusion-prevention system (CAN Firewall) achieving **99%+ attack-block rates** while adding **under 6 µs of per-frame processing latency** (3% of a 200 µs real-time budget) — measured and reproducible from committed benchmark data.
-- Shipped a production Android app (FiberOpticCalc) with a **live billing/subscription system**, cloud auth, and geospatial engineering tools, sustained over **252 commits / 8 months** as sole engineer.
+- **1,500+ commits** since mid-2025, spanning embedded systems, mobile, web, performance Rust and AI/ML.
+- One **published Google Play app** (6.29K installs, September 2026) built solo, and a CAN firewall paper **accepted at IEEE ICTBIG 2026**.
 - Contributed to **2 hackathon projects** (CottonX, ChainPilot) built at Devclash Pune within 48-hour timeframes, including live smart-contract deployment to a public testnet/mainnet explorer (Basescan).
 - Delivered a two-season embedded **drive-by-wire vehicle control system** (throttle/brake/steer-by-wire over CAN with FreeRTOS), including custom sensor drivers written without vendor libraries (direct I2C register access).
+
+*Counting scope: FiberOpticCalc counts all branches (590 of its 762 are on `master`); CAN Firewall counts the checked-out branch only, because one pack file has no index; older rows count the default branch.*
 
 *Note on methodology: commit/line counts are derived directly from `git log`/`git shortlog` filtered by author email/username, counting only Git-tracked files (respecting each repo's `.gitignore`). Raw insertion/deletion line counts were intentionally omitted from the summary table above where repositories mix in generated build artifacts (e.g., `.o`/`.d`/`.su` compiler output committed in early embedded repos) or vendored libraries, which would inflate hand-written LOC figures — use commit counts and the qualitative contribution notes above as the more reliable resume metric.*
 

@@ -7,19 +7,21 @@ import { SITE } from '@/lib/constants';
 import ThemeToggle from './ThemeToggle';
 import GitHubHoverPreview from './GitHubHoverPreview';
 import ResumeDropdown from './ResumeDropdown';
+import { useHUD } from './HUDProvider';
 import { FaBars, FaTimes, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
 const NAV_LINKS = [
-  { href: '#skills', label: 'Skills', index: '01' },
-  { href: '#stories', label: 'Stories', index: '02' },
-  { href: '#demos', label: 'Demos', index: '03' },
-  { href: '#projects', label: 'Projects', index: '04' },
+  { href: '#projects', label: 'Work', index: '01' },
+  { href: '#demos', label: 'Playground', index: '02' },
+  { href: '#skills', label: 'Toolkit', index: '03' },
+  { href: '#stories', label: 'Notes', index: '04' },
   { href: '#contact', label: 'Contact', index: '05' },
 ];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { openRecruiterModal } = useHUD();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -50,7 +52,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-5">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -60,6 +62,18 @@ export default function Header() {
               {link.label}
             </a>
           ))}
+
+          {/* Recruiter Match & JD Analyzer CTA */}
+          <button
+            type="button"
+            onClick={openRecruiterModal}
+            className="font-mono text-xs px-2.5 py-1.5 rounded-sm bg-amber/15 border border-amber/60 text-amber hover:bg-amber hover:text-ink-950 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
+            title="Analyze your Job Description against Saif's verified experience"
+          >
+            <span>🎯</span>
+            <span className="font-semibold">Recruiter Match</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+          </button>
 
           {/* Social icons with GitHub live hover preview */}
           <div className="flex items-center gap-3 pl-2 border-l border-ink-600">
@@ -103,7 +117,17 @@ export default function Header() {
         </nav>
 
         {/* Mobile controls */}
-        <div className="md:hidden flex items-center gap-2.5 z-20">
+        <div className="lg:hidden flex items-center gap-2 z-20">
+          <button
+            type="button"
+            onClick={openRecruiterModal}
+            className="font-mono text-[11px] px-2 py-1 rounded-sm bg-amber/15 border border-amber/60 text-amber flex items-center gap-1"
+            title="Recruiter Match Engine"
+          >
+            <span>🎯</span>
+            <span className="font-semibold">Match</span>
+          </button>
+
           <GitHubHoverPreview placement="bottom">
             <button
               type="button"
@@ -114,29 +138,13 @@ export default function Header() {
             </button>
           </GitHubHoverPreview>
 
-          <a
-            href={SITE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-paper-muted hover:text-trace p-1.5 flex items-center"
-          >
-            <FaLinkedin size={16} />
-          </a>
-          <a
-            href={`mailto:${SITE.email}`}
-            aria-label="Email"
-            className="text-paper-muted hover:text-amber p-1.5 flex items-center"
-          >
-            <FaEnvelope size={15} />
-          </a>
-
           <ThemeToggle />
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 rounded-sm border border-ink-600 bg-ink-900/80 text-paper hover:text-amber transition-colors ml-1"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <FaTimes size={14} /> : <FaBars size={14} />}
           </button>
@@ -151,9 +159,27 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden border-b border-ink-600 bg-ink-950/98 backdrop-blur-xl overflow-hidden px-6 pb-6 pt-2"
+            className="lg:hidden border-b border-ink-600 bg-ink-950 max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pb-6 pt-2"
           >
             <div className="flex flex-col space-y-3 pt-2">
+              {/* Mobile Recruiter Match Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openRecruiterModal();
+                }}
+                className="w-full font-mono text-xs py-2.5 px-3 rounded-sm bg-amber text-ink-950 font-bold flex items-center justify-between shadow-md"
+              >
+                <span className="flex items-center gap-2">
+                  <span>🎯</span>
+                  <span>Recruiter Match &amp; JD Analyzer</span>
+                </span>
+                <span className="text-[10px] bg-ink-950/20 px-1.5 py-0.2 rounded font-semibold">
+                  Test Fit →
+                </span>
+              </button>
+
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}

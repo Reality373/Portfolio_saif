@@ -41,8 +41,8 @@ export default function CanSimulator() {
   const [stats, setStats] = useState({
     totalFrames: 142,
     blockedAttacks: 18,
-    avgLatency: '5.92 µs',
-    blockRate: '99.9%',
+    avgLatency: '≤14.2 µs',
+    blockRate: '100%',
   });
   const [activeAlert, setActiveAlert] = useState<string | null>(null);
   const feedRef = useRef<HTMLDivElement | null>(null);
@@ -76,13 +76,13 @@ export default function CanSimulator() {
             name: 'SPOOF_RPM_ATTACK',
             source: 'Untrusted OBD-II Port',
             data: 'FF FF 21 00 00 00 00 00',
-            latency: '5.92 µs',
+            latency: '≤14.2 µs',
             status: 'BLOCKED',
             reason: 'Gate 2: Mahalanobis Anomaly D_M=14.82 > 4.2',
             timestamp: timeStr,
           };
           setFrames((prev) => [newFrame, ...prev.slice(0, 19)]);
-          setActiveAlert('Gate 2 Anomaly Detector: Injected RPM Spoofing Frame Intercepted & Dropped (5.92µs)');
+          setActiveAlert('Gate 2 Anomaly Detector: Injected RPM Spoofing Frame Intercepted & Dropped (≤14.2µs)');
           setStats((prev) => ({
             ...prev,
             totalFrames: prev.totalFrames + 1,
@@ -118,7 +118,7 @@ export default function CanSimulator() {
             timestamp: timeStr,
           };
           setFrames((prev) => [newFrame, ...prev.slice(0, 19)]);
-          setActiveAlert('Gate 1 Statistical Engine: 88.5% Fuzzing Payload Filtered Under Burst Load');
+          setActiveAlert('Gate 1 Policy Engine: 99.97% of replayed fuzzing injections blocked');
           setStats((prev) => ({
             ...prev,
             totalFrames: prev.totalFrames + 1,
@@ -163,7 +163,7 @@ export default function CanSimulator() {
               CAN Bus Inline Intrusion Prevention Simulator
             </h2>
             <p className="text-paper-muted font-mono text-xs sm:text-sm mt-1">
-              Live simulation of Gate 1 (Statistical Allowlist) and Gate 2 (Mahalanobis Anomaly Engine on STM32F446RE).
+              Illustrative simulation of Gate 1 (policy engine) and the opt-in Gate 2 (Mahalanobis anomaly engine) on an STM32F446RE.
             </p>
           </div>
 
@@ -258,11 +258,11 @@ export default function CanSimulator() {
             {/* Metrics Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-ink-600">
               <div className="bg-ink-950/60 p-2.5 rounded-sm border border-ink-600 text-center">
-                <div className="font-display font-semibold text-lg text-trace">5.92 µs</div>
+                <div className="font-display font-semibold text-lg text-trace">≤14.2 µs</div>
                 <div className="font-mono text-[9px] uppercase tracking-wider text-paper-dim">Latency</div>
               </div>
               <div className="bg-ink-950/60 p-2.5 rounded-sm border border-ink-600 text-center">
-                <div className="font-display font-semibold text-lg text-amber">99.9%</div>
+                <div className="font-display font-semibold text-lg text-amber">100%</div>
                 <div className="font-mono text-[9px] uppercase tracking-wider text-paper-dim">Spoof Block</div>
               </div>
               <div className="bg-ink-950/60 p-2.5 rounded-sm border border-ink-600 text-center">
@@ -355,7 +355,7 @@ export default function CanSimulator() {
               <span className="flex items-center gap-1.5">
                 <FaInfoCircle className="text-trace" /> Verified on custom STM32 carrier + Kvaser USBcan Light
               </span>
-              <span>1,065 CPU cycles / frame</span>
+              <span>≤2,557 CPU cycles / frame</span>
             </div>
           </div>
         </div>

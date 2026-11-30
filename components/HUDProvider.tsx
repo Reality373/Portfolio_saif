@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getOrFetchGitHubData } from '@/lib/github';
+import RecruiterMatchModal from './RecruiterMatchModal';
 
 export interface HUDSettings {
   canSimulator: boolean;
@@ -30,6 +31,9 @@ interface HUDContextType {
   isSettingsOpen: boolean;
   setIsSettingsOpen: (open: boolean) => void;
   toggleSettingsPanel: () => void;
+  isRecruiterModalOpen: boolean;
+  setIsRecruiterModalOpen: (open: boolean) => void;
+  openRecruiterModal: () => void;
 }
 
 const HUDContext = createContext<HUDContextType | undefined>(undefined);
@@ -39,6 +43,7 @@ const STORAGE_KEY = 'saif-portfolio-hud-settings';
 export function HUDProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettingsState] = useState<HUDSettings>(DEFAULT_HUD_SETTINGS);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isRecruiterModalOpen, setIsRecruiterModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -99,6 +104,10 @@ export function HUDProvider({ children }: { children: React.ReactNode }) {
     setIsSettingsOpen((prev) => !prev);
   };
 
+  const openRecruiterModal = () => {
+    setIsRecruiterModalOpen(true);
+  };
+
   return (
     <HUDContext.Provider
       value={{
@@ -110,9 +119,17 @@ export function HUDProvider({ children }: { children: React.ReactNode }) {
         isSettingsOpen,
         setIsSettingsOpen,
         toggleSettingsPanel,
+        isRecruiterModalOpen,
+        setIsRecruiterModalOpen,
+        openRecruiterModal,
       }}
     >
       {children}
+      {/* Globally mounted interactive Recruiter Match & JD Analyzer Modal */}
+      <RecruiterMatchModal
+        isOpen={isRecruiterModalOpen}
+        onClose={() => setIsRecruiterModalOpen(false)}
+      />
     </HUDContext.Provider>
   );
 }

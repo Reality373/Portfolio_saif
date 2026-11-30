@@ -30,7 +30,7 @@ interface CommandItem {
 }
 
 export default function CommandPalette() {
-  const { settings, toggleSettingsPanel } = useHUD();
+  const { settings, toggleSettingsPanel, openRecruiterModal } = useHUD();
   const { resolvedTheme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -64,6 +64,19 @@ export default function CommandPalette() {
   }, [isOpen]);
 
   const allCommands: CommandItem[] = [
+    // Recruiter Match Quick Launcher
+    {
+      id: 'act-recruiter-match',
+      category: 'Actions',
+      title: '🎯 Recruiter Match & JD Fit Analyzer',
+      subtitle: 'Paste any job description to evaluate technical fit, match score & evidence',
+      icon: FaSearch,
+      action: () => {
+        setIsOpen(false);
+        openRecruiterModal();
+      },
+    },
+
     // Navigation
     {
       id: 'nav-skills',
@@ -88,9 +101,20 @@ export default function CommandPalette() {
       },
     },
     {
+      id: 'nav-demos',
+      category: 'Navigation',
+      title: 'Go to 03 · Interactive Demos',
+      subtitle: 'AEB Autonomous Braking Simulation & CAN Bus Firewall',
+      icon: FaSlidersH,
+      action: () => {
+        setIsOpen(false);
+        window.location.href = '#demos';
+      },
+    },
+    {
       id: 'nav-projects',
       category: 'Navigation',
-      title: 'Go to 03 · Selected Projects',
+      title: 'Go to 04 · Selected Projects',
       subtitle: 'Flagship builds & track record',
       icon: FaFolder,
       action: () => {
@@ -101,8 +125,8 @@ export default function CommandPalette() {
     {
       id: 'nav-contact',
       category: 'Navigation',
-      title: 'Go to 04 · Contact',
-      subtitle: 'Get in touch for embedded / full-stack work',
+      title: 'Go to 05 · Transmission Terminal & Contact',
+      subtitle: 'Direct encrypted transmission channel',
       icon: FaEnvelope,
       action: () => {
         setIsOpen(false);
@@ -112,10 +136,10 @@ export default function CommandPalette() {
 
     // Actions
     {
-      id: 'act-theme',
+      id: 'act-toggle-theme',
       category: 'Actions',
-      title: `Toggle Theme (Currently: ${resolvedTheme})`,
-      subtitle: 'Switch between light and dark mode',
+      title: `Switch Theme to ${resolvedTheme === 'dark' ? 'Light' : 'Dark'} Mode`,
+      subtitle: `Current theme: ${resolvedTheme}`,
       icon: resolvedTheme === 'dark' ? FaSun : FaMoon,
       action: () => {
         toggleTheme();
@@ -214,96 +238,100 @@ export default function CommandPalette() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-            className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-start justify-center pt-20 p-4"
-            onClick={() => setIsOpen(false)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-start justify-center pt-20 p-4"
+          onClick={() => setIsOpen(false)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <motion.div
+            className="w-full max-w-xl bg-ink-900 border border-ink-600 rounded-md shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+            initial={{ scale: 0.95, y: -10 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.95, y: -10 }}
+            transition={{ type: 'spring', stiffness: 350, damping: 25 }}
           >
-            <motion.div
-              className="bg-ink-900 border border-ink-600 max-w-xl w-full rounded-md shadow-2xl overflow-hidden font-mono"
-              onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.96, opacity: 0, y: -10 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0, y: -10 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-            >
-              {/* Search bar header */}
-              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-ink-600 bg-ink-950/60">
-                <FaSearch className="text-paper-dim text-sm" />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setSelectedIndex(0);
-                  }}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Type a command, project, or story..."
-                  className="w-full bg-transparent text-paper placeholder:text-paper-dim text-sm focus:outline-none"
-                />
+            {/* Search Input Bar */}
+            <div className="flex items-center px-4 py-3 border-b border-ink-600 bg-ink-950/60">
+              <FaSearch className="text-paper-dim mr-3 text-sm" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(0);
+                }}
+                onKeyDown={handleKeyDown}
+                placeholder="Type a command, JD search, skill, story, or project..."
+                className="w-full bg-transparent text-paper placeholder:text-paper-dim/60 font-mono text-sm focus:outline-none"
+              />
+              {query && (
                 <button
-                  onClick={() => setIsOpen(false)}
-                  className="text-paper-dim hover:text-amber p-1 rounded transition-colors"
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="text-paper-dim hover:text-paper text-xs mr-2"
                 >
-                  <FaTimes size={14} />
+                  <FaTimes />
                 </button>
-              </div>
+              )}
+              <kbd className="hidden sm:inline px-1.5 py-0.5 bg-ink-900 border border-ink-600 rounded text-[10px] text-paper-dim font-mono">
+                ESC
+              </kbd>
+            </div>
 
-              {/* Commands List */}
-              <div className="max-h-[360px] overflow-y-auto p-2 divide-y divide-ink-600/30">
-                {filteredCommands.length === 0 ? (
-                  <div className="p-8 text-center text-paper-dim text-xs">
-                    No matching commands found for &ldquo;{query}&rdquo;
-                  </div>
-                ) : (
-                  filteredCommands.map((cmd, idx) => {
-                    const isSelected = idx === selectedIndex;
-                    const Icon = cmd.icon;
-                    return (
-                      <div
-                        key={cmd.id}
-                        onClick={cmd.action}
-                        onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`flex items-center justify-between p-3 rounded-sm cursor-pointer transition-colors text-xs ${
-                          isSelected
-                            ? 'bg-amber/15 text-paper border border-amber/30'
-                            : 'text-paper-muted hover:bg-ink-800'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 overflow-hidden">
-                          <Icon className={isSelected ? 'text-amber' : 'text-trace'} />
-                          <div className="truncate">
-                            <div className={`font-medium ${isSelected ? 'text-amber font-semibold' : 'text-paper'}`}>
-                              {cmd.title}
-                            </div>
-                            {cmd.subtitle && (
-                              <div className="text-[10px] text-paper-dim truncate">{cmd.subtitle}</div>
-                            )}
-                          </div>
-                        </div>
-                        <span className="text-[10px] text-paper-dim uppercase shrink-0 px-1.5 py-0.5 bg-ink-950/60 rounded border border-ink-600">
-                          {cmd.category}
-                        </span>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-
-              {/* Footer hotkeys */}
-              <div className="px-4 py-2 bg-ink-950 border-t border-ink-600 text-[10px] text-paper-dim flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span>Use ↑↓ to navigate</span>
-                  <span>↵ to select</span>
-                  <span>ESC to close</span>
+            {/* Command List Results */}
+            <div className="max-h-80 overflow-y-auto p-2 divide-y divide-ink-800/40 font-mono text-xs">
+              {filteredCommands.length === 0 ? (
+                <div className="p-6 text-center text-paper-dim">
+                  No commands matching &quot;{query}&quot;
                 </div>
-                <span className="text-trace">HUD Command Bar</span>
-              </div>
-            </motion.div>
+              ) : (
+                filteredCommands.map((cmd, idx) => {
+                  const Icon = cmd.icon;
+                  const isSelected = idx === selectedIndex;
+                  return (
+                    <div
+                      key={cmd.id}
+                      onClick={() => cmd.action()}
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      className={`px-3 py-2 rounded-sm cursor-pointer flex items-center justify-between transition-colors ${
+                        isSelected
+                          ? 'bg-amber/20 text-paper border border-amber/40 shadow-xs'
+                          : 'text-paper-muted hover:bg-ink-800/50 hover:text-paper'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className={isSelected ? 'text-amber' : 'text-trace'}>
+                          <Icon size={13} />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-paper truncate">{cmd.title}</div>
+                          {cmd.subtitle && (
+                            <div className="text-[10px] text-paper-dim truncate">
+                              {cmd.subtitle}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <span className="text-[9px] px-1.5 py-0.2 rounded-xs bg-ink-950 border border-ink-600/70 text-paper-dim uppercase shrink-0">
+                        {cmd.category}
+                      </span>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Footer helper */}
+            <div className="px-4 py-2 border-t border-ink-600 bg-ink-950/80 flex items-center justify-between text-[10px] font-mono text-paper-dim">
+              <span>Use ↑ ↓ to navigate, ↵ to execute</span>
+              <span>Saif Shikalgar Command Console</span>
+            </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

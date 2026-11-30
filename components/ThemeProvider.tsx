@@ -15,8 +15,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -25,8 +25,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (stored && ['dark', 'light', 'system'].includes(stored)) {
       setThemeState(stored);
     } else {
-      // Default to dark mode for the signature cyber/hardware look, but respect system if set
-      setThemeState('dark');
+      // Start with warm paper; preserve an explicitly saved theme.
+      setThemeState('light');
     }
   }, []);
 

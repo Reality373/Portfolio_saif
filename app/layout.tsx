@@ -1,17 +1,20 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { Syne, Manrope, JetBrains_Mono } from 'next/font/google';
 import './styles/globals.css';
 import './styles/animations.css';
+import './styles/studio.css';
+import './styles/fieldbook.css';
+import MotionProvider from '@/components/MotionProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { HUDProvider } from '@/components/HUDProvider';
 
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-display',
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-sans',
@@ -65,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`light ${syne.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -75,7 +78,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var stored = localStorage.getItem('saif-portfolio-theme');
-                  var isDark = stored ? stored === 'dark' || (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) : true;
+                  var isDark = stored ? stored === 'dark' || (stored === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches) : false;
                   if (isDark) {
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');
@@ -91,7 +94,9 @@ export default function RootLayout({
       </head>
       <body className="bg-ink-950 text-paper font-sans antialiased selection:bg-amber selection:text-ink-950">
         <ThemeProvider>
-          <HUDProvider>{children}</HUDProvider>
+          <MotionProvider>
+            <HUDProvider>{children}</HUDProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
