@@ -7,7 +7,7 @@ interface EditorialSummary {
 export const projectEditorial: Record<string, EditorialSummary> = {
   'can-firewall': {
     question: 'How do you reject malicious vehicle messages without missing a real-time deadline?',
-    approach: 'I paired a statistical policy gate with an on-device anomaly detector, then reduced the feature set and measured the processing cost against the available time budget.',
+    approach: 'I paired a deterministic policy gate with an on-device anomaly detector, measured both on hardware against the time budget, and made the anomaly gate opt-in when the replays showed it cost more delivery than it added in blocking.',
   },
   fiberopticcalc: {
     question: 'How do you bring optical network calculations and map-based planning into a field engineer’s pocket?',

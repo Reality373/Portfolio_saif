@@ -32,7 +32,7 @@ export const SITE = {
     'Robotics & Controls',
   ],
   pitch:
-    'I build systems end to end — from microsecond-precision firmware on bare metal to production apps with real users. Recent work spans an automotive intrusion-prevention firewall, a published Android app, and a local-first AI image search engine.',
+    'I build systems end to end — from microsecond-precision firmware on bare metal to production apps with real users. Recent work spans an automotive intrusion-prevention firewall accepted at IEEE ICTBIG 2026, a published Android app with a web portal, and performance-tuned Rust.',
   email: '15974saif@gmail.com',
   github: 'https://github.com/Reality373',
   linkedin: 'https://linkedin.com/in/reality373',
@@ -40,10 +40,10 @@ export const SITE = {
 };
 
 export const STATS = [
-  { label: 'Commits shipped', value: '520', suffix: '+' },
-  { label: 'Public repositories', value: '22', suffix: '' },
-  { label: 'Total App Installs', value: '5.73', suffix: 'K+' },
-  { label: 'Active Devices / Users', value: '2.09', suffix: 'K+' },
+  { label: 'Commits authored', value: '1,500', suffix: '+' },
+  { label: 'Original public repos', value: '21', suffix: '' },
+  { label: 'Total App Installs', value: '6.29', suffix: 'K+' },
+  { label: 'Active Devices', value: '2.29', suffix: 'K+' },
 ];
 
 export interface SkillCategory {
@@ -64,7 +64,7 @@ export const SKILLS: SkillCategory[] = [
       'Bare-Metal C / C++',
       'CAN Bus 2.0B / TWAI',
       'Direct Register Drivers',
-      'Microsecond Latency (5.92µs)',
+      'Microsecond Latency (≤14.2µs)',
       'I2C / SPI / UART',
     ],
   },
@@ -104,6 +104,8 @@ export const SKILLS: SkillCategory[] = [
       'Kotlin & Android Jetpack',
       'Coroutines & Flow',
       'MVVM Architecture',
+      'Kotlin Multiplatform',
+      'Flutter / Dart',
       'Play Billing SDK',
       'OpenStreetMap SDK',
       'Firebase Auth & Firestore',
@@ -130,6 +132,7 @@ export const SKILLS: SkillCategory[] = [
     skills: [
       'Next.js 14 & React',
       'TypeScript & Tailwind CSS',
+      'Rust (SIMD / mmap)',
       'Node.js / Express',
       'Docker & GCP',
       'Solidity Smart Contracts',

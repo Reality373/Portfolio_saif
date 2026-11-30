@@ -4,34 +4,35 @@ export const projects: ProjectData[] = [
   {
     id: 'can-firewall',
     title: 'CAN Firewall',
-    tagline: 'Inline intrusion-prevention system for automotive CAN buses',
-    period: 'Aug 2026 – ongoing',
-    role: 'Lead developer · 71/107 commits',
-    description: `An inline, hardware-isolated Intrusion Prevention System for automotive CAN buses on an STM32F446RE, protecting safety-critical ECUs (engine, brakes, steering) from spoofing and DoS attacks — a real gap in vehicles without CAN-layer authentication or encryption.
+    tagline: 'Inline intrusion-prevention system for automotive CAN buses · accepted at IEEE ICTBIG 2026',
+    period: 'Aug – Nov 2026',
+    role: 'Lead developer · paper co-author',
+    description: `An inline, hardware-isolated Intrusion Prevention System for automotive CAN buses on an STM32F446RE. It sits between an untrusted segment and a protected one (engine, brakes, steering) and decides frame by frame what is allowed to cross, because classical CAN has no source authentication or replay protection.
 
-Designed Gate 1, a statistical policy engine doing ID allowlisting, directional traffic enforcement, DLC verification, and microsecond-resolution jitter/DoS detection using hardware timers. Designed Gate 2, an on-device Mahalanobis-distance anomaly detector, benchmarked against an Isolation Forest baseline and reduced from 4 to 2 features after empirical validation against HCRL attack captures.
+Gate 1 is a deterministic policy engine: ID allowlist, direction, DLC, a per-ID bit-invariant payload mask, GCRA rate conformance and a flood-tier repeated-payload check. Gate 2 is an on-device Mahalanobis-distance anomaly detector over payload change and burst density, chosen after an Isolation Forest and two of four features were measured out.
 
-Built a native C++ high-precision benchmarking engine for policy validation, a Flask + SocketIO + python-can attack-simulation dashboard with live traffic monitoring and injected spoofing/fuzzing/DoS attacks, and performed hardware bring-up on a custom CAN carrier board validated against a Kvaser USBcan Light. Writing the accompanying IEEE-format research paper.`,
+Hardware replays of the processed HCRL captures showed that Gate 2 added little blocking and cost legitimate delivery, so Gate 1 is now the default and Gate 2 is opt-in. The work includes a Python/Kvaser measurement bench, a Flask + SocketIO attack-simulation dashboard, a native C++ benchmarking engine and a custom CAN carrier board. The paper was accepted for presentation at IEEE ICTBIG 2026.`,
     technologies: [
       'C/C++',
       'STM32 HAL',
-      'CMSIS-DSP',
+      'bxCAN',
+      'CMSIS',
       'Python',
+      'SocketCAN',
       'Flask',
-      'SocketIO',
-      'python-can',
       'LaTeX',
     ],
     achievements: [
-      'Both detection gates run in 1,065 CPU cycles/frame (5.92 µs) — 3% of the 200 µs real-time deadline',
-      '99.9% of RPM-spoofing and 99.0% of gear-spoofing attacks blocked',
-      '88.5% of fuzzing attacks blocked at 99.0% legitimate throughput',
-      'Optimized Gate 2 from 2,284 → 832 cycles (2.7x) via compiler tuning and feature reduction',
+      'Gate 1 blocked all 654,896 RPM-spoof, 97.57% of gear-spoof and 6,679 of 6,681 fuzzing injections on complete processed replays',
+      '99.95% or more of legitimate frames delivered by Gate 1 across the benign and attack replays',
+      'Largest observed two-gate cost: 2,557 cycles (14.2 µs), 7.1% of the 200 µs design budget',
+      'Reported the limit openly: these gates cannot reliably stop a spoofer that matches a legitimate ID and cadence',
+      'Paper accepted at IEEE ICTBIG 2026 (Indore, December 2026)',
     ],
     metrics: [
-      { label: 'Attack block rate', value: '99%+' },
-      { label: 'Per-frame latency', value: '5.92µs' },
-      { label: 'RT budget used', value: '3%' },
+      { label: 'Attack block (Gate 1)', value: '97.6–100%' },
+      { label: 'Legit delivered', value: '99.95%+' },
+      { label: 'Worst gate cost', value: '14.2µs' },
     ],
     links: { github: 'https://github.com/Reality373/CAN_Firewall' },
     tier: 'flagship',
@@ -39,36 +40,36 @@ Built a native C++ high-precision benchmarking engine for policy validation, a F
   {
     id: 'fiberopticcalc',
     title: 'FiberOpticCalc',
-    tagline: 'Professional PON network design app — published on Google Play',
+    tagline: 'Professional PON network design app — on Google Play, with a Pro web portal',
     period: 'Dec 2025 – present',
-    role: 'Lead Android App Developer, AuraByte Studios · sole developer, 252 commits',
-    description: `A native Android application for telecom engineers and field technicians to design and calculate optical power budgets for Passive Optical Networks, combining precision optical-loss math with live geospatial network mapping. Published on the Google Play Store with 5.73K+ installs, 2.09K+ active devices, and a 4.6★ rating.
+    role: 'Founder & sole developer, AuraByte Studios · 730+ commits',
+    description: `A native Android application for telecom engineers and field technicians to design and calculate optical power budgets for Passive Optical Networks, combining optical-loss math with live geospatial network mapping. On Google Play with 6.29K installs, 2.29K active devices and a 4.6★ rating (Play Console, September 2026).
 
-Built a recursive optical power-budget calculator supporting a full PON component library (OLTs, splitters, ODFs, splices, ONTs) with user-overridable loss constants, a live map-based network designer (OSM/Google Maps) with GPS route-bending and a Haversine multi-segment distance engine, and an OTDR fault-locator simulator that traverses the network graph with cycle detection.
+Core tools include a recursive power-budget calculator over a full PON component library (OLTs, splitters, couplers, ODFs, splices, ONTs), a map-based network designer (OSM and Google Maps) with route bending and Haversine distances, an OTDR fault locator with cycle detection, field photos, PDF/CSV reports and seven app languages. The optical engine lives in a pure Kotlin Multiplatform module that the web portal reuses.
 
-Engineered the UI in Jetpack Compose within an MVVM architecture following SOLID design principles, implemented Google Cloud serverless microservices as REST APIs for subscription validation and webhook processing, and built an Atomic Persistence engine to prevent data corruption and achieve 0.00% ANR. Also shipped multi-identifier authentication and the full monetization stack: Play Billing subscriptions, a 5-tier coffee-support flow, real-time entitlement sync, and remote ad control via Firebase Remote Config.`,
+Version 2.4, tagged in November 2026, adds a Pro tier through Play Billing, server-authoritative export credits in Cloud Functions with AdMob server-side verification, licensed Esri report maps with an OpenStreetMap fallback, a Pro-gated web portal at fiber.aurabyte.pro, and several rounds of security, privacy and Android-quality audits. A Material 3 redesign and a plant-level cable view are in development.`,
     technologies: [
       'Kotlin',
-      'Android Jetpack (MVVM)',
+      'Jetpack Compose',
+      'Kotlin Multiplatform',
       'Firebase',
-      'Google Cloud Platform',
+      'Cloud Functions',
       'Google Play Billing',
-      'OSMDroid',
-      'Google Maps SDK',
+      'TypeScript (web portal)',
+      'OSMDroid / Google Maps',
     ],
     achievements: [
-      '252 commits over 8 months as sole engineer, scaled to 5.73K+ total installs and 2.09K+ active devices',
-      '4.6 / 5.0 Google Play Store rating with 45.0% store listing conversion rate',
-      '1.54K+ Monthly Active Users (MAU) and 0.00% ANR rate with atomic write persistence',
-      'Recursive power-budget engine across a full PON component library',
-      'Live GPS-based network designer with OTDR fault-locator simulation',
-      'GCP serverless microservices for billing/entitlement and cloud sync',
+      '6.29K installs, 2.29K active devices and 1.62K monthly active users (September 2026)',
+      '4.6★ Google Play rating and 43.5% store-listing conversion (28-day average)',
+      'Server-authoritative credit ledger (reserve / commit / release) shared by Android and web exports',
+      'Pro-gated web portal live on Firebase Hosting, reusing the Kotlin Multiplatform engine',
+      'Audit-driven hardening with automated tests across the core, app, Cloud Functions and Firestore rules',
     ],
     metrics: [
-      { label: 'Total Installs', value: '5.73K+' },
-      { label: 'Active Devices', value: '2.09K+' },
+      { label: 'Total Installs', value: '6.29K' },
+      { label: 'Active Devices', value: '2.29K' },
       { label: 'Play Rating', value: '4.6★' },
-      { label: 'Conversion', value: '45.0%' },
+      { label: 'Monthly Active', value: '1.62K' },
     ],
     gallery: [
       { label: 'Power Budget Calculator', variant: 'calc-screen' },
@@ -79,6 +80,7 @@ Engineered the UI in Jetpack Compose within an MVVM architecture following SOLID
       github: 'https://github.com/Reality373/FiberOpticCalc',
       playStore:
         'https://play.google.com/store/apps/details?id=com.reality.fiberopticcalc&hl=en_IN',
+      live: 'https://fiber.aurabyte.pro',
     },
     tier: 'flagship',
   },
@@ -104,7 +106,8 @@ Assembled and set up the vehicle's NVIDIA Jetson Orin NX compute node, and — d
       'BLE',
     ],
     achievements: [
-      '1st Place, Autonomous Emergency Braking — National aBAJA 2026 (6.2m halt on a 6.0m target)',
+      '1st Place, Autonomous Emergency Braking — National aBAJA 2026, scored 100/100 (6.2m halt on a 6.0m target)',
+      'Overall Top 5 — aBAJA SAEINDIA 2026',
       '1st Place, Manufacturing Excellence Award — National aBAJA 2026, for the DBW system design',
       '1st Runner-Up, MATLAB Advanced Simulation — National aBAJA 2026, GPS point-to-point autonomous traversal',
       '1st Place, Adaptive Cruise Control — aBAJA 2025 (Phase 3), after an emergency 8-hour STM32→ESP32 circuit rebuild 1 week before Phase 2 evaluation',
@@ -123,13 +126,13 @@ Assembled and set up the vehicle's NVIDIA Jetson Orin NX compute node, and — d
     id: 'cyo-image-search',
     title: 'CYO Image Search',
     tagline: 'Local-first semantic image search engine',
-    period: 'Jan – Jun 2026',
-    role: 'Sole developer · 41/41 commits',
+    period: 'Jan – Sep 2026',
+    role: 'Sole developer · 56 commits',
     description: `A privacy-first, fully local semantic image search engine — "Cognitive Yield Orchestrator" — letting users search their personal photo library with natural-language queries, without any cloud upload.
 
-Built a FastAPI backend with a SQLAlchemy-backed indexing database and a React + Vite + Tailwind v4 glassmorphism gallery UI. Integrated a multi-model AI vision pipeline: OpenAI CLIP for zero-shot classification, YOLOv8/RT-DETR for object detection, and EasyOCR for text extraction, unified into FAISS-backed vector search with tag-contradiction resolution logic to reconcile conflicting model outputs.
+A FastAPI backend with a SQLAlchemy indexing database and a React + Vite + Tailwind gallery UI. The vision pipeline combines OpenAI CLIP for zero-shot tagging, YOLOv8/RT-DETR for object detection and EasyOCR for text extraction, unified into FAISS vector search with tag-contradiction resolution. Docker Compose includes a GPU-aware CUDA setup.
 
-Designed directory-based indexing with a folder picker, host filesystem browsing, and real-time indexing status via a global Zustand store, containerized with Docker/Docker Compose including GPU-aware setup for NVIDIA CUDA.`,
+The September 2026 work started with a repeatable benchmark and then fixed what it exposed: EXIF-correct shared image loading, a document mode that no longer wipes scene tags, prompt-ensembled label embeddings cached once instead of re-encoded per image, and pause/resume indexing with persisted jobs and GPU release.`,
     technologies: [
       'Python',
       'FastAPI',
@@ -138,22 +141,118 @@ Designed directory-based indexing with a folder picker, host filesystem browsing
       'YOLOv8',
       'FAISS',
       'React',
-      'Vite',
       'Docker',
     ],
     achievements: [
-      'Multi-model vision pipeline unified into a single FAISS vector index',
-      'Tag-contradiction resolution across conflicting model outputs',
+      'Tag recall 0.603 → 0.718 and F1 0.459 → 0.503 on a 13-image benchmark',
+      'Peak GPU memory 1,956 → 1,121 MB by caching 493 label embeddings, with identical tag results',
+      'Pause/resume indexing with persisted jobs, checked by a 17-point script',
       'Zero cloud dependency — fully local inference and storage',
-      'GPU-aware Docker Compose setup for CUDA acceleration',
     ],
     metrics: [
-      { label: 'Ownership', value: '100%' },
-      { label: 'Models unified', value: '3' },
+      { label: 'Tag recall', value: '0.718' },
+      { label: 'Peak VRAM', value: '1.1GB' },
       { label: 'Cloud calls', value: 'Zero' },
     ],
     links: { github: 'https://github.com/Reality373/Cyo_Image_Search' },
     tier: 'flagship',
+  },
+  {
+    id: 'speed-demon',
+    title: 'Speed Demon 2026 (Rust)',
+    tagline: 'Four dependency-free Rust solvers for a performance competition',
+    period: 'Oct – Nov 2026',
+    role: 'Solo developer, team Roschefein',
+    description: `Four standalone Rust submissions for Speed Demon 2026, scored on runtime, peak memory, source size and dependency count with byte-exact output: log ingestion, text indexing, CSV joins and shortest paths. Each solver uses the standard library only.
+
+The work leaned on memory-mapped input, work stealing, AVX2 scanning, hand-rolled hash tables and memory-layout tuning, with experiments logged, including the ones that were rejected.`,
+    technologies: ['Rust', 'AVX2 / SIMD', 'mmap', 'Linux', 'Docker', 'Python (differential tests)'],
+    achievements: [
+      'Ingestion track: 32.0 s Python reference → 24 ms on the official scoring box',
+      'Board at code freeze: 30th/134 (ingest), 31st/111 (CSV join), 40th/104 (index), 43rd/113 (paths)',
+      '975,192 differential query-row comparisons during the indexing architecture round',
+    ],
+    metrics: [
+      { label: 'Ingest runtime', value: '24ms' },
+      { label: 'Dependencies', value: 'std only' },
+      { label: 'Ingest rank', value: '30/134' },
+    ],
+    links: {},
+    tier: 'secondary',
+  },
+  {
+    id: 'lockedin',
+    title: 'LockedIN',
+    tagline: 'Android app that turns your wallpaper into a countdown to your goals',
+    period: 'Sep – Oct 2026 · in development',
+    role: 'Sole developer · 90+ commits',
+    description: `A Kotlin Android app that renders a daily-changing lock and home screen wallpaper counting down to a deadline, with routines, streaks, stats and home-screen widgets. Wallpapers are static renders on a schedule, so no live-wallpaper service keeps running.
+
+A Kotlin Multiplatform core (models, domain rules, text encoders, theme palettes) sits under a Jetpack Compose app with 30 procedural themes drawn on Android Canvas, plus backup, restore and recovery flows. An October efficiency and stability audit now drives the backlog.`,
+    technologies: ['Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Android Canvas', 'WorkManager', 'DataStore'],
+    achievements: [
+      '30 procedural wallpaper themes with a swipeable picker that previews your own goal',
+      'Backup safety fix: a daily copy is now skipped when corruption is found, so good copies survive',
+      '211 passing tests at the October audit, followed by 16 new backup regression tests',
+    ],
+    links: {},
+    tier: 'secondary',
+  },
+  {
+    id: 'billstudio',
+    title: 'BillStudio',
+    tagline: 'Offline-first GST billing app for small businesses (Android + web)',
+    period: 'Nov 2026 · in development',
+    role: 'Product owner & developer',
+    description: `A Flutter billing app that works without a network: GST invoices, quotations, credit notes, purchases and stock, expenses, cash and bank books, reports, PDF bill styles and Bluetooth thermal receipt printing.
+
+Money is stored as integer paise and tax maths runs in a pure Dart domain layer with golden test cases. The Supabase backend adds row-level security, private storage and edge functions for subscriptions and shareable quote links.`,
+    technologies: ['Flutter', 'Dart', 'SQLite / PowerSync', 'Supabase', 'Postgres RLS', 'RevenueCat'],
+    achievements: [
+      '131 host tests passing, with release APK, app bundle and web builds',
+      'Tenant isolation checked against the live project with a 9-check row-level-security script',
+      'Quote links that customers can accept or decline in the browser',
+    ],
+    links: {},
+    tier: 'secondary',
+  },
+  {
+    id: 'dum-biryani',
+    title: 'Dum',
+    tagline: 'Interactive cooking story: make Hyderabadi dum biryani step by step',
+    period: 'Nov 2026',
+    role: 'Creator · 100+ commits',
+    description: `A browser piece in which you measure, slice, stir, layer, seal and serve a Hyderabadi chicken dum biryani across twelve chapters, with narration, subtitles and a printable recipe at the end. Built for the "Thankful for This Food" challenge.
+
+Zero build and no runtime dependencies: plain ES modules, code-drawn SVG, CSS and synthesised Web Audio. Every drag also works as a tap or keyboard action, and there is a calm mode.`,
+    technologies: ['JavaScript (ES modules)', 'SVG', 'CSS', 'Web Audio', 'Node test runner'],
+    achievements: [
+      'Heavy-scene frame cost cut from 108 ms to 16.6 ms after profiling style recalculation and layers',
+      'Keyboard and tap alternatives for every drag gesture, plus subtitles and calm mode',
+      'Live on Vercel with no framework or bundler',
+    ],
+    links: {
+      github: 'https://github.com/Reality373/TheBiryani',
+      live: 'https://hyderabadi-biryani.vercel.app',
+    },
+    tier: 'secondary',
+  },
+  {
+    id: 'pact',
+    title: 'PACT',
+    tagline: 'Turn saved reels into things you actually do',
+    period: 'Sep – Nov 2026 · early build',
+    role: 'Sole developer',
+    description: `An Android app where sharing a short video captures it as something to act on: a tool to install, a resource, a deadline or a tip.
+
+The first two milestones (foundations and share-sheet capture) are built in Kotlin and Jetpack Compose against a simulated processing layer. The extraction backend is designed but not yet built.`,
+    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3'],
+    achievements: [
+      'Share-target capture flow with in-app add and a ready notification',
+      '128 unit tests and 13 instrumented tests at the capture milestone',
+    ],
+    links: {},
+    tier: 'secondary',
   },
   {
     id: 'suraksha360',
@@ -260,6 +359,21 @@ Authored the implementation plan and architecture, selecting Tesseract.js + Tran
 ];
 
 export const OTHER_UTILITIES = [
+  {
+    name: 'CMT AutoFiller',
+    description:
+      'Manifest V3 browser extension that fills Microsoft CMT paper submission forms from saved author and paper profiles, including co-authors, subject areas and the paper upload.',
+  },
+  {
+    name: 'FiberOpticAdmin',
+    description:
+      'Local-only Next.js dashboard for managing the FiberOpticCalc Firebase project through the Admin SDK, bound to localhost behind a password.',
+  },
+  {
+    name: 'Fedora Hyprland setup',
+    description:
+      'Keyboard-first Hyprland desktop configuration for Fedora with Material 3 theming, an installer script and a guide for 75% keyboards.',
+  },
   {
     name: 'ZeroByte',
     description:

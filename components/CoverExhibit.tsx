@@ -8,15 +8,15 @@ const EXHIBITS = [
     id: 'can-firewall', title: 'CAN Firewall', category: 'Embedded security',
     caption: 'A message arrives. Two gates decide whether it belongs.',
     layers: ['Policy checks', 'Anomaly detection', 'Protected CAN bus'],
-    note: 'Policy checks and anomaly detection run on an STM32 before forwarding vehicle messages.',
-    metric: '5.92 μs', metricLabel: 'measured per-frame processing',
+    note: 'A policy gate, with an optional anomaly gate, runs on an STM32 before vehicle messages are forwarded.',
+    metric: '14.2 μs', metricLabel: 'largest observed two-gate cost',
   },
   {
     id: 'fiberopticcalc', title: 'FiberOpticCalc', category: 'Published Android app',
     caption: 'A network plan, from the map to the last optical connection.',
     layers: ['Network design', 'Power-budget engine', 'Local persistence'],
     note: 'Map-based design, recursive optical calculations, and atomic persistence form the application’s core.',
-    metric: '5.73K+', metricLabel: 'recorded total app installs',
+    metric: '6.29K', metricLabel: 'total app installs, Sept 2026',
   },
   {
     id: 'abhyuday-dbw', title: 'Abhyuday Racing', category: 'Autonomous systems',
