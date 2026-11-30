@@ -108,9 +108,19 @@ export default function GitHubHoverPreview({
           {/* Real User Avatar from GitHub */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={data?.avatarUrl || 'https://avatars.githubusercontent.com/u/86972716?v=4'}
+            src={data?.avatarUrl || 'https://github.com/Reality373.png'}
             alt="Saif Shikalgar GitHub Avatar"
-            className="w-8 h-8 rounded-full border border-ink-600 object-cover flex-shrink-0"
+            width={32}
+            height={32}
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== 'https://github.com/Reality373.png') {
+                target.src = 'https://github.com/Reality373.png';
+              }
+            }}
+            className="w-8 h-8 rounded-full border border-ink-600 object-cover flex-shrink-0 bg-ink-900"
           />
           <div>
             <div className="flex items-center gap-1.5 leading-none">

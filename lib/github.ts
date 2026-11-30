@@ -21,7 +21,7 @@ export interface GitHubData {
   contributions: ContributionDay[];
 }
 
-const CACHE_KEY = 'saif_github_live_cache_v3';
+const CACHE_KEY = 'saif_github_live_cache_v4';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes client cache
 
 // Module-level in-memory singleton cache
