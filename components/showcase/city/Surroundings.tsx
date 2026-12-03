@@ -100,7 +100,6 @@ function drawBlimp(b: Builder) {
   b.ball(0, 0, 0, 2, {}, [2.4, 1, 1]);
   b.ring(0, 0, 0, 4.82, 2.02);
   b.box(0, -2.55, 0, 2.2, 0.65, 0.9, { tone: TONE.roof });
-  for (const x of [-0.8, 0.8]) b.line([x, -1.9, 0], [x, -1.9, 0]);
   b.box(-4.4, -0.07, 0, 1.6, 0.14, 3.4, { tone: TONE.mid });
   b.box(-4.5, 0.1, 0, 1.4, 1.9, 0.14, { tone: TONE.mid });
   b.sign('SAIFX.SPACE', 0, -0.2, 2.1, 4.8);
@@ -145,7 +144,7 @@ export function Traffic({ playing }: { playing: boolean }) {
       const group = cars.current[i];
       if (group) group.position[spec.alongX ? 'x' : 'z'] = wrap(spec.start + spec.speed * travelled.current);
     });
-    if (blimp.current) blimp.current.position.x = wrap(-20 + travelled.current * 1.4);
+    if (blimp.current) blimp.current.position.x = wrap(6 + travelled.current * 1.4);
     invalidate();
   });
 
@@ -153,7 +152,7 @@ export function Traffic({ playing }: { playing: boolean }) {
     <group>
       {CARS.map((spec, i) => {
         // Keep to one side of the road according to the direction of travel.
-        const lane = spec.road + (spec.speed > 0 === spec.alongX ? 0.85 : -0.85);
+        const lane = spec.road + (spec.speed > 0 === spec.alongX ? 0.72 : -0.72);
         const heading = spec.alongX ? (spec.speed > 0 ? 0 : Math.PI) : spec.speed > 0 ? -Math.PI / 2 : Math.PI / 2;
         return (
           <group
@@ -164,13 +163,13 @@ export function Traffic({ playing }: { playing: boolean }) {
             position={spec.alongX ? [wrap(spec.start), -0.2, lane] : [lane, -0.2, wrap(spec.start)]}
             rotation={[0, heading, 0]}
           >
-            <group scale={1.15}>
+            <group scale={1.05}>
               <Drawing data={drawings[i]} />
             </group>
           </group>
         );
       })}
-      <group ref={blimp} position={[-20, 19, 6]}>
+      <group ref={blimp} position={[6, 21, -22]}>
         <Drawing data={airship} />
       </group>
     </group>

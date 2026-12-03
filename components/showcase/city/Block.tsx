@@ -6,14 +6,16 @@ import type { Group } from 'three';
 import { BLOCK_SIZE } from '@/lib/showcase';
 import { Builder, TONE } from './builder';
 import Drawing from './Drawing';
+import { kerbside, seeded } from './props';
 
 const RISE_MS = 700;
 
 /** The kerbed pavement every block stands on, with its top at y = 0. */
-export function pavement(b: Builder) {
+export function pavement(b: Builder, seed: number) {
   b.box(0, -0.2, 0, BLOCK_SIZE, 0.2, BLOCK_SIZE, { tone: TONE.walk });
   const inner = BLOCK_SIZE / 2 - 0.55;
   b.line([-inner, 0.01, -inner], [inner, 0.01, -inner], [inner, 0.01, inner], [-inner, 0.01, inner], [-inner, 0.01, -inner]);
+  kerbside(b, seeded(seed));
 }
 
 interface BlockProps {
@@ -31,9 +33,9 @@ export default function Block({ position, delay, reducedMotion, draw, children }
   const startedAt = useRef<number | null>(null);
   const ground = useMemo(() => {
     const builder = new Builder();
-    pavement(builder);
+    pavement(builder, Math.round(position[0] * 31 + position[1] * 7));
     return builder.build();
-  }, []);
+  }, [position]);
   const content = useMemo(() => {
     const builder = new Builder();
     draw(builder);

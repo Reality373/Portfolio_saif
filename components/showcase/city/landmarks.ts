@@ -1,6 +1,6 @@
 import { Builder, TONE, type Vec3 } from './builder';
 import { wing } from './districts';
-import { bush, car, fence, house, lamp, person, roofUnit, tree, type Random } from './props';
+import { bush, car, fence, house, lamp, lawn, office, parking, person, roofUnit, tree, type Random } from './props';
 
 type Landmark = (b: Builder, rand: Random) => void;
 
@@ -394,6 +394,89 @@ const generic: Landmark = (b, rand) => {
   crowd(b, rand, 4);
 };
 
+/** Ordinary neighbours and ground detail around each landmark, clear of its centrepiece. */
+const SURROUNDS: Record<string, Landmark> = {
+  'can-firewall': (b, rand) => {
+    parking(b, -2.6, 5.4, 6, rand);
+    lawn(b, 3.7, 5.2, 4.2, 1.6, rand, 4);
+    lawn(b, 1.5, -3.4, 1, 4.4, rand, 3);
+    office(b, -2.2, -5.9, 5.4, 2.4, 1.2, rand);
+  },
+  fiberopticcalc: (b, rand) => {
+    lawn(b, 0, 5.5, 12, 1.1, rand, 7);
+    office(b, 4.6, -5.8, 2.8, 5.2, 1.3, rand);
+  },
+  'abhyuday-dbw': (b, rand) => {
+    tree(b, -5.8, 5.6, rand);
+    tree(b, 5.8, 5.6, rand);
+    parking(b, 5.1, -3.2, 2, rand);
+  },
+  'cyo-image-search': (b, rand) => {
+    lawn(b, -3.9, 4.3, 3.8, 1, rand, 3);
+    lawn(b, 3.9, 4.3, 3.8, 1, rand, 3);
+    parking(b, 3.2, 0.5, 5, rand);
+    office(b, -4.2, 0.4, 3.4, 1.8, 1.8, rand);
+  },
+  'speed-demon': (b, rand) => {
+    office(b, -5.3, -3.4, 1.6, 3.4, 3.6, rand);
+    parking(b, -3, 5.4, 6, rand);
+  },
+  lockedin: (b, rand) => {
+    office(b, -4.3, -2.2, 3.2, 3.4, 3.6, rand);
+    office(b, 4.4, -2.6, 3, 5.2, 3.4, rand, 'ribbon');
+    office(b, 0, -5.4, 5.4, 2.6, 1.8, rand);
+    lawn(b, -2.6, 1.6, 4.4, 2, rand, 5);
+    parking(b, 2.8, 5.2, 5, rand);
+  },
+  billstudio: (b, rand) => {
+    office(b, -2.8, -5.6, 4.6, 4.2, 1.6, rand);
+    office(b, 2.4, -5.6, 4.4, 2.8, 1.6, rand, 'ribbon');
+    parking(b, -1.2, 4.6, 6, rand);
+    lawn(b, -5.3, -1.6, 1.2, 4.4, rand, 3);
+  },
+  'dum-biryani': (b, rand) => {
+    office(b, 3.6, -4.4, 3.8, 3.2, 2.6, rand);
+    lawn(b, -3.1, 0.4, 4.4, 1.6, rand, 4);
+    parking(b, 2.4, 5.2, 6, rand);
+  },
+  pact: (b, rand) => {
+    office(b, -5.5, -2.2, 1.4, 4.6, 4.4, rand);
+    parking(b, 2.4, 3.2, 5, rand);
+    lawn(b, -5, 4.6, 2.2, 2.2, rand, 4);
+  },
+  suraksha360: (b, rand) => {
+    lawn(b, 3.4, -2.4, 2, 3.8, rand, 3);
+    office(b, -3.8, -2.8, 1.4, 1.8, 3, rand);
+    parking(b, 1.9, 2.9, 4, rand);
+  },
+  cottonx: (b, rand) => {
+    office(b, -4.4, 2.8, 3, 2, 2.8, rand);
+    office(b, 4.4, -4.8, 2.8, 4.4, 2.4, rand, 'ribbon');
+    lawn(b, 4.2, 2.8, 3.4, 2.8, rand, 6);
+    parking(b, -2.6, 5.4, 5, rand);
+    for (const x of [0.6, 1.6, 2.6]) b.cylinder(x, 0, -1.2, 0.4, 0.9, { tone: TONE.roof }, 0.4, 12);
+  },
+  'expert-advisors': (b, rand) => {
+    lawn(b, -3.2, 0.7, 4.6, 1.8, rand, 4);
+    lawn(b, 3.6, 0.7, 4, 1.8, rand, 4);
+    parking(b, 0, 5.4, 7, rand);
+  },
+  chainpilot: (b, rand) => {
+    for (const z of [-4.8, -2.6]) {
+      b.cylinder(-5.6, 0, z, 0.8, 1.3, {}, 0.8, 16);
+      b.ball(-5.6, 1.3, z, 0.8, { tone: TONE.roof }, [1, 0.35, 1]);
+    }
+    for (let i = 0; i < 5; i += 1) b.box(2.2 + (i % 3) * 0.75, i > 2 ? 0.6 : 0, -0.6, 0.65, 0.6, 0.65, { tone: TONE.roof });
+    parking(b, -2.4, 5.9, 6, rand);
+  },
+  'floating-translator': (b, rand) => {
+    office(b, -4.8, -1.4, 2.2, 3.6, 3.4, rand);
+    office(b, 4.8, -1.4, 2.2, 2.4, 3.4, rand);
+    lawn(b, -3.8, 4.6, 3.6, 2, rand, 4);
+    parking(b, 2.4, 5, 5, rand);
+  },
+};
+
 const LANDMARKS: Record<string, Landmark> = {
   'can-firewall': canFirewall,
   fiberopticcalc: fiber,
@@ -413,4 +496,5 @@ const LANDMARKS: Record<string, Landmark> = {
 
 export function drawLandmark(b: Builder, projectId: string, rand: Random) {
   (LANDMARKS[projectId] ?? generic)(b, rand);
+  SURROUNDS[projectId]?.(b, rand);
 }

@@ -4,7 +4,7 @@ import type { District } from '@/components/showcase/city/districts';
 
 export const GRID_SIZE = 6;
 export const BLOCK_SIZE = 14;
-export const BLOCK_PITCH = 18;
+export const BLOCK_PITCH = 17.2;
 
 export interface CityPlace {
   project: ProjectData;
@@ -26,10 +26,10 @@ export interface CityDistrict {
  */
 const PLAN: string[][] = [
   ['midrise', 'downtown', 'downtown', 'midrise', 'downtown', 'midrise'],
-  ['houses', 'billstudio', 'downtown', 'chainpilot', 'expert-advisors', 'midrise'],
-  ['houses', 'lockedin', 'fiberopticcalc', 'plaza', 'cyo-image-search', 'downtown'],
-  ['pact', 'midrise', 'can-firewall', 'cottonx', 'abhyuday-dbw', 'suraksha360'],
-  ['park', 'dum-biryani', 'houses', 'speed-demon', 'floating-translator', 'houses'],
+  ['downtown', 'billstudio', 'downtown', 'chainpilot', 'expert-advisors', 'midrise'],
+  ['midrise', 'lockedin', 'fiberopticcalc', 'plaza', 'cyo-image-search', 'downtown'],
+  ['pact', 'downtown', 'can-firewall', 'cottonx', 'abhyuday-dbw', 'suraksha360'],
+  ['midrise', 'dum-biryani', 'houses', 'speed-demon', 'floating-translator', 'houses'],
   ['houses', 'park', 'houses', 'sports', 'houses', 'park'],
 ];
 

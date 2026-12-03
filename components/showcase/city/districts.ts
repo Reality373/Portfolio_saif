@@ -1,5 +1,5 @@
 import { Builder, TONE, type Vec3 } from './builder';
-import { bush, car, house, lamp, office, parapet, person, tower, tree, type Random } from './props';
+import { bush, car, fence, house, lamp, office, parapet, person, tower, tree, type Random } from './props';
 
 export type District = 'houses' | 'midrise' | 'downtown' | 'park' | 'plaza' | 'sports';
 
@@ -14,6 +14,16 @@ function houses(b: Builder, rand: Random) {
       if (rand() > 0.45) tree(b, x + (rand() - 0.5) * 2.4, z > 0 ? 1.2 : -1.2, rand, 0.8);
       if (rand() > 0.4) bush(b, x + 1.6, z + (rand() - 0.5) * 2);
     }
+  }
+  // A middle row, turned to face the side streets.
+  house(b, -4.4, 0, -Math.PI / 2, rand, 2.2, 1.9);
+  house(b, 0, 0, 0, rand, 2.2, 1.7);
+  house(b, 4.4, 0, Math.PI / 2, rand, 2.2, 1.9);
+  for (const z of [-1.9, 1.9]) {
+    fence(b, [[-5.8, 0, z], [-4, 0, z], [-2, 0, z]]);
+    fence(b, [[2, 0, z], [4, 0, z], [5.8, 0, z]]);
+    bush(b, -1.8, z * 0.4);
+    tree(b, 2.1, z * 0.3, rand, 0.75);
   }
   for (let i = 0; i < 3; i += 1) person(b, (rand() - 0.5) * 10, 6 - rand() * 0.4, rand);
 }
@@ -81,6 +91,10 @@ function plaza(b: Builder, rand: Random) {
       b.roof(0, 1.3, 0, 2.1, 0.4, 1.5, { tone: TONE.dark });
     });
   }
+  for (const [x, z] of [[-5.6, 0], [5.6, 0], [0, -5.7], [0, 5.7], [5.2, 5.2]]) tree(b, x, z, rand, 1.1);
+  for (const radius of [3.4, 4.9]) {
+    for (let i = 0; i < 6; i += 1) bush(b, Math.cos(i + radius) * radius, Math.sin(i + radius) * radius);
+  }
   for (let i = 0; i < 12; i += 1) {
     const angle = rand() * Math.PI * 2;
     const radius = 2.5 + rand() * 3;
@@ -115,7 +129,8 @@ const DISTRICTS: Record<District, (b: Builder, rand: Random) => void> = {
 };
 
 export function drawDistrict(b: Builder, district: District, rand: Random) {
-  DISTRICTS[district](b, rand);
+  const quarterTurns = district === 'park' ? Math.floor(rand() * 4) : 0;
+  b.at(0, 0, 0, (quarterTurns * Math.PI) / 2, () => DISTRICTS[district](b, rand));
 }
 
 /** Shared helper for landmarks that need an ordinary flat-roofed wing. */

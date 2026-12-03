@@ -13,7 +13,7 @@ interface Theme {
 
 // The town is deliberately monochrome: colour is reserved for the project pins.
 const LIGHT: Theme = {
-  tones: ['#fcfcfa', '#efefec', '#e1e1dd', '#d0d0cc', '#77777a', '#dfe0df', '#e4e7e8', '#f6f6f3', '#e8e9e4', '#8fb0ff', '#b4b4b0'],
+  tones: ['#fcfcfa', '#efefec', '#e1e1dd', '#d0d0cc', '#77777a', '#dfe0df', '#d5dcdf', '#f6f6f3', '#e8e9e4', '#8fb0ff', '#b4b4b0'],
   ink: '#3a3a3d',
   shade: '#8d8d92',
   windowInk: '#56565a',

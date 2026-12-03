@@ -53,9 +53,9 @@ export function drawWorld(b: Builder) {
       }
       // Zebra crossings at both ends
       for (const at of [start + 0.65, start + BLOCK_SIZE - 0.65]) {
-        for (let stripe = -1.5; stripe <= 1.5; stripe += 0.6) {
-          b.box(road + stripe, y - 0.015, at, 0.28, 0.01, 0.9, { tone: TONE.surface, noEdges: true });
-          b.box(at, y - 0.015, road + stripe, 0.9, 0.01, 0.28, { tone: TONE.surface, noEdges: true });
+        for (let stripe = -1.2; stripe <= 1.2; stripe += 0.48) {
+          b.box(road + stripe, y - 0.015, at, 0.24, 0.01, 0.9, { tone: TONE.surface, noEdges: true });
+          b.box(at, y - 0.015, road + stripe, 0.9, 0.01, 0.24, { tone: TONE.surface, noEdges: true });
         }
       }
     }
@@ -65,7 +65,7 @@ export function drawWorld(b: Builder) {
   for (const road of ROADS) {
     for (let i = 0; i < GRID_SIZE; i += 1) {
       const at = ROADS[i] + ROAD_WIDTH / 2 + 3 + rand() * 8;
-      if (rand() > 0.55) car(b, road + 1.35, at, Math.PI / 2, { tone: rand() > 0.7 ? TONE.dark : TONE.surface });
+      if (rand() > 0.55) car(b, road + 1.1, at, Math.PI / 2, { tone: rand() > 0.7 ? TONE.dark : TONE.surface });
     }
   }
 

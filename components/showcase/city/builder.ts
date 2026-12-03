@@ -167,7 +167,8 @@ export class Builder {
   }
 
   cylinder(x: number, y: number, z: number, radius: number, h: number, style: Style = {}, top = radius, segments = 20) {
-    this.add(new CylinderGeometry(top, radius, h, segments).translate(0, h / 2, 0), [x, y, z], style, {
+    const sides = Math.max(radius, top) < 0.2 ? Math.min(segments, 6) : segments;
+    this.add(new CylinderGeometry(top, radius, h, sides).translate(0, h / 2, 0), [x, y, z], style, {
       round: true,
       edgeAngle: 40,
     });
@@ -182,7 +183,9 @@ export class Builder {
 
   /** A ball centred on `(x, y, z)`, optionally stretched. */
   ball(x: number, y: number, z: number, radius: number, style: Style = {}, stretch: Vec3 = [1, 1, 1]) {
-    const geometry = new IcosahedronGeometry(radius, 2).scale(...stretch);
+    // Level of detail follows size: heads and bulbs need very few faces.
+    const detail = radius < 0.2 ? 0 : radius < 0.65 ? 1 : 2;
+    const geometry = new IcosahedronGeometry(radius, detail).scale(...stretch);
     // Smooth normals for a clean shell outline.
     const position = geometry.getAttribute('position');
     const normal = new Vector3();

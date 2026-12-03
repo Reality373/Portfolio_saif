@@ -126,6 +126,44 @@ export function house(b: Builder, x: number, z: number, ry: number, rand: Random
   });
 }
 
+/** Lamps, young trees, bollards and passers-by along all four kerbs of a block. */
+export function kerbside(b: Builder, rand: Random) {
+  const edge = 6.72;
+  for (let side = 0; side < 4; side += 1) {
+    b.at(0, 0, 0, (side * Math.PI) / 2, () => {
+      for (let x = -5.4; x <= 5.5; x += 1.8) {
+        const pick = rand();
+        if (pick < 0.2) lamp(b, x, edge);
+        else if (pick < 0.42) tree(b, x, edge - 0.1, rand, 0.55);
+        else if (pick < 0.62) person(b, x + (rand() - 0.5), edge - 0.15, rand);
+        else if (pick < 0.72) b.cylinder(x, 0, edge, 0.09, 0.3, { tone: TONE.mid }, 0.09, 6);
+        else if (pick < 0.78) b.box(x, 0, edge - 0.1, 0.8, 0.2, 0.25, { tone: TONE.roof });
+      }
+    });
+  }
+}
+
+/** A row of marked bays along X, most of them occupied. */
+export function parking(b: Builder, x: number, z: number, bays: number, rand: Random) {
+  const width = 0.95;
+  const left = x - (bays * width) / 2;
+  b.box(x, 0, z, bays * width + 0.2, 0.015, 1.6, { tone: TONE.road });
+  for (let i = 0; i <= bays; i += 1) b.line([left + i * width, 0.03, z - 0.7], [left + i * width, 0.03, z + 0.7]);
+  for (let i = 0; i < bays; i += 1) {
+    if (rand() > 0.3) {
+      const tone = rand() > 0.75 ? TONE.dark : rand() > 0.5 ? TONE.roof : TONE.surface;
+      car(b, left + (i + 0.5) * width, z, Math.PI / 2, { tone });
+    }
+  }
+}
+
+export function lawn(b: Builder, x: number, z: number, w: number, d: number, rand: Random, trees = 0) {
+  b.box(x, 0, z, w, 0.025, d, { tone: TONE.grass });
+  for (let i = 0; i < trees; i += 1) {
+    tree(b, x + (rand() - 0.5) * (w - 0.6), z + (rand() - 0.5) * (d - 0.6), rand, 0.85);
+  }
+}
+
 export function fence(b: Builder, points: Vec3[]) {
   b.line(...points.map(([x, , z]): Vec3 => [x, 0.28, z]));
   for (const [x, , z] of points) b.line([x, 0, z], [x, 0.28, z]);
