@@ -70,8 +70,8 @@ export const PROJECT_CHATTER: Record<string, Chatter> = {
     people: ['Buy if it drops five percent?', 'Cleared for take-off.', 'Autopilot, with an override.'],
   },
   'floating-translator': {
-    building: ['Translating on screen, fully offline', 'Press Alt+T', 'Work in progress'],
-    people: ['नमस्ते!', '¿Qué dice?', 'Bonjour!', 'Nothing leaves this device.'],
+    building: ['Designed to translate on screen, offline', 'Planned: Alt+T to translate', 'Work in progress'],
+    people: ['नमस्ते!', '¿Qué dice?', 'Bonjour!', 'Offline is the plan!'],
   },
 };
 
