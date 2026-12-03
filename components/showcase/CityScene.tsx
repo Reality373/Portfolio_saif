@@ -1,23 +1,18 @@
 'use client';
 
-import { useEffect, type MutableRefObject, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, type MutableRefObject, type RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { OrthographicCamera } from 'three';
-import { CITY_DISTRICTS, CITY_PLACES } from '@/lib/showcase';
+import { CITY_PLACES } from '@/lib/showcase';
 import Block from './city/Block';
-import { drawDistrict } from './city/districts';
+import { buildCity } from './city/layout';
+import Life from './city/life/Life';
 import { useThemeVersion } from './city/Drawing';
 import { applyTheme, faceMaterial, hullMaterial, lineMaterial } from './city/materials';
-import { seeded } from './city/props';
-import { Terrain, Traffic } from './city/Surroundings';
+import { Terrain } from './city/Surroundings';
 import CameraRig, { type CameraApi } from './CameraRig';
 import CardAnchor from './CardAnchor';
 import Lot from './Lot';
-
-const districtDraws = CITY_DISTRICTS.map((entry) => ({
-  ...entry,
-  draw: (b: Parameters<typeof drawDistrict>[0]) => drawDistrict(b, entry.district, seeded(entry.seed)),
-}));
 
 /** Keeps ink weight and halftone size proportionate to zoom and screen density. */
 function Ink() {
@@ -43,26 +38,34 @@ function Ink() {
 export interface CitySceneProps {
   apiRef: MutableRefObject<CameraApi | null>;
   cardRef: RefObject<HTMLElement>;
+  overlayRef: RefObject<HTMLDivElement>;
+  alive: boolean;
+  /** A card the visitor opened keeps the tour where it is. */
+  held: boolean;
   activeId: string | null;
-  playing: boolean;
+  touring: boolean;
   reducedMotion: boolean;
   onHover: (projectId: string | null) => void;
   onSelect: (projectId: string | null) => void;
-  onTourStop: (projectId: string) => void;
-  onUserMove: () => void;
+  onTourStop: (projectId: string | null) => void;
 }
 
 export default function CityScene({
   apiRef,
   cardRef,
+  overlayRef,
+  alive,
+  held,
   activeId,
-  playing,
+  touring,
   reducedMotion,
   onHover,
   onSelect,
   onTourStop,
-  onUserMove,
 }: CitySceneProps) {
+  const city = useMemo(buildCity, []);
+  const clearHover = useCallback(() => onHover(null), [onHover]);
+
   return (
     <Canvas
       orthographic
@@ -74,21 +77,28 @@ export default function CityScene({
       aria-hidden="true"
     >
       <Ink />
-      <Terrain />
-      <Traffic playing={playing} />
-      {districtDraws.map((entry) => (
+      <Terrain world={city.world} />
+      <Life
+        parked={city.fleet}
+        alive={alive}
+        reducedMotion={reducedMotion}
+        overlayRef={overlayRef}
+        cardRef={cardRef}
+        onGrab={clearHover}
+      />
+      {city.scenery.map((block) => (
         <Block
-          key={entry.position.join()}
-          position={entry.position}
-          delay={Math.hypot(...entry.position) * 12}
+          key={block.position.join()}
+          block={block}
+          delay={Math.hypot(...block.position) * 12}
           reducedMotion={reducedMotion}
-          draw={entry.draw}
         />
       ))}
       {CITY_PLACES.map((place, order) => (
         <Lot
           key={place.project.id}
           place={place}
+          block={city.projects[order]}
           order={order}
           active={activeId === place.project.id}
           reducedMotion={reducedMotion}
@@ -98,10 +108,10 @@ export default function CityScene({
       ))}
       <CameraRig
         apiRef={apiRef}
-        playing={playing}
+        touring={touring}
+        held={held}
         reducedMotion={reducedMotion}
         onTourStop={onTourStop}
-        onUserMove={onUserMove}
       />
       <CardAnchor cardRef={cardRef} activeId={activeId} />
     </Canvas>

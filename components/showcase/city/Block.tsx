@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { Group } from 'three';
 import { BLOCK_SIZE } from '@/lib/showcase';
 import { Builder, TONE } from './builder';
 import Drawing from './Drawing';
+import type { CityBlock } from './layout';
 import { kerbside, seeded } from './props';
 
 const RISE_MS = 700;
@@ -19,29 +20,18 @@ export function pavement(b: Builder, seed: number) {
 }
 
 interface BlockProps {
-  position: [number, number];
+  block: CityBlock;
   /** Milliseconds before this block starts to rise. */
   delay: number;
   reducedMotion: boolean;
-  draw: (b: Builder) => void;
   children?: ReactNode;
 }
 
-export default function Block({ position, delay, reducedMotion, draw, children }: BlockProps) {
+export default function Block({ block, delay, reducedMotion, children }: BlockProps) {
+  const { position, ground, content } = block;
   const invalidate = useThree((state) => state.invalidate);
   const rising = useRef<Group>(null);
   const startedAt = useRef<number | null>(null);
-  const ground = useMemo(() => {
-    const builder = new Builder();
-    pavement(builder, Math.round(position[0] * 31 + position[1] * 7));
-    return builder.build();
-  }, [position]);
-  const content = useMemo(() => {
-    const builder = new Builder();
-    draw(builder);
-    return builder.build();
-  }, [draw]);
-
   // The town rises once, then stays still.
   useFrame(() => {
     const group = rising.current;

@@ -1,20 +1,19 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { BLOCK_SIZE, type CityPlace } from '@/lib/showcase';
 import Block from './city/Block';
-import type { Builder } from './city/builder';
-import { drawLandmark } from './city/landmarks';
+import type { CityBlock } from './city/layout';
 import { pinFor } from './city/pins';
-import { seeded } from './city/props';
 
 /** Pointer travel in pixels above which a click is treated as the end of a drag. */
 const DRAG_SLOP = 6;
 
 interface LotProps {
   place: CityPlace;
+  block: CityBlock;
   order: number;
   active: boolean;
   reducedMotion: boolean;
@@ -22,21 +21,18 @@ interface LotProps {
   onSelect: (projectId: string) => void;
 }
 
-export default function Lot({ place, order, active, reducedMotion, onHover, onSelect }: LotProps) {
+export default function Lot({ place, block, order, active, reducedMotion, onHover, onSelect }: LotProps) {
   const invalidate = useThree((state) => state.invalidate);
   const canvas = useThree((state) => state.gl.domElement);
-  const { project, label, position, pinHeight } = place;
+  const { project, label, pinHeight } = place;
   const { icon: Icon, color } = pinFor(project.id);
   const hitHeight = Math.min(pinHeight, 6);
-  const draw = useCallback(
-    (b: Builder) => drawLandmark(b, project.id, seeded(order + 1)),
-    [project.id, order],
-  );
 
   useEffect(() => invalidate(), [active, invalidate]);
 
   const over = (event: ThreeEvent<PointerEvent>) => {
     event.stopPropagation();
+    if (canvas.closest('.city-canvas')?.matches('.is-holding, .can-grab')) return;
     canvas.style.cursor = 'pointer';
     onHover(project.id);
   };
@@ -52,7 +48,7 @@ export default function Lot({ place, order, active, reducedMotion, onHover, onSe
   };
 
   return (
-    <Block position={position} delay={order * 80} reducedMotion={reducedMotion} draw={draw}>
+    <Block block={block} delay={order * 80} reducedMotion={reducedMotion}>
       {active && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]} raycast={() => null}>
           <planeGeometry args={[BLOCK_SIZE - 0.3, BLOCK_SIZE - 0.3]} />
