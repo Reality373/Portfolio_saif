@@ -12,11 +12,15 @@ https://www.kyh.io/showcase. All drawings are original.
 
 ## Town
 
-Line art built from primitives in code (no model files), following the site's light and dark themes.
+A dense 6×6 grid of blocks drawn in code (no model files), on an island with a coast, forests,
+pier, boats, wind turbines and a lighthouse.
 
-- Landmarks: CAN gateway checkpoint, BAJA test track, telecom tower with fibre lines, data centre.
-- One small building for each secondary-tier project.
-- Roads, trees and a coastline.
+- Monochrome ink style: heavy outlines, three-tone shading with halftone, procedural windows.
+  Colour is reserved for the project pins.
+- One themed block for every non-minor project; the plan is in `lib/showcase.ts`.
+- Scenery districts: downtown, mid-rise, houses, parks, plaza, sports ground.
+- Light and dark themes.
+- Each block is merged into a few draw calls (`components/showcase/city/builder.ts`).
 
 ## Interaction
 
@@ -27,8 +31,12 @@ Line art built from primitives in code (no model files), following the site's li
 ## Structure
 
 - `app/showcase/page.tsx`: page and metadata.
-- `components/showcase/`: scene, buildings, camera, card, dock, project list.
-- `lib/showcase.ts`: building placement. Project text stays in `lib/projects.ts`.
+- `components/showcase/`: page shell, scene, camera, project pins and card, project list.
+- `components/showcase/city/`: drawing engine, props, districts, landmarks, surroundings.
+- `lib/showcase.ts`: town plan. Project text stays in `lib/projects.ts`.
+
+To add a project drawing, add a function in `city/landmarks.ts`, a pin in `city/pins.ts` and a
+cell in the town plan. A new project without these takes over a house block.
 
 ## Accessibility and fallbacks
 
@@ -39,11 +47,6 @@ Line art built from primitives in code (no model files), following the site's li
 ## Not in this version
 
 Live visitor presence, extra ambient set pieces, any homepage replacement.
-
-## Stages
-
-1. Working town with simple buildings and all interaction.
-2. Detailed landmarks and polish, after trying stage 1.
 
 ## Checks
 
