@@ -3,7 +3,7 @@
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { FaHome, FaList, FaPause, FaPlay, FaRedo, FaTimes, FaUndo } from 'react-icons/fa';
+import { FaHome, FaList, FaPause, FaPlay, FaRedo, FaRoute, FaTimes, FaUndo } from 'react-icons/fa';
 import { FiMaximize } from 'react-icons/fi';
 import ThemeToggle from '@/components/ThemeToggle';
 import { CITY_PLACES } from '@/lib/showcase';
@@ -48,19 +48,23 @@ function canUseWebGL() {
 export default function ShowcaseClient() {
   const apiRef = useRef<CameraApi | null>(null);
   const cardRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const [support, setSupport] = useState<'checking' | 'ready' | 'unavailable'>('checking');
   const [reducedMotion, setReducedMotion] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tourId, setTourId] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [touring, setTouring] = useState(false);
+  // The town's own movement. Only the pause button (or a reduced-motion setting) stops it.
+  const [alive, setAlive] = useState(false);
   const [listOpen, setListOpen] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => {
       setReducedMotion(query.matches);
-      if (query.matches) setPlaying(false);
+      setAlive(!query.matches);
+      if (query.matches) setTouring(false);
     };
     update();
     query.addEventListener('change', update);
@@ -68,19 +72,13 @@ export default function ShowcaseClient() {
     return () => query.removeEventListener('change', update);
   }, []);
 
-  const stopTour = useCallback(() => {
-    setPlaying(false);
-    setTourId(null);
+  const select = useCallback((projectId: string | null) => {
+    setSelectedId(projectId);
+    if (projectId) {
+      setTourId(null);
+      setListOpen(false);
+    }
   }, []);
-
-  const select = useCallback(
-    (projectId: string | null) => {
-      stopTour();
-      setSelectedId(projectId);
-      if (projectId) setListOpen(false);
-    },
-    [stopTour],
-  );
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -92,8 +90,8 @@ export default function ShowcaseClient() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [select]);
 
-  // During the tour, a resting pointer must not override the current stop.
-  const activeId = selectedId ?? (playing ? tourId : hoveredId);
+  // A tour stop outranks a resting pointer; the tour clears it when the visitor takes over.
+  const activeId = selectedId ?? tourId ?? hoveredId;
   const active = CITY_PLACES.find((place) => place.project.id === activeId)?.project;
   const ActiveIcon = active ? pinFor(active.id).icon : null;
   const unavailable = support === 'unavailable';
@@ -108,17 +106,21 @@ export default function ShowcaseClient() {
             <CityScene
               apiRef={apiRef}
               cardRef={cardRef}
+              overlayRef={overlayRef}
+              alive={alive}
+              held={selectedId !== null}
               activeId={activeId}
-              playing={playing}
+              touring={touring}
               reducedMotion={reducedMotion}
               onHover={setHoveredId}
               onSelect={select}
               onTourStop={setTourId}
-              onUserMove={stopTour}
             />
           </SceneBoundary>
         </div>
       )}
+      {/* Speech bubbles and confetti are drawn into this layer by the scene. */}
+      <div ref={overlayRef} className="city-overlay" aria-hidden="true" />
       {support === 'checking' && <Loading />}
       {unavailable && (
         <p className="city-status" role="status">
@@ -128,21 +130,26 @@ export default function ShowcaseClient() {
 
       {support === 'ready' && (
         <div className="city-controls" role="group" aria-label="Camera">
+          <button
+            type="button"
+            aria-label={alive ? 'Pause the town' : 'Play the town'}
+            title={alive ? 'Pause the town' : 'Play the town'}
+            onClick={() => setAlive((value) => !value)}
+          >
+            {alive ? <FaPause aria-hidden="true" /> : <FaPlay aria-hidden="true" />}
+          </button>
           {!reducedMotion && (
             <button
               type="button"
-              aria-label={playing ? 'Pause the tour' : 'Play the tour'}
-              title={playing ? 'Pause the tour' : 'Play the tour'}
+              aria-label="Guided tour"
+              title="Guided tour"
+              aria-pressed={touring}
               onClick={() => {
-                if (playing) {
-                  stopTour();
-                } else {
-                  setSelectedId(null);
-                  setPlaying(true);
-                }
+                setSelectedId(null);
+                setTouring((value) => !value);
               }}
             >
-              {playing ? <FaPause aria-hidden="true" /> : <FaPlay aria-hidden="true" />}
+              <FaRoute aria-hidden="true" />
             </button>
           )}
           <button type="button" aria-label="Rotate left" title="Rotate left" onClick={() => apiRef.current?.rotate(-1)}>
@@ -169,7 +176,7 @@ export default function ShowcaseClient() {
         <aside
           ref={cardRef}
           // A preview must not catch the pointer, or hovering it would dismiss it.
-          className={`city-card${selectedId || playing ? '' : ' is-preview'}`}
+          className={`city-card${selectedId || tourId ? '' : ' is-preview'}`}
           aria-live="polite"
         >
           {selectedId && (
@@ -189,8 +196,7 @@ export default function ShowcaseClient() {
             </div>
           </header>
           <p>{active.tagline}</p>
-          {selectedId ? <ProjectLinks project={active} /> : !playing && <p className="city-card-hint">Click to open links</p>}
-          {playing && <ProjectLinks project={active} />}
+          {selectedId || tourId ? <ProjectLinks project={active} /> : <p className="city-card-hint">Click to open links</p>}
         </aside>
       )}
 

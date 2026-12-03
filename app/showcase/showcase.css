@@ -12,6 +12,96 @@
   user-select: none;
 }
 
+.city-canvas.can-grab canvas {
+  cursor: grab !important;
+}
+
+.city-canvas.is-holding canvas {
+  cursor: grabbing !important;
+}
+
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.city-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.city-bubble > span {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid rgb(var(--color-paper) / 0.55);
+  border-radius: 12px;
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+  box-shadow: var(--card-shadow);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transform: translateX(-50%);
+  animation: city-pop 0.22s ease-out;
+}
+
+/* The little tail pointing at the speaker. */
+.city-bubble > span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: rgb(var(--color-paper) / 0.55);
+  transform: translateX(-50%);
+}
+
+.city-bubble i {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 3px;
+}
+
+.city-confetti {
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  animation: city-burst 1.05s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes city-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+}
+
+@keyframes city-burst {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(320deg);
+  }
+}
+
+.city-controls button[aria-pressed='true'] {
+  border-color: rgb(var(--color-amber));
+  background: rgb(var(--color-amber));
+  color: rgb(var(--color-ink-950));
+}
+
 .city-status {
   position: absolute;
   top: 40%;

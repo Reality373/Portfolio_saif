@@ -20,6 +20,8 @@ const HOME_AZIMUTH = Math.PI / 4;
 /** Aimed a little behind the centre, so the tall buildings are in the opening view. */
 const HOME_TARGET = new Vector3(2.5, 0, 0.5);
 const TOUR_STEP_MS = 4500;
+/** Quiet time after the visitor moves the camera before the tour carries on. */
+const RESUME_MS = 4000;
 
 const homeZoom = (width: number) => Math.min(36, Math.max(11, width <= 640 ? width / 64 : width / 50));
 
@@ -31,19 +33,24 @@ interface Goal {
 
 interface CameraRigProps {
   apiRef: MutableRefObject<CameraApi | null>;
-  playing: boolean;
+  touring: boolean;
+  held: boolean;
   reducedMotion: boolean;
-  onTourStop: (projectId: string) => void;
-  onUserMove: () => void;
+  onTourStop: (projectId: string | null) => void;
 }
 
-export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, onUserMove }: CameraRigProps) {
+export default function CameraRig({ apiRef, touring, held, reducedMotion, onTourStop }: CameraRigProps) {
   const camera = useThree((state) => state.camera) as OrthographicCamera;
   const width = useThree((state) => state.size.width);
   const invalidate = useThree((state) => state.invalidate);
   const controls = useRef<MapControlsImpl>(null);
   const goal = useRef<Goal | null>(null);
   const tourIndex = useRef(0);
+  const gesturing = useRef(false);
+  const resumeAt = useRef(0);
+  const nextStopAt = useRef(0);
+  const heldRef = useRef(held);
+  heldRef.current = held;
 
   const azimuthNow = useCallback(() => {
     const target = controls.current?.target ?? new Vector3();
@@ -88,10 +95,18 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** Let the visitor look around; the tour picks up again afterwards. */
+  const yieldTour = useCallback(() => {
+    resumeAt.current = performance.now() + RESUME_MS;
+    nextStopAt.current = 0;
+    onTourStop(null);
+  }, [onTourStop]);
+
   useImperativeHandle(
     apiRef,
     () => ({
       rotate: (direction) => {
+        yieldTour();
         const from = goal.current ?? {
           target: controls.current?.target.clone() ?? new Vector3(),
           zoom: camera.zoom,
@@ -100,6 +115,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
         moveTo({ ...from, azimuth: from.azimuth + (direction * Math.PI) / 2 });
       },
       reset: () => {
+        yieldTour();
         const turn = Math.PI * 2;
         const now = azimuthNow();
         // Return to the home angle the short way round.
@@ -107,15 +123,20 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
         moveTo({ target: HOME_TARGET.clone(), zoom: homeZoom(width), azimuth });
       },
     }),
-    [azimuthNow, camera, moveTo, width],
+    [azimuthNow, camera, moveTo, width, yieldTour],
   );
 
   useEffect(() => {
-    if (!playing) return;
+    if (!touring) return;
+    nextStopAt.current = 0;
+    resumeAt.current = 0;
 
-    const visit = () => {
+    const tick = () => {
+      const now = performance.now();
+      if (gesturing.current || heldRef.current || now < resumeAt.current || now < nextStopAt.current) return;
       const stop = CITY_PLACES[tourIndex.current % CITY_PLACES.length];
       tourIndex.current += 1;
+      nextStopAt.current = now + TOUR_STEP_MS;
       const [x, z] = stop.position;
       onTourStop(stop.project.id);
       moveTo({
@@ -125,13 +146,14 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       });
     };
 
-    visit();
-    const timer = window.setInterval(visit, TOUR_STEP_MS);
+    tick();
+    const timer = window.setInterval(tick, 250);
     return () => {
       window.clearInterval(timer);
       goal.current = null;
+      onTourStop(null);
     };
-  }, [playing, width, moveTo, azimuthNow, onTourStop]);
+  }, [touring, width, moveTo, azimuthNow, onTourStop]);
 
   useFrame((_, delta) => {
     const next = goal.current;
@@ -177,8 +199,14 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
 
   const takeOver = useCallback(() => {
     goal.current = null;
-    onUserMove();
-  }, [onUserMove]);
+    gesturing.current = true;
+    yieldTour();
+  }, [yieldTour]);
+
+  const release = useCallback(() => {
+    gesturing.current = false;
+    resumeAt.current = performance.now() + RESUME_MS;
+  }, []);
 
   return (
     <MapControls
@@ -192,6 +220,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_PAN }}
       onChange={keepInTown}
       onStart={takeOver}
+      onEnd={release}
     />
   );
 }
