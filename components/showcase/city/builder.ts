@@ -57,7 +57,16 @@ export interface Sign {
   width: number;
 }
 
+export interface VehicleSpot {
+  kind: 'car' | 'buggy';
+  x: number;
+  z: number;
+  ry: number;
+  tone: Tone;
+}
+
 export interface Drawing {
+  vehicles: VehicleSpot[];
   faces: BufferGeometry;
   hull: BufferGeometry | null;
   edges: number[];
@@ -78,6 +87,7 @@ export class Builder {
   private hullNormal: number[] = [];
   private edges: number[] = [];
   private signs: Sign[] = [];
+  private vehicles: VehicleSpot[] = [];
   private origin = new Matrix4();
   private stack: Matrix4[] = [];
 
@@ -161,6 +171,17 @@ export class Builder {
     geometry.dispose();
   }
 
+  /** Heading of the current local frame about the vertical axis. */
+  private turn() {
+    const m = this.origin.elements;
+    return Math.atan2(m[8], m[0]);
+  }
+
+  vehicle(kind: VehicleSpot['kind'], x: number, z: number, ry: number, tone: Tone) {
+    const position = new Vector3(x, 0, z).applyMatrix4(this.origin);
+    this.vehicles.push({ kind, x: position.x, z: position.z, ry: ry + this.turn(), tone });
+  }
+
   /** A box standing on `(x, y, z)`. */
   box(x: number, y: number, z: number, w: number, h: number, d: number, style: Style = {}) {
     this.add(new BoxGeometry(w, h, d).translate(0, h / 2, 0), [x, y, z], style, { size: [w, h, d] });
@@ -240,8 +261,7 @@ export class Builder {
   /** A name board facing +Z before rotation, centred on `(x, y, z)`. */
   sign(text: string, x: number, y: number, z: number, width: number, ry = 0) {
     const position = new Vector3(x, y, z).applyMatrix4(this.origin);
-    const turn = new Euler().setFromRotationMatrix(this.origin, 'YXZ').y;
-    this.signs.push({ text: text.toUpperCase(), position: [position.x, position.y, position.z], ry: ry + turn, width });
+    this.signs.push({ text: text.toUpperCase(), position: [position.x, position.y, position.z], ry: ry + this.turn(), width });
     this.box(x - Math.sin(ry) * 0.07, y - width / 12, z - Math.cos(ry) * 0.07, width + 0.15, width / 6, 0.1, {
       ry,
       tone: TONE.dark,
@@ -263,6 +283,6 @@ export class Builder {
       hull.setAttribute('normal', new Float32BufferAttribute(this.hullNormal, 3));
     }
 
-    return { faces, hull, edges: this.edges, signs: this.signs };
+    return { faces, hull, edges: this.edges, signs: this.signs, vehicles: this.vehicles };
   }
 }

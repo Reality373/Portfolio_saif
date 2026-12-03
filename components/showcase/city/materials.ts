@@ -42,11 +42,17 @@ const vertexShader = /* glsl */ `
   varying float vTone;
 
   void main() {
-    vNormal = normalize(mat3(modelMatrix) * normal);
+    vec4 local = vec4(position, 1.0);
+    vec3 facing = normal;
+    #ifdef USE_INSTANCING
+      local = instanceMatrix * local;
+      facing = mat3(instanceMatrix) * facing;
+    #endif
+    vNormal = normalize(mat3(modelMatrix) * facing);
     vFace = face;
     vWin = win;
     vTone = tone;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * local;
   }
 `;
 
@@ -121,7 +127,11 @@ export const hullMaterial = new ShaderMaterial({
   vertexShader: /* glsl */ `
     uniform float thickness;
     void main() {
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * thickness, 1.0);
+      vec4 local = vec4(position + normal * thickness, 1.0);
+      #ifdef USE_INSTANCING
+        local = instanceMatrix * local;
+      #endif
+      gl_Position = projectionMatrix * modelViewMatrix * local;
     }
   `,
   fragmentShader: /* glsl */ `

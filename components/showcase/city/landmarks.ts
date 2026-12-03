@@ -107,18 +107,9 @@ const dbw: Landmark = (b, rand) => {
   for (const z of [4.1, 6.7]) b.box(0, 0, z, 0.25, 2.6, 0.25);
   b.box(0, 2.6, 5.4, 0.3, 0.7, 2.9);
   b.sign('ABHYUDAY', 0.2, 2.95, 5.4, 2.5, Math.PI / 2);
-  // Buggies with roll cages
+  // Buggies, free to be picked up
   for (const [x, z, ry] of [[-2, 5.4, 0], [4.5, 0.4, Math.PI / 2], [-3.9, -1.6, -1.1]]) {
-    b.at(x, 0, z, ry, () => {
-      b.box(0, 0.3, 0, 1.5, 0.22, 0.7, { tone: TONE.mid });
-      for (const dz of [-0.32, 0.32]) b.line([-0.5, 0.52, dz], [-0.35, 1.15, dz], [0.2, 1.15, dz], [0.6, 0.52, dz]);
-      b.line([-0.35, 1.15, -0.32], [-0.35, 1.15, 0.32]);
-      b.line([0.2, 1.15, -0.32], [0.2, 1.15, 0.32]);
-      b.ball(-0.1, 0.8, 0, 0.17, { tone: TONE.dark });
-      for (const wx of [-0.55, 0.55]) {
-        for (const wz of [-0.46, 0.46]) disc(b, wx, 0.28, wz, 0.28, 0.2, TONE.dark);
-      }
-    });
+    b.vehicle('buggy', x, z, ry, TONE.mid);
   }
   // Infield: podium, trophy and cones
   [[-0.9, 0.6], [0, 1], [0.9, 0.4]].forEach(([x, h]) => b.box(x, 0.07, 0.8, 0.9, h, 0.9));

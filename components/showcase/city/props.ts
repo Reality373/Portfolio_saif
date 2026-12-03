@@ -1,4 +1,4 @@
-import { Builder, TONE, type Style, type Vec3 } from './builder';
+import { Builder, TONE, type Style, type Tone, type Vec3 } from './builder';
 
 /** Deterministic random numbers, so the town is identical on every visit. */
 export function seeded(seed: number) {
@@ -43,19 +43,34 @@ export function lamp(b: Builder, x: number, z: number) {
   b.ball(x, 1.32, z, 0.1);
 }
 
-/** A car pointing along +X. */
+/** Place a car pointing along +X. Cars are movable, so they are only recorded here. */
 export function car(b: Builder, x: number, z: number, ry = 0, style: Style = {}) {
-  b.at(x, 0, z, ry, () => {
-    const tone = style.tone ?? TONE.surface;
-    b.box(0, 0.12, 0, 1.15, 0.26, 0.56, { tone });
-    b.box(-0.08, 0.38, 0, 0.6, 0.24, 0.5, { tone: TONE.glass });
-    b.box(-0.08, 0.62, 0, 0.62, 0.04, 0.52, { tone });
-    for (const wx of [-0.36, 0.36]) {
-      for (const wz of [-0.27, 0.27]) {
-        b.cylinder(wx, 0.14, wz - 0.05, 0.13, 0.1, { tone: TONE.dark, rx: Math.PI / 2 }, 0.13, 10);
-      }
+  b.vehicle('car', x, z, ry, style.tone ?? TONE.surface);
+}
+
+export function carModel(b: Builder, tone: Tone) {
+  b.box(0, 0.12, 0, 1.15, 0.26, 0.56, { tone });
+  b.box(-0.08, 0.38, 0, 0.6, 0.24, 0.5, { tone: TONE.glass });
+  b.box(-0.08, 0.62, 0, 0.62, 0.04, 0.52, { tone });
+  for (const wx of [-0.36, 0.36]) {
+    for (const wz of [-0.27, 0.27]) {
+      b.cylinder(wx, 0.14, wz - 0.05, 0.13, 0.1, { tone: TONE.dark, rx: Math.PI / 2 }, 0.13, 10);
     }
-  });
+  }
+}
+
+/** A BAJA buggy with a roll cage, pointing along +X. */
+export function buggyModel(b: Builder) {
+  b.box(0, 0.3, 0, 1.5, 0.22, 0.7, { tone: TONE.mid });
+  for (const dz of [-0.32, 0.32]) b.line([-0.5, 0.52, dz], [-0.35, 1.15, dz], [0.2, 1.15, dz], [0.6, 0.52, dz]);
+  b.line([-0.35, 1.15, -0.32], [-0.35, 1.15, 0.32]);
+  b.line([0.2, 1.15, -0.32], [0.2, 1.15, 0.32]);
+  b.ball(-0.1, 0.8, 0, 0.17, { tone: TONE.dark });
+  for (const wx of [-0.55, 0.55]) {
+    for (const wz of [-0.46, 0.46]) {
+      b.cylinder(wx, 0.28, wz - 0.1, 0.28, 0.2, { tone: TONE.dark, rx: Math.PI / 2 }, 0.28, 14);
+    }
+  }
 }
 
 export function roofUnit(b: Builder, x: number, y: number, z: number, rand: Random) {
