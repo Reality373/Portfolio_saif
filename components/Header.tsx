@@ -63,6 +63,10 @@ export default function Header() {
             </a>
           ))}
 
+          <Link href="/showcase" className="text-sm font-mono text-paper-muted hover:text-trace transition-colors">
+            City
+          </Link>
+
           {/* Recruiter Match & JD Analyzer CTA */}
           <button
             type="button"
@@ -191,6 +195,15 @@ export default function Header() {
                   <span className="text-[11px] text-paper-dim">{link.index}</span>
                 </a>
               ))}
+
+              <Link
+                href="/showcase"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-mono text-sm py-2.5 px-3 rounded-sm border border-ink-600/40 bg-ink-900/50 text-paper hover:text-amber hover:border-amber/50 flex items-center justify-between transition-colors"
+              >
+                <span>City</span>
+                <span className="text-[11px] text-paper-dim">3D</span>
+              </Link>
 
               <div className="pt-2 flex flex-col gap-3">
                 {/* Mobile Tailored Resume Selector */}
