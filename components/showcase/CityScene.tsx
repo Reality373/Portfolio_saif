@@ -1,15 +1,48 @@
 'use client';
 
-import type { MutableRefObject } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { CITY_PLACES } from '@/lib/showcase';
-import { PaletteContext, useCityPalette } from './palette';
-import { Terrain, Traffic } from './Terrain';
+import { useEffect, type MutableRefObject, type RefObject } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import type { OrthographicCamera } from 'three';
+import { CITY_DISTRICTS, CITY_PLACES } from '@/lib/showcase';
+import Block from './city/Block';
+import { drawDistrict } from './city/districts';
+import { useThemeVersion } from './city/Drawing';
+import { applyTheme, faceMaterial, hullMaterial, lineMaterial } from './city/materials';
+import { seeded } from './city/props';
+import { Terrain, Traffic } from './city/Surroundings';
 import CameraRig, { type CameraApi } from './CameraRig';
+import CardAnchor from './CardAnchor';
 import Lot from './Lot';
+
+const districtDraws = CITY_DISTRICTS.map((entry) => ({
+  ...entry,
+  draw: (b: Parameters<typeof drawDistrict>[0]) => drawDistrict(b, entry.district, seeded(entry.seed)),
+}));
+
+/** Keeps ink weight and halftone size proportionate to zoom and screen density. */
+function Ink() {
+  const version = useThemeVersion();
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    applyTheme();
+    invalidate();
+  }, [version, invalidate]);
+
+  useFrame(({ camera, gl }) => {
+    const zoom = (camera as OrthographicCamera).zoom;
+    lineMaterial.linewidth = Math.min(2, Math.max(0.55, zoom / 20));
+    hullMaterial.uniforms.thickness.value = lineMaterial.linewidth / zoom;
+    faceMaterial.uniforms.dotSize.value = 1.5 * gl.getPixelRatio();
+    if (process.env.NODE_ENV === 'development') (window as unknown as Record<string, unknown>).__cityInfo = gl.info;
+  });
+
+  return null;
+}
 
 export interface CitySceneProps {
   apiRef: MutableRefObject<CameraApi | null>;
+  cardRef: RefObject<HTMLElement>;
   activeId: string | null;
   playing: boolean;
   reducedMotion: boolean;
@@ -21,6 +54,7 @@ export interface CitySceneProps {
 
 export default function CityScene({
   apiRef,
+  cardRef,
   activeId,
   playing,
   reducedMotion,
@@ -29,35 +63,39 @@ export default function CityScene({
   onTourStop,
   onUserMove,
 }: CitySceneProps) {
-  const palette = useCityPalette();
-
   return (
     <Canvas
       orthographic
       flat
       frameloop="demand"
       dpr={[1, 2]}
-      camera={{ near: 0.1, far: 600, zoom: 16, position: [70, 70, 70] }}
+      camera={{ near: 1, far: 800, zoom: 20, position: [140, 140, 140] }}
       onPointerMissed={() => onSelect(null)}
       aria-hidden="true"
     >
-      <color attach="background" args={[palette.water]} />
-      {/* Provided inside the Canvas: React context does not cross into the 3D renderer. */}
-      <PaletteContext.Provider value={palette}>
-        <Terrain />
-        <Traffic playing={playing} />
-        {CITY_PLACES.map((place, order) => (
-          <Lot
-            key={place.project.id}
-            place={place}
-            order={order}
-            active={activeId === place.project.id}
-            reducedMotion={reducedMotion}
-            onHover={onHover}
-            onSelect={onSelect}
-          />
-        ))}
-      </PaletteContext.Provider>
+      <Ink />
+      <Terrain />
+      <Traffic playing={playing} />
+      {districtDraws.map((entry) => (
+        <Block
+          key={entry.position.join()}
+          position={entry.position}
+          delay={Math.hypot(...entry.position) * 12}
+          reducedMotion={reducedMotion}
+          draw={entry.draw}
+        />
+      ))}
+      {CITY_PLACES.map((place, order) => (
+        <Lot
+          key={place.project.id}
+          place={place}
+          order={order}
+          active={activeId === place.project.id}
+          reducedMotion={reducedMotion}
+          onHover={onHover}
+          onSelect={onSelect}
+        />
+      ))}
       <CameraRig
         apiRef={apiRef}
         playing={playing}
@@ -65,6 +103,7 @@ export default function CityScene({
         onTourStop={onTourStop}
         onUserMove={onUserMove}
       />
+      <CardAnchor cardRef={cardRef} activeId={activeId} />
     </Canvas>
   );
 }

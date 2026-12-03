@@ -8,6 +8,7 @@ import { FiMaximize } from 'react-icons/fi';
 import ThemeToggle from '@/components/ThemeToggle';
 import { CITY_PLACES } from '@/lib/showcase';
 import type { CameraApi } from './CameraRig';
+import { pinFor } from './city/pins';
 import ProjectLinks from './ProjectLinks';
 import ProjectList from './ProjectList';
 
@@ -46,6 +47,7 @@ function canUseWebGL() {
 
 export default function ShowcaseClient() {
   const apiRef = useRef<CameraApi | null>(null);
+  const cardRef = useRef<HTMLElement>(null);
   const [support, setSupport] = useState<'checking' | 'ready' | 'unavailable'>('checking');
   const [reducedMotion, setReducedMotion] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -93,6 +95,7 @@ export default function ShowcaseClient() {
   // During the tour, a resting pointer must not override the current stop.
   const activeId = selectedId ?? (playing ? tourId : hoveredId);
   const active = CITY_PLACES.find((place) => place.project.id === activeId)?.project;
+  const ActiveIcon = active ? pinFor(active.id).icon : null;
   const unavailable = support === 'unavailable';
 
   return (
@@ -104,6 +107,7 @@ export default function ShowcaseClient() {
           <SceneBoundary onError={() => setSupport('unavailable')}>
             <CityScene
               apiRef={apiRef}
+              cardRef={cardRef}
               activeId={activeId}
               playing={playing}
               reducedMotion={reducedMotion}
@@ -162,14 +166,28 @@ export default function ShowcaseClient() {
       )}
 
       {active && !listOpen && !unavailable && (
-        <aside className="city-card" aria-live="polite">
+        <aside
+          ref={cardRef}
+          // A preview must not catch the pointer, or hovering it would dismiss it.
+          className={`city-card${selectedId || playing ? '' : ' is-preview'}`}
+          aria-live="polite"
+        >
           {selectedId && (
             <button type="button" className="city-card-close" aria-label="Close" onClick={() => select(null)}>
               <FaTimes aria-hidden="true" />
             </button>
           )}
-          <p className="city-card-period">{active.period}</p>
-          <h2>{active.title}</h2>
+          <header>
+            {ActiveIcon && (
+              <span className="city-pin-tile" style={{ background: pinFor(active.id).color }}>
+                <ActiveIcon aria-hidden="true" />
+              </span>
+            )}
+            <div>
+              <h2>{active.title}</h2>
+              <p className="city-card-period">{active.period}</p>
+            </div>
+          </header>
           <p>{active.tagline}</p>
           {selectedId ? <ProjectLinks project={active} /> : !playing && <p className="city-card-hint">Click to open links</p>}
           {playing && <ProjectLinks project={active} />}

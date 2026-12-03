@@ -12,12 +12,14 @@ export interface CameraApi {
   reset: () => void;
 }
 
-const DISTANCE = 120;
+const DISTANCE = 240;
+/** How far from the centre the view may be panned. */
+const PAN_LIMIT = 66;
 const ELEVATION = Math.atan(Math.SQRT1_2);
 const HOME_AZIMUTH = Math.PI / 4;
 const TOUR_STEP_MS = 4500;
 
-const homeZoom = (width: number) => Math.min(34, Math.max(9.5, width / 68));
+const homeZoom = (width: number) => Math.min(30, Math.max(11, width / 60));
 
 interface Goal {
   target: Vector3;
@@ -116,7 +118,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       onTourStop(stop.project.id);
       moveTo({
         target: new Vector3(x, 0, z),
-        zoom: homeZoom(width) * 1.8,
+        zoom: homeZoom(width) * 1.35,
         azimuth: goal.current?.azimuth ?? azimuthNow(),
       });
     };
@@ -161,7 +163,21 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       screenSpacePanning
       zoomToCursor
       minZoom={6}
-      maxZoom={80}
+      maxZoom={70}
+      onChange={() => {
+        const orbit = controls.current;
+        if (!orbit) return;
+        // Pan back inside the town, moving the camera with the target.
+        const { x, z } = orbit.target;
+        const dx = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, x)) - x;
+        const dz = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, z)) - z;
+        if (dx || dz) {
+          orbit.target.x += dx;
+          orbit.target.z += dz;
+          camera.position.x += dx;
+          camera.position.z += dz;
+        }
+      }}
       mouseButtons={{ LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.PAN }}
       touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_PAN }}
       onStart={() => {

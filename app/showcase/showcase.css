@@ -48,6 +48,11 @@
   box-shadow: var(--card-shadow);
 }
 
+.city-dock {
+  backdrop-filter: blur(14px);
+  background: rgb(var(--color-ink-900) / 0.7);
+}
+
 .city-controls button,
 .city-dock a,
 .city-dock button {
@@ -76,36 +81,61 @@
 }
 
 .city-pin {
-  display: block;
-  white-space: nowrap;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid rgb(var(--color-paper));
-  border-radius: 6px;
-  background: rgb(var(--color-ink-900));
-  color: rgb(var(--color-paper));
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.4;
+  position: relative;
+  display: flex;
+  padding: 0 0 12px;
+  align-items: center;
+  flex-direction: column;
   cursor: pointer;
 }
 
-/* Houses show a dot until pointed at, so the labels don't crowd each other. */
-.city-pin-small:not(.is-active) {
-  width: 0.9rem;
-  height: 0.9rem;
-  padding: 0;
-  border-radius: 50%;
-  background: rgb(var(--color-trace));
+/* The stem joining a tile to its building. */
+.city-pin::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 12px;
+  background: rgb(var(--color-paper) / 0.55);
 }
 
-.city-pin-small:not(.is-active) span {
+.city-pin-tile {
+  display: flex;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgb(var(--color-ink-900));
+  border-radius: 9px;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+  transition: transform 0.15s ease;
+}
+
+.city-pin:hover .city-pin-tile,
+.city-pin.is-active .city-pin-tile {
+  transform: scale(1.18);
+}
+
+.city-pin-label {
+  position: absolute;
+  bottom: 100%;
   display: none;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(var(--color-paper));
+  color: rgb(var(--color-ink-950));
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
 }
 
-.city-pin.is-active {
-  border-color: rgb(var(--color-amber));
-  background: rgb(var(--color-amber));
-  color: rgb(var(--color-ink-950));
+.city-pin:hover .city-pin-label {
+  display: block;
 }
 
 .city-card,
@@ -120,20 +150,32 @@
 }
 
 .city-card {
-  left: 1rem;
-  bottom: 1rem;
-  width: 20rem;
-  max-height: 45vh;
-  padding: 1rem;
-  font-size: 0.85rem;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 19rem;
+  max-height: 60vh;
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.city-card.is-preview {
+  pointer-events: none;
+}
+
+.city-card header {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  padding-right: 1.6rem;
 }
 
 .city-card h2 {
-  margin: 0.25rem 0 0.4rem;
-  padding-right: 1.5rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  line-height: 1.35;
+  font-size: 0.95rem;
+  line-height: 1.3;
 }
 
 .city-card-period,
@@ -218,11 +260,16 @@
 }
 
 @media (max-width: 640px) {
+  /* On phones the card is a bottom sheet rather than following its pin. */
   .city-card {
+    top: auto;
     right: 1rem;
     bottom: 5.5rem;
+    left: 1rem;
+    visibility: visible;
     width: auto;
     max-height: 38vh;
+    transform: none !important;
   }
 
   .city-list {
