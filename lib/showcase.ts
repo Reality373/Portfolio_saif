@@ -1,60 +1,92 @@
 import { projects } from '@/lib/projects';
 import type { ProjectData } from '@/types';
+import type { District } from '@/components/showcase/city/districts';
 
-export type BuildingKind = 'gate' | 'track' | 'tower' | 'datacenter' | 'house';
+export const GRID_SIZE = 6;
+export const BLOCK_SIZE = 14;
+export const BLOCK_PITCH = 18;
 
 export interface CityPlace {
   project: ProjectData;
-  kind: BuildingKind;
   label: string;
   position: [number, number];
-  /** Height of the name pin above the ground. */
+  /** Height of the pin above the ground. */
   pinHeight: number;
-  /** Position of this house among the houses, used to vary its shape. */
-  variant: number;
 }
 
-export const LOT_SIZE = 10;
-export const LOT_PITCH = 14;
+export interface CityDistrict {
+  district: District;
+  position: [number, number];
+  seed: number;
+}
 
-const LANDMARKS: Record<string, Omit<CityPlace, 'project' | 'variant'>> = {
-  'can-firewall': { kind: 'gate', label: 'CAN Firewall', position: [-7, 7], pinHeight: 5 },
-  'abhyuday-dbw': { kind: 'track', label: 'Abhyuday DBW', position: [7, 7], pinHeight: 4 },
-  fiberopticcalc: { kind: 'tower', label: 'FiberOpticCalc', position: [-7, -7], pinHeight: 11 },
-  'cyo-image-search': { kind: 'datacenter', label: 'CYO Image Search', position: [7, -7], pinHeight: 5 },
-};
-
-/** Outer ring of the 4×4 grid, ordered from the front of the default view to the back. */
-const HOUSE_LOTS: [number, number][] = [
-  [7, 21], [21, 7], [-7, 21], [21, -7], [21, 21], [-21, 7],
-  [7, -21], [-21, 21], [21, -21], [-7, -21], [-21, -7], [-21, -21],
+/**
+ * The town plan, back row first. A name in `LANDMARKS` is a project's block;
+ * every other entry is scenery.
+ */
+const PLAN: string[][] = [
+  ['midrise', 'downtown', 'downtown', 'midrise', 'downtown', 'midrise'],
+  ['houses', 'billstudio', 'downtown', 'chainpilot', 'expert-advisors', 'midrise'],
+  ['houses', 'lockedin', 'fiberopticcalc', 'plaza', 'cyo-image-search', 'downtown'],
+  ['pact', 'midrise', 'can-firewall', 'cottonx', 'abhyuday-dbw', 'suraksha360'],
+  ['park', 'dum-biryani', 'houses', 'speed-demon', 'floating-translator', 'houses'],
+  ['houses', 'park', 'houses', 'sports', 'houses', 'park'],
 ];
 
-function buildPlaces(): CityPlace[] {
-  let houses = 0;
+const LANDMARKS: Record<string, { label: string; pinHeight: number }> = {
+  'can-firewall': { label: 'CAN Firewall', pinHeight: 5.6 },
+  fiberopticcalc: { label: 'FiberOpticCalc', pinHeight: 14.4 },
+  'abhyuday-dbw': { label: 'Abhyuday DBW', pinHeight: 5 },
+  'cyo-image-search': { label: 'CYO Image Search', pinHeight: 4.8 },
+  'speed-demon': { label: 'Speed Demon', pinHeight: 5 },
+  lockedin: { label: 'LockedIN', pinHeight: 13 },
+  billstudio: { label: 'BillStudio', pinHeight: 6.8 },
+  'dum-biryani': { label: 'Dum', pinHeight: 8.2 },
+  pact: { label: 'PACT', pinHeight: 8 },
+  suraksha360: { label: 'Suraksha360', pinHeight: 6.6 },
+  cottonx: { label: 'CottonX', pinHeight: 6.8 },
+  'expert-advisors': { label: 'Expert Advisors', pinHeight: 6.2 },
+  chainpilot: { label: 'ChainPilot', pinHeight: 8.6 },
+  'floating-translator': { label: 'Floating Translator', pinHeight: 8.4 },
+};
+
+const cell = (column: number, row: number): [number, number] => [
+  (column - (GRID_SIZE - 1) / 2) * BLOCK_PITCH,
+  (row - (GRID_SIZE - 1) / 2) * BLOCK_PITCH,
+];
+
+function plan() {
   const places: CityPlace[] = [];
+  const districts: CityDistrict[] = [];
+  const shown = projects.filter((project) => project.tier !== 'minor');
+  // Projects without their own drawing take over ordinary house blocks.
+  const unplaced = shown.filter((project) => !LANDMARKS[project.id]);
 
-  for (const project of projects) {
-    const landmark = LANDMARKS[project.id];
-    if (landmark) {
-      places.push({ project, variant: 0, ...landmark });
-    } else if (project.tier !== 'minor' && houses < HOUSE_LOTS.length) {
-      places.push({
-        project,
-        kind: 'house',
-        label: project.title.replace(/\s*\(.*\)$/, ''),
-        position: HOUSE_LOTS[houses],
-        pinHeight: 5,
-        variant: houses,
-      });
-      houses += 1;
-    }
-  }
+  PLAN.forEach((row, z) =>
+    row.forEach((name, x) => {
+      const position = cell(x, z);
+      let project = shown.find((candidate) => candidate.id === name);
+      if (!project && name === 'houses') project = unplaced.shift();
 
-  return places;
+      if (project) {
+        const known = LANDMARKS[project.id];
+        places.push({
+          project,
+          position,
+          label: known?.label ?? project.title,
+          pinHeight: known?.pinHeight ?? 5.4,
+        });
+      } else {
+        // A project removed from the data leaves a park behind.
+        const district = LANDMARKS[name] ? 'park' : (name as District);
+        districts.push({ district, position, seed: 100 + z * GRID_SIZE + x });
+      }
+    }),
+  );
+
+  // Keep the order of the project data, which the tour follows.
+  places.sort((a, b) => shown.indexOf(a.project) - shown.indexOf(b.project));
+  return { places, districts };
 }
 
-export const CITY_PLACES = buildPlaces();
-
-/** Lots with no project become parks. */
-export const PARK_LOTS = HOUSE_LOTS.slice(CITY_PLACES.filter((p) => p.kind === 'house').length);
+export const { places: CITY_PLACES, districts: CITY_DISTRICTS } = plan();
