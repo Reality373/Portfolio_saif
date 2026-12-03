@@ -17,9 +17,11 @@ const DISTANCE = 240;
 const PAN_LIMIT = 66;
 const ELEVATION = Math.atan(Math.SQRT1_2);
 const HOME_AZIMUTH = Math.PI / 4;
+/** Aimed a little behind the centre, so the tall buildings are in the opening view. */
+const HOME_TARGET = new Vector3(-1, 0, -3);
 const TOUR_STEP_MS = 4500;
 
-const homeZoom = (width: number) => Math.min(30, Math.max(11, width / 60));
+const homeZoom = (width: number) => Math.min(30, Math.max(11, width / 64));
 
 interface Goal {
   target: Vector3;
@@ -80,7 +82,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
 
   // Initial framing.
   useEffect(() => {
-    place({ target: new Vector3(), zoom: homeZoom(width), azimuth: HOME_AZIMUTH });
+    place({ target: HOME_TARGET.clone(), zoom: homeZoom(width), azimuth: HOME_AZIMUTH });
     invalidate();
     // Only on mount: resizing must not undo the visitor's own framing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -102,7 +104,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
         const now = azimuthNow();
         // Return to the home angle the short way round.
         const azimuth = HOME_AZIMUTH + Math.round((now - HOME_AZIMUTH) / turn) * turn;
-        moveTo({ target: new Vector3(), zoom: homeZoom(width), azimuth });
+        moveTo({ target: HOME_TARGET.clone(), zoom: homeZoom(width), azimuth });
       },
     }),
     [azimuthNow, camera, moveTo, width],
@@ -156,6 +158,28 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
     invalidate();
   });
 
+  // Both handlers must keep their identity: drei reconnects the controls when they change,
+  // which would cut off a drag as soon as it passed over a building.
+  const keepInTown = useCallback(() => {
+    const orbit = controls.current;
+    if (!orbit) return;
+    // Pan back inside the town, moving the camera with the target.
+    const { x, z } = orbit.target;
+    const dx = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, x)) - x;
+    const dz = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, z)) - z;
+    if (dx || dz) {
+      orbit.target.x += dx;
+      orbit.target.z += dz;
+      camera.position.x += dx;
+      camera.position.z += dz;
+    }
+  }, [camera]);
+
+  const takeOver = useCallback(() => {
+    goal.current = null;
+    onUserMove();
+  }, [onUserMove]);
+
   return (
     <MapControls
       ref={controls}
@@ -164,26 +188,10 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       zoomToCursor
       minZoom={6}
       maxZoom={70}
-      onChange={() => {
-        const orbit = controls.current;
-        if (!orbit) return;
-        // Pan back inside the town, moving the camera with the target.
-        const { x, z } = orbit.target;
-        const dx = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, x)) - x;
-        const dz = Math.min(PAN_LIMIT, Math.max(-PAN_LIMIT, z)) - z;
-        if (dx || dz) {
-          orbit.target.x += dx;
-          orbit.target.z += dz;
-          camera.position.x += dx;
-          camera.position.z += dz;
-        }
-      }}
       mouseButtons={{ LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.PAN }}
       touches={{ ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_PAN }}
-      onStart={() => {
-        goal.current = null;
-        onUserMove();
-      }}
+      onChange={keepInTown}
+      onStart={takeOver}
     />
   );
 }
