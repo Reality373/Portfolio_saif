@@ -115,7 +115,6 @@
   transition: transform 0.15s ease;
 }
 
-.city-pin:hover .city-pin-tile,
 .city-pin.is-active .city-pin-tile {
   transform: scale(1.18);
 }
@@ -134,8 +133,15 @@
   font-size: 0.66rem;
 }
 
-.city-pin:hover .city-pin-label {
-  display: block;
+/* Touch screens keep :hover after a tap, which would leave the label stuck. */
+@media (hover: hover) {
+  .city-pin:hover .city-pin-tile {
+    transform: scale(1.18);
+  }
+
+  .city-pin:hover .city-pin-label {
+    display: block;
+  }
 }
 
 .city-card,

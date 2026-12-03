@@ -18,10 +18,10 @@ const PAN_LIMIT = 66;
 const ELEVATION = Math.atan(Math.SQRT1_2);
 const HOME_AZIMUTH = Math.PI / 4;
 /** Aimed a little behind the centre, so the tall buildings are in the opening view. */
-const HOME_TARGET = new Vector3(-1, 0, -3);
+const HOME_TARGET = new Vector3(2.5, 0, 0.5);
 const TOUR_STEP_MS = 4500;
 
-const homeZoom = (width: number) => Math.min(30, Math.max(11, width / 64));
+const homeZoom = (width: number) => Math.min(36, Math.max(11, width <= 640 ? width / 64 : width / 50));
 
 interface Goal {
   target: Vector3;
@@ -120,7 +120,7 @@ export default function CameraRig({ apiRef, playing, reducedMotion, onTourStop, 
       onTourStop(stop.project.id);
       moveTo({
         target: new Vector3(x, 0, z),
-        zoom: homeZoom(width) * 1.35,
+        zoom: homeZoom(width) * 1.15,
         azimuth: goal.current?.azimuth ?? azimuthNow(),
       });
     };
