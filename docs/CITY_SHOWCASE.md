@@ -29,7 +29,8 @@ pier, boats, wind turbines and a lighthouse.
   pause button stops it.
 - The guided tour is a separate toggle. Moving the camera holds it for a few seconds, and an open
   card holds it until closed. Nothing switches it off but its button.
-- Every car and buggy can be picked up and dropped; on a road it drives off. Tapping one plays a
+- Every car and buggy can be picked up and dropped (drag with a mouse, press and hold on touch);
+  on a road it drives off. Tapping one plays a
   trick. Residents and the blimp can be tapped too.
 - Popup text lives in `lib/showcaseChatter.ts`. Facts there must match `lib/projects.ts`.
 - Hover or tap shows name, tagline and links. Landmarks also link to their homepage dossier.

@@ -14,6 +14,8 @@ import { Fleet, trafficSpots, type Egg } from './vehicles';
 import { Crowd, type Walker } from './walkers';
 
 const DRAG_SLOP = 6;
+/** How long a finger rests on a vehicle before it is picked up. */
+const HOLD_MS = 260;
 const DROP_LIMIT = 58;
 const CHATTER_EVERY_MS = 2200;
 const CAR_TRICKS: Egg[] = ['hop', 'donut', 'turbo', 'float', 'party'];
@@ -72,11 +74,15 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
   const bubbles = useRef<Bubbles | null>(null);
   const last = useRef(0);
   const nextChatter = useRef(0);
+  // The camera controls, switched off while a finger is carrying something.
+  const controls = useRef<{ enabled: boolean } | null>(null);
+  const defaultControls = useThree((state) => state.controls);
+  controls.current = defaultControls as unknown as { enabled: boolean } | null;
   const flown = useRef(0);
 
   // The pointer handlers outlive renders, so they read the latest values from here.
-  const live = useRef({ reducedMotion, size });
-  live.current = { reducedMotion, size };
+  const live = useRef({ alive, reducedMotion, size });
+  live.current = { alive, reducedMotion, size };
 
   useEffect(() => () => fleet.dispose(), [fleet]);
   useEffect(() => () => crowd.dispose(), [crowd]);
@@ -156,7 +162,8 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
 
     const poke = (target: Target, clientX: number, clientY: number) => {
       const box = gl.domElement.getBoundingClientRect();
-      const calm = live.current.reducedMotion;
+      // Pressing play is an opt-in to movement, even with reduced motion set.
+      const calm = live.current.reducedMotion && !live.current.alive;
       if (target.type === 'walker') {
         walkerSays(target.walker, target.index);
         return;
@@ -195,7 +202,7 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
       if (blimp.current && near(blimp.current.position.x, 21, -22) < camera.zoom * 3) return { type: 'blimp' };
 
       let best: Target | null = null;
-      let distance = Math.max(touch ? 22 : 13, camera.zoom * 0.6);
+      let distance = Math.max(touch ? 16 : 13, camera.zoom * (touch ? 0.5 : 0.6));
       fleet.vehicles.forEach((vehicle, index) => {
         const d = near(vehicle.x, vehicle.y + 0.35, vehicle.z);
         if (d < distance) {
@@ -204,7 +211,7 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
         }
       });
       if (best) return best;
-      distance = Math.max(touch ? 16 : 9, camera.zoom * 0.35);
+      distance = Math.max(touch ? 12 : 9, camera.zoom * 0.35);
       crowd.walkers.forEach((walker, index) => {
         const d = near(walker.x, 0.35, walker.z);
         if (d < distance) {
@@ -218,8 +225,9 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
     return { toScreen, chatter, find, poke };
   }, [camera, cardRef, crowd, fleet, gl, invalidate]);
 
-  // Picking up and poking. Listening in the capture phase means a gesture that starts on
-  // a vehicle never reaches the camera controls or the buildings behind it.
+  // Picking up and poking, listened for in the capture phase. A mouse press on a vehicle is
+  // claimed outright. On touch a swipe must always pan, so a vehicle is picked up only after a
+  // short hold. People and the blimp only react to taps and never block the camera.
   useEffect(() => {
     const canvas = gl.domElement;
     const wrapper = canvas.closest<HTMLElement>('.city-canvas');
@@ -228,76 +236,142 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
     const ground = new Plane(new Vector3(0, 1, 0), 0);
     const hit = new Vector3();
     const ndc = new Vector2();
-    let gesture: { target: Target; id: number; x: number; y: number; moved: boolean } | null = null;
+    let gesture: {
+      target: Target;
+      id: number;
+      x: number;
+      y: number;
+      slop: number;
+      moved: boolean;
+      grabbed: boolean;
+      timer: number;
+    } | null = null;
+    /** The click that follows belongs to us, not to the building behind. */
     let claimed = false;
+
+    const lift = () => {
+      if (!gesture || gesture.target.type !== 'vehicle') return;
+      gesture.grabbed = true;
+      if (controls.current) controls.current.enabled = false;
+      const vehicle = fleet.vehicles[gesture.target.index];
+      fleet.hold(gesture.target.index, vehicle.x, vehicle.z);
+      wrapper.classList.add('is-holding');
+      onGrab();
+      invalidate();
+    };
+
+    const end = () => {
+      if (gesture) window.clearTimeout(gesture.timer);
+      gesture = null;
+      if (controls.current) controls.current.enabled = true;
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', finish);
+      window.removeEventListener('pointercancel', finish);
+      wrapper.classList.remove('is-holding');
+    };
 
     const move = (event: PointerEvent) => {
       if (!gesture || event.pointerId !== gesture.id) return;
-      gesture.moved ||= Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > DRAG_SLOP;
-      if (!gesture.moved || gesture.target.type !== 'vehicle') return;
+      gesture.moved ||= Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > gesture.slop;
+      if (!gesture.moved) return;
+      if (!gesture.grabbed) {
+        // The visitor is panning.
+        window.clearTimeout(gesture.timer);
+        return;
+      }
+      if (gesture.target.type !== 'vehicle') return;
       const box = canvas.getBoundingClientRect();
       ndc.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
       if (!ray.ray.intersectPlane(ground, hit)) return;
       const clamp = (value: number) => Math.min(DROP_LIMIT, Math.max(-DROP_LIMIT, value));
       fleet.hold(gesture.target.index, clamp(hit.x), clamp(hit.z));
-      wrapper.classList.add('is-holding');
-      onGrab();
       invalidate();
     };
 
     const finish = (event: PointerEvent) => {
       if (!gesture || event.pointerId !== gesture.id) return;
-      const { target, moved } = gesture;
-      gesture = null;
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', finish);
-      window.removeEventListener('pointercancel', finish);
-      wrapper.classList.remove('is-holding');
-      if (moved && target.type === 'vehicle') fleet.drop(target.index);
-      else if (!moved && event.type === 'pointerup') api.poke(target, event.clientX, event.clientY);
+      const { target, moved, grabbed } = gesture;
+      const lifted = grabbed && target.type === 'vehicle' && fleet.vehicles[target.index].held;
+      const tapped = !moved && event.type === 'pointerup';
+      end();
+      claimed = grabbed || tapped;
+      if (lifted) fleet.drop(target.index);
+      // A mouse press and release in place is a click, not a pick-up.
+      if (tapped && !lifted) api.poke(target, event.clientX, event.clientY);
       invalidate();
     };
 
     const down = (event: PointerEvent) => {
       if (event.target !== canvas) return;
       claimed = false;
-      if (event.button !== 0 || gesture || !event.isPrimary) return;
-      const target = api.find(event.clientX, event.clientY, event.pointerType === 'touch');
+      if (!event.isPrimary) {
+        // A second finger means a pinch: abandon a pick-up that has not happened yet.
+        if (gesture && !gesture.grabbed) end();
+        return;
+      }
+      if (event.button !== 0 || gesture) return;
+      const touch = event.pointerType === 'touch';
+      const target = api.find(event.clientX, event.clientY, touch);
       if (!target) return;
-      claimed = true;
-      event.stopPropagation();
-      event.preventDefault();
-      gesture = { target, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+      const grabbed = !touch && target.type === 'vehicle';
+      gesture = {
+        target,
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        slop: touch ? DRAG_SLOP * 1.6 : DRAG_SLOP,
+        moved: false,
+        grabbed,
+        timer: touch && target.type === 'vehicle' ? window.setTimeout(lift, HOLD_MS) : 0,
+      };
+      if (grabbed) {
+        claimed = true;
+        event.stopPropagation();
+        event.preventDefault();
+      }
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', finish);
       window.addEventListener('pointercancel', finish);
     };
 
+    // A mouse pick-up lifts the car only once the pointer actually moves.
+    const dragStart = (event: PointerEvent) => {
+      if (!gesture?.grabbed || event.pointerId !== gesture.id || wrapper.classList.contains('is-holding')) return;
+      if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) <= gesture.slop) return;
+      wrapper.classList.add('is-holding');
+      onGrab();
+    };
+
     const click = (event: MouseEvent) => {
-      if (claimed && event.target === canvas) event.stopPropagation();
+      if (claimed) event.stopPropagation();
       claimed = false;
     };
 
+    // Touch screens open a context menu on long press, which would interrupt the pick-up.
+    const menu = (event: Event) => event.preventDefault();
+
     const hover = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || event.buttons) return;
-      const over = event.target === canvas && api.find(event.clientX, event.clientY, false);
-      wrapper.classList.toggle('can-grab', Boolean(over));
-      if (over) onGrab();
+      const target = event.target === canvas ? api.find(event.clientX, event.clientY, false) : null;
+      wrapper.classList.toggle('can-grab', target?.type === 'vehicle');
+      if (target?.type === 'vehicle') onGrab();
     };
 
     wrapper.addEventListener('pointerdown', down, true);
     wrapper.addEventListener('click', click, true);
+    wrapper.addEventListener('contextmenu', menu);
     wrapper.addEventListener('pointermove', hover);
+    window.addEventListener('pointermove', dragStart);
     return () => {
       wrapper.removeEventListener('pointerdown', down, true);
       wrapper.removeEventListener('click', click, true);
+      wrapper.removeEventListener('contextmenu', menu);
       wrapper.removeEventListener('pointermove', hover);
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', finish);
-      window.removeEventListener('pointercancel', finish);
+      window.removeEventListener('pointermove', dragStart);
+      end();
     };
-  }, [api, camera, fleet, gl, invalidate, onGrab]);
+  }, [api, camera, controls, fleet, gl, invalidate, onGrab]);
 
   // A handle for browser tests, in development only.
   useEffect(() => {
@@ -315,9 +389,13 @@ export default function Life({ parked, alive, reducedMotion, overlayRef, cardRef
         })),
       walkers: () => crowd.walkers.map((w) => ({ x: w.x, z: w.z, screen: api.toScreen(w.x, 0.35, w.z) })),
       say: (source: 'building' | 'walker') => api.chatter(source),
+      hit: (x: number, y: number, touch: boolean) => {
+        const box = gl.domElement.getBoundingClientRect();
+        return api.find(x + box.left, y + box.top, touch)?.type ?? null;
+      },
       view: () => ({ position: camera.position.toArray(), zoom: camera.zoom }),
     };
-  }, [api, camera, crowd, fleet]);
+  }, [api, camera, crowd, fleet, gl]);
 
   useFrame(() => {
     const now = performance.now();

@@ -211,6 +211,7 @@ export default function CameraRig({ apiRef, touring, held, reducedMotion, onTour
   return (
     <MapControls
       ref={controls}
+      makeDefault
       enableRotate={false}
       screenSpacePanning
       zoomToCursor
