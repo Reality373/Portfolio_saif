@@ -7,7 +7,7 @@ https://www.kyh.io/showcase. All drawings are original.
 
 - A new route. The homepage stays as it is, apart from one navigation link.
 - Real 3D: Three.js with `@react-three/fiber` 8 and `drei` 9, loaded only on `/showcase`.
-- Calm by default: the town rises once, then stays still. Play starts a flyover and traffic.
+- Alive by default: the town keeps moving until paused. The camera tour is opt-in.
 - A later, separate experiment may test the city as the whole homepage.
 
 ## Town
@@ -25,6 +25,13 @@ pier, boats, wind turbines and a lighthouse.
 ## Interaction
 
 - Drag to pan, scroll or pinch to zoom, rotate in 90° steps, reset the view.
+- The town is alive by default: traffic, walking residents, the blimp and speech bubbles. Only the
+  pause button stops it.
+- The guided tour is a separate toggle. Moving the camera holds it for a few seconds, and an open
+  card holds it until closed. Nothing switches it off but its button.
+- Every car and buggy can be picked up and dropped; on a road it drives off. Tapping one plays a
+  trick. Residents and the blimp can be tapped too.
+- Popup text lives in `lib/showcaseChatter.ts`. Facts there must match `lib/projects.ts`.
 - Hover or tap shows name, tagline and links. Landmarks also link to their homepage dossier.
 - Bottom dock: home, project list, theme.
 
@@ -42,7 +49,8 @@ cell in the town plan. A new project without these takes over a house block.
 
 - The project list is real HTML links.
 - If WebGL cannot start, the list is shown instead.
-- With reduced motion, there is no rise or flyover.
+- With reduced motion, the town starts paused (play opts in), with no rise, tour or tricks.
+- This page departs from the no-autoplay rule in `REDESIGN.md`, by request.
 
 ## Not in this version
 
