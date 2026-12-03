@@ -1,0 +1,231 @@
+.city-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(var(--color-ink-950));
+}
+
+.city-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.city-status {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(90vw, 28rem);
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgb(var(--color-paper-muted));
+}
+
+.city-controls,
+.city-dock {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.city-controls {
+  top: 1rem;
+  left: 1rem;
+}
+
+.city-dock {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 14px;
+  background: rgb(var(--color-ink-900));
+  box-shadow: var(--card-shadow);
+}
+
+.city-controls button,
+.city-dock a,
+.city-dock button {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 8px;
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+}
+
+.city-controls button:hover,
+.city-dock a:hover,
+.city-dock button:hover,
+.city-dock button[aria-expanded='true'] {
+  border-color: rgb(var(--color-amber));
+  color: rgb(var(--color-amber));
+}
+
+.city-page :focus-visible {
+  outline: 2px solid rgb(var(--color-amber));
+  outline-offset: 2px;
+}
+
+.city-pin {
+  display: block;
+  white-space: nowrap;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgb(var(--color-paper));
+  border-radius: 6px;
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Houses show a dot until pointed at, so the labels don't crowd each other. */
+.city-pin-small:not(.is-active) {
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(var(--color-trace));
+}
+
+.city-pin-small:not(.is-active) span {
+  display: none;
+}
+
+.city-pin.is-active {
+  border-color: rgb(var(--color-amber));
+  background: rgb(var(--color-amber));
+  color: rgb(var(--color-ink-950));
+}
+
+.city-card,
+.city-list {
+  position: absolute;
+  z-index: 30;
+  overflow-y: auto;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 12px;
+  background: rgb(var(--color-ink-900));
+  box-shadow: var(--card-shadow);
+}
+
+.city-card {
+  left: 1rem;
+  bottom: 1rem;
+  width: 20rem;
+  max-height: 45vh;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+.city-card h2 {
+  margin: 0.25rem 0 0.4rem;
+  padding-right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.city-card-period,
+.city-card-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgb(var(--color-paper-dim));
+}
+
+.city-card-hint {
+  margin-top: 0.6rem;
+}
+
+.city-card-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--color-paper-muted));
+}
+
+.city-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.city-links a {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.city-links a:hover {
+  border-color: rgb(var(--color-amber));
+  color: rgb(var(--color-amber));
+}
+
+.city-list {
+  top: 1rem;
+  right: 1rem;
+  bottom: 5.5rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+}
+
+.city-list h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.city-list ul {
+  list-style: none;
+}
+
+.city-list li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgb(var(--color-ink-700));
+  font-size: 0.82rem;
+}
+
+.city-list h3 {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.city-page.is-fallback .city-status {
+  top: 1.5rem;
+}
+
+.city-page.is-fallback .city-list {
+  top: 5rem;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+@media (max-width: 640px) {
+  .city-card {
+    right: 1rem;
+    bottom: 5.5rem;
+    width: auto;
+    max-height: 38vh;
+  }
+
+  .city-list {
+    top: 4.5rem;
+  }
+}
