@@ -94,7 +94,7 @@ function Grounds() {
         <Art viewBox={VIEW} anchor="xMaxYMax">
           <path d="M560 520C660 420 900 470 980 400S1020 310 1180 300S1370 270 1420 220" fill="none" stroke="#0d2233" strokeWidth="46" strokeLinecap="round" />
           <path d="M560 520C660 420 900 470 980 400S1020 310 1180 300S1370 270 1420 220" fill="none" stroke="var(--gold)" strokeWidth="3" strokeDasharray="16 18" />
-          <g className="anim-bob" transform="translate(1070 315)">
+          <g className="anim-bob" transform="translate(1160 303)">
             <path fill="#fff3d6" stroke="var(--gold)" strokeWidth="4" d="M-50 0q4 -22 20 -22l14 -20h38l18 22q16 3 16 20Z" />
             <circle cx="-24" cy="2" r="11" fill="#0d2233" stroke="var(--gold)" strokeWidth="3" />
             <circle cx="30" cy="2" r="11" fill="#0d2233" stroke="var(--gold)" strokeWidth="3" />

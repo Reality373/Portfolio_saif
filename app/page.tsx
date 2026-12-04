@@ -12,6 +12,7 @@ export default function Home() {
   return (
     <main className="storybook-page bg-ink-950 min-h-screen relative">
       <a className="studio-skip" href="#projects">Skip to selected work</a>
+      <SceneryToggle />
       <div className="studio-navigation"><Header /></div>
       <StudioHero />
       <ProjectsSection />
@@ -20,7 +21,6 @@ export default function Home() {
       <StoriesSection />
       <Footer />
       <CommandPalette />
-      <SceneryToggle />
     </main>
   );
 }
