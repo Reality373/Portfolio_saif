@@ -6,10 +6,11 @@ import InteractiveDemos from '@/components/InteractiveDemos';
 import ProjectsSection from '@/components/ProjectsSection';
 import Footer from '@/components/Footer';
 import CommandPalette from '@/components/CommandPalette';
+import SceneryToggle from '@/components/scene/SceneryToggle';
 
 export default function Home() {
   return (
-    <main className="fieldbook-page bg-ink-950 min-h-screen relative">
+    <main className="storybook-page bg-ink-950 min-h-screen relative">
       <a className="studio-skip" href="#projects">Skip to selected work</a>
       <div className="studio-navigation"><Header /></div>
       <StudioHero />
@@ -19,6 +20,7 @@ export default function Home() {
       <StoriesSection />
       <Footer />
       <CommandPalette />
+      <SceneryToggle />
     </main>
   );
 }

@@ -1,0 +1,204 @@
+/* Storybook: illustrated 2.5D homepage. Everything is scoped to the page that
+   carries .storybook-page, so /showcase keeps the shared fieldbook values. */
+
+:root:has(.storybook-page) {
+  --font-display: var(--font-cutscene);
+
+  --color-ink-950: 240 248 244;
+  --color-ink-900: 255 250 240;
+  --color-ink-800: 238 247 244;
+  --color-ink-700: 222 237 233;
+  --color-ink-600: 195 218 214;
+  --color-ink-500: 138 170 170;
+  --color-paper: 18 63 85;
+  --color-paper-muted: 63 98 112;
+  --color-paper-dim: 74 105 117;
+  --color-amber: 138 90 12;
+  --color-amber-dim: 112 72 8;
+  --color-trace: 31 111 124;
+  --color-trace-dim: 24 88 98;
+  --header-bg: rgb(var(--color-ink-950));
+  --spotlight-color: rgba(224, 173, 69, 0.12);
+
+  --sky-1: #8fd0e6;
+  --sky-2: #d9f2ee;
+  --sky-3: #fff3d6;
+  --land-far: #a9dcdc;
+  --land-mid: #6fb9c2;
+  --land-near: #2f7f93;
+  --gold: #e0ad45;
+  --mist: #ffffff;
+  --leaf: #e9bd3f;
+  --orb: #ffffff;
+  --foliage: #154a60;
+}
+
+:root.dark:has(.storybook-page) {
+  --color-ink-950: 8 26 44;
+  --color-ink-900: 13 33 55;
+  --color-ink-800: 18 41 63;
+  --color-ink-700: 27 55 80;
+  --color-ink-600: 48 82 108;
+  --color-ink-500: 90 122 144;
+  --color-paper: 255 241 207;
+  --color-paper-muted: 185 204 214;
+  --color-paper-dim: 150 175 188;
+  --color-amber: 255 210 122;
+  --color-amber-dim: 232 184 102;
+  --color-trace: 143 208 214;
+  --color-trace-dim: 104 175 184;
+
+  --sky-1: #061327;
+  --sky-2: #143a58;
+  --sky-3: #8d7a66;
+  --land-far: #4a7086;
+  --land-mid: #244c66;
+  --land-near: #10304a;
+  --gold: #ffd27a;
+  --mist: #ffe8b8;
+  --leaf: #e39a3b;
+  --orb: #ffe9b0;
+  --foliage: #08192b;
+}
+
+/* Paper grain: one small tile, no live filter on the page. */
+.storybook-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Scene kit ---------- */
+.scene {
+  --px: 0;
+  --py: 0;
+  --sy: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(var(--sky-1), var(--sky-2) 55%, var(--sky-3));
+}
+.scene-layer {
+  position: absolute;
+  inset: -40px;
+  transform: translate3d(
+    calc(var(--px) * var(--depth) * -1px),
+    calc(var(--py) * var(--depth) * -0.5px + var(--sy) * var(--depth) * 1px),
+    0
+  );
+  transition: transform 0.5s ease-out;
+}
+.scene-layer > svg { width: 100%; height: 100%; display: block; }
+.scene-soft { filter: blur(2.5px); }
+.scene-near { filter: blur(3px); }
+
+.f-far { fill: var(--land-far); stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.f-mid { fill: var(--land-mid); stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.f-near { fill: var(--land-near); stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.f-mist { fill: var(--mist); stroke: var(--mist); stroke-width: 5; stroke-linecap: round; }
+.f-gold { fill: var(--gold); }
+.f-leaf { fill: var(--leaf); }
+.f-foliage { fill: var(--foliage); }
+.f-ribbon { fill: var(--mist); fill-opacity: 0.34; stroke: var(--gold); stroke-width: 3; }
+.f-line { fill: none; stroke: var(--gold); stroke-width: 2; }
+.cloud { opacity: 0.8; }
+.dark .cloud { opacity: 0.18; }
+
+.scene-orb {
+  position: absolute;
+  width: 34vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb) 0 22%, transparent 70%);
+}
+.scene-stars { opacity: 0; }
+.dark .scene-stars { opacity: 1; }
+
+.anim-bob { animation: scene-bob 8s ease-in-out infinite; }
+.anim-drift { animation: scene-drift 24s ease-in-out infinite alternate; }
+.anim-ribbon { animation: scene-ribbon 11s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes scene-bob { 50% { translate: 0 -14px; } }
+@keyframes scene-drift { from { translate: -30px 0; } to { translate: 40px -6px; } }
+@keyframes scene-ribbon { from { translate: -24px 8px; scale: 1 0.9; } to { translate: 24px -10px; scale: 1.02 1.12; } }
+
+.particle { position: absolute; display: block; }
+.particle-leaf {
+  width: 14px;
+  height: 9px;
+  background: var(--leaf);
+  border-radius: 100% 0 100% 0;
+  animation: particle-fall linear infinite;
+}
+.particle-mote {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb), transparent 70%);
+  animation: particle-float ease-in-out infinite;
+}
+.particle-lantern {
+  width: 20px;
+  height: 26px;
+  border-radius: 45% 45% 20% 20%;
+  background: linear-gradient(#ffe29a, #ffab45);
+  box-shadow: 0 0 18px 5px #ffbe5a66;
+  animation: particle-rise linear infinite;
+}
+@keyframes particle-fall {
+  from { transform: translate(40px, -60px) rotate(0deg); opacity: 0; }
+  12%, 85% { opacity: 1; }
+  to { transform: translate(-140px, 460px) rotate(520deg); opacity: 0; }
+}
+@keyframes particle-float {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(14px, -36px); opacity: 1; }
+}
+@keyframes particle-rise {
+  from { transform: translateY(90px); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  to { transform: translate(30px, -360px); opacity: 0; }
+}
+
+.scene[data-offscreen] *,
+:root[data-scenery='paused'] .scene * { animation-play-state: paused !important; }
+:root[data-scenery='paused'] .scene-layer { transition: none; }
+
+.scenery-toggle {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+  font-size: 11px;
+}
+
+/* ---------- Frames and headings ---------- */
+.story-frame,
+.storybook-page .featured-project,
+.storybook-page .studio-skill-card,
+.storybook-page .studio-more-grid > div > .group {
+  background-color: rgb(var(--color-ink-900));
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  outline: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  outline-offset: 5px;
+  box-shadow: 0 18px 50px -34px #0b2a3f99;
+}
+.storybook-page .studio-serif {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.storybook-page .studio-kicker { letter-spacing: 0.16em; }
