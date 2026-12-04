@@ -32,7 +32,7 @@ export default function SceneryToggle() {
   return (
     <button type="button" className="scenery-toggle" onClick={toggle}>
       {paused ? <FiPlay aria-hidden="true" /> : <FiPause aria-hidden="true" />}
-      {paused ? 'Play scenery' : 'Pause scenery'}
+      <span>{paused ? 'Play scenery' : 'Pause scenery'}</span>
     </button>
   );
 }

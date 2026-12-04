@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
+import CoverExhibit from './CoverExhibit';
 import { projects, OTHER_UTILITIES } from '@/lib/projects';
 import { fadeInUp } from '@/lib/animations';
 
@@ -18,6 +19,7 @@ export default function ProjectsSection() {
           <div><p className="studio-kicker">01 / Project dossiers</p><h2 id="work-heading" className="studio-section-title">Built in the field.<br /><span className="studio-serif">Documented here.</span></h2></div>
           <p>Four systems. Four different constraints. Open a dossier to follow the problem, the engineering decisions, and the measured results.</p>
         </div>
+        <div className="story-contents">
         <nav className="folio-dossier-index" aria-label="Project dossier index">
           {flagship.map((project, index) => (
             <a key={project.id} href={`#project-${project.id}`}>
@@ -28,6 +30,8 @@ export default function ProjectsSection() {
             </a>
           ))}
         </nav>
+        <CoverExhibit />
+        </div>
         <div className="featured-projects">
           {flagship.map((project, index) => <FeaturedProject key={project.id} project={project} index={index} />)}
         </div>

@@ -184,6 +184,11 @@
   font-size: 11px;
 }
 
+@media (max-width: 640px) {
+  .scenery-toggle { padding: 10px; left: 10px; bottom: 10px; }
+  .scenery-toggle > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 /* ---------- Frames and headings ---------- */
 .story-frame,
 .storybook-page .featured-project,
@@ -202,3 +207,55 @@
   letter-spacing: -0.01em;
 }
 .storybook-page .studio-kicker { letter-spacing: 0.16em; }
+
+/* ---------- Prologue ---------- */
+.wave-edge { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(28px, 5vw, 70px); }
+.wave-fill { fill: rgb(var(--color-ink-950)); }
+
+.story-hero { position: relative; isolation: isolate; display: flex; min-height: max(660px, 100svh); padding-block: 120px 90px; }
+.story-hero > .scene { z-index: -1; }
+.story-hero .wave-edge { z-index: 1; }
+.story-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; }
+.story-hero-copy { padding: clamp(24px, 3.4vw, 44px); max-width: 560px; background-color: rgb(var(--color-ink-900) / 0.96); }
+.story-eyebrow { color: rgb(var(--color-amber)); font-size: 10px; line-height: 1.8; }
+.story-hero-copy h1 { font-family: var(--font-display), serif; font-weight: 700; font-size: clamp(58px, 8vw, 108px); line-height: 0.98; margin-block: 16px 20px; }
+.story-hero-copy h1 > span { display: block; }
+.story-hero-line { font-family: var(--font-display), serif; font-style: italic; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; padding-top: 16px; border-top: 1px solid var(--gold); }
+.story-hero-intro { font-size: 15px; line-height: 1.85; margin-top: 14px; }
+.story-hero-note { font-size: 13px; line-height: 1.9; color: rgb(var(--color-paper-muted)); margin-top: 12px; }
+.story-hero-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.story-hero-links a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--gold); font-size: 13px; font-weight: 600; }
+.story-hero-links a:first-child { background: rgb(var(--color-paper)); color: rgb(var(--color-ink-900)); }
+.story-hero-links a:hover { color: rgb(var(--color-amber)); }
+.story-hero-links a:first-child:hover { color: rgb(var(--color-ink-900)); filter: brightness(1.15); }
+.story-hero-figure { align-self: end; justify-self: center; width: min(100%, 400px); }
+.hero-avatar { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 12px #ffd68299); }
+.hero-avatar g { transform-box: fill-box; }
+.avatar-sway { transform-box: fill-box; transform-origin: 40% 0; animation: avatar-sway 6s ease-in-out infinite; }
+@keyframes avatar-sway { 50% { rotate: 2deg; scale: 1.03 1; } }
+:root[data-scenery='paused'] .hero-avatar * { animation-play-state: paused !important; }
+
+@media (max-width: 800px) {
+  .story-hero { padding-block: 100px 64px; }
+  .story-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .story-hero-figure { order: -1; width: min(70%, 260px); align-self: center; }
+  .story-hero-copy { max-width: none; }
+  .scene-soft { filter: none; }
+  .scene-near { display: none; }
+  .particle:nth-child(even) { display: none; }
+}
+
+/* ---------- Header ---------- */
+.storybook-page .studio-navigation > header { border-bottom: 1px solid var(--gold); }
+
+/* ---------- Cover exhibit ---------- */
+.storybook-page .folio-exhibit { --folio-blue: #17495c; border: 1px solid var(--gold); border-radius: 14px; overflow: hidden; }
+.storybook-page .folio-exhibit button[aria-pressed='true'] { color: #123f55; background: #fff3d6; }
+.storybook-page .folio-exhibit-result a:hover { color: #123f55; }
+.story-contents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px; align-items: start; margin-bottom: 64px; }
+.story-contents .folio-dossier-index { margin: 0; }
+.story-contents .folio-index-period { display: none; }
+@media (max-width: 900px) {
+  .story-contents { grid-template-columns: minmax(0, 1fr); }
+  .story-contents .folio-exhibit { max-width: 520px; width: 100%; justify-self: center; }
+}
