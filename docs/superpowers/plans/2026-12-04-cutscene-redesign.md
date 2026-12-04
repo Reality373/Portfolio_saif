@@ -1,6 +1,6 @@
 # Cutscene Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Turn the homepage into illustrated 2.5D chapters, per `docs/superpowers/specs/2026-12-04-cutscene-redesign-design.md`.
 
@@ -20,26 +20,26 @@ This is a compact plan, executed inline by its author: it fixes files, interface
 - `SceneryToggle()`: sets `html[data-scenery="paused"]`, stored in `localStorage` key `saif-portfolio-scenery`.
 
 ### Task 1: Theme, fonts, motion, scene kit
-- [ ] Create `app/styles/storybook.css` (tokens, scene variables, layers, frames, band) and import it after `fieldbook.css` in `app/layout.tsx`.
-- [ ] Add Cormorant Garamond as `--font-cutscene` in `app/layout.tsx`.
-- [ ] `components/MotionProvider.tsx`: `reducedMotion="user"`.
-- [ ] Create `components/scene/{Scene,SceneLayer,Particles,SceneryToggle}.tsx`.
-- [ ] `app/page.tsx`: `fieldbook-page` becomes `storybook-page`; render `SceneryToggle`.
+- [x] Create `app/styles/storybook.css` (tokens, scene variables, layers, frames, band) and import it after `fieldbook.css` in `app/layout.tsx`.
+- [x] Add Cormorant Garamond as `--font-cutscene` in `app/layout.tsx`.
+- [x] `components/MotionProvider.tsx`: `reducedMotion="user"`.
+- [x] Create `components/scene/{Scene,SceneLayer,Particles,SceneryToggle}.tsx`.
+- [x] `app/page.tsx`: `fieldbook-page` becomes `storybook-page`; render `SceneryToggle`.
 
 ### Task 2: Prologue and header
-- [ ] Create `components/scene/HeroAvatar.tsx` and `components/scene/art/HeroArt.tsx`.
-- [ ] Rewrite `components/StudioHero.tsx` with the same copy and links.
-- [ ] Move `CoverExhibit` into `ProjectsSection` and recolour its drawing.
+- [x] Create `components/scene/HeroAvatar.tsx` and `components/scene/art/HeroArt.tsx`.
+- [x] Rewrite `components/StudioHero.tsx` with the same copy and links.
+- [x] Move `CoverExhibit` into `ProjectsSection` and recolour its drawing.
 
 ### Task 3: Chapters I to IV
-- [ ] Create `components/scene/ChapterBand.tsx` and `components/scene/art/ChapterArt.tsx`.
-- [ ] Use the band in `ProjectsSection`, `InteractiveDemos`, `SkillsSection`, `StoriesSection`; frame their panels. One commit per chapter group.
+- [x] Create `components/scene/ChapterBand.tsx` and `components/scene/art/ChapterArt.tsx`.
+- [x] Use the band in `ProjectsSection`, `InteractiveDemos`, `SkillsSection`, `StoriesSection`; frame their panels. One commit per chapter group.
 
 ### Task 4: Epilogue and cleanup
-- [ ] `components/Footer.tsx`: lantern band and framed contact panel.
-- [ ] Remove dead `.folio-cover*` and `.fieldbook-page` rules from `fieldbook.css`; keep its `:root` values.
-- [ ] Add the note to `docs/REDESIGN.md`.
+- [x] `components/Footer.tsx`: lantern band and framed contact panel.
+- [x] Remove dead `.folio-cover*` and `.fieldbook-page` rules from `fieldbook.css`; keep its `:root` values.
+- [x] Add the note to `docs/REDESIGN.md`.
 
 ### Task 5: Verify
-- [ ] Screenshots at 1440px and 390px in both themes; no horizontal overflow; no console errors.
-- [ ] Check keyboard focus, reduced motion, pause button, story dialog, both simulators, resume links, and that `/showcase` looks as before.
+- [x] Screenshots at 1440px and 390px in both themes; no horizontal overflow; no console errors.
+- [x] Check keyboard focus, reduced motion, pause button, story dialog, both simulators, resume links, and that `/showcase` looks as before.

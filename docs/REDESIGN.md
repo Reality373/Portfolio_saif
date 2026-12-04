@@ -1,5 +1,7 @@
 # Engineering Fieldbook
 
+> The homepage now follows `docs/superpowers/specs/2026-12-04-cutscene-redesign-design.md`, which replaces the "no decorative motion loops" rule below.
+
 ## Selected direction
 
 The user selected an engineering fieldbook after reviewing the studio and editorial passes: cobalt diagrams, numbered project dossiers, annotated artifacts, and a switchable cover exhibit. Keep editorial readability and restrained motion, but give the work a visual identity based on the actual systems.
