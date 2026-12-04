@@ -259,3 +259,64 @@
   .story-contents { grid-template-columns: minmax(0, 1fr); }
   .story-contents .folio-exhibit { max-width: 520px; width: 100%; justify-self: center; }
 }
+
+/* ---------- Chapter bands ---------- */
+.chapter-band { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 480px; padding-block: 64px 96px; }
+.chapter-band > .scene, .chapter-band > .wave-edge { z-index: -1; }
+.chapter-plaque { max-width: 520px; padding: clamp(22px, 3vw, 34px); background-color: rgb(var(--color-ink-900) / 0.96); }
+.chapter-plaque .studio-kicker { color: rgb(var(--color-amber)); margin-bottom: 14px; }
+.storybook-page .chapter-plaque .studio-section-title { font-size: clamp(38px, 4.8vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -0.01em; padding-bottom: 0.08em; overflow-wrap: break-word; }
+.chapter-lede { margin-top: 14px; font-size: 14px; line-height: 1.85; color: rgb(var(--color-paper-muted)); }
+.chapter-stars .scene { --sky-1: #bfe2f0; --sky-2: #e6f3f6; --sky-3: #f6efe0; }
+.dark .chapter-stars .scene { --sky-1: #04101f; --sky-2: #102c4a; --sky-3: #24466a; }
+@media (max-width: 800px) {
+  .chapter-band { align-items: flex-end; min-height: 0; padding-block: 210px 56px; }
+}
+
+/* ---------- Project dossiers ---------- */
+.storybook-page .studio-work { border-top: 0; padding-top: 0; }
+.studio-work > .studio-shell { padding-top: 56px; }
+.storybook-page .featured-project { padding: 28px; position: relative; }
+.storybook-page .featured-project-grid { grid-template-columns: 0.9fr 1.1fr; gap: 36px; }
+.storybook-page .featured-meta { color: rgb(var(--color-amber)); }
+.storybook-page .featured-copy h3 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.01em; }
+.storybook-page .featured-details { margin-top: 24px; }
+.storybook-page .featured-details summary, .storybook-page .featured-story { padding-inline: 0; }
+.storybook-page .featured-details summary:hover { background: transparent; color: rgb(var(--color-amber)); }
+.storybook-page .featured-visual { border: 1px solid var(--gold); border-radius: 10px; }
+.storybook-page .studio-skill-card:hover { border-color: rgb(var(--color-amber)); }
+@media (max-width: 1000px) {
+  .storybook-page .featured-project { padding: 20px; }
+  .storybook-page .featured-project-grid { gap: 24px; }
+}
+@media (max-width: 740px) {
+  .storybook-page .featured-project-grid { grid-template-columns: minmax(0, 1fr); }
+  .storybook-page .featured-visual { min-height: 280px; }
+}
+
+/* ---------- Epilogue ---------- */
+.storybook-page .studio-contact { padding-top: 0; border-top: 0; background: rgb(var(--color-ink-950)); }
+.chapter-lanterns .scene { --sky-1: #7fb2d6; --sky-2: #e8d7d0; --sky-3: #ffd9a0; }
+.dark .chapter-lanterns .scene { --sky-1: #0a1630; --sky-2: #3b2f5c; --sky-3: #c9795a; }
+.studio-contact .studio-shell { padding-bottom: 40px; }
+
+/* ---------- Details ---------- */
+.storybook-page { font-variant-numeric: lining-nums; }
+.demos-frame { padding: clamp(12px, 3vw, 32px); }
+.chapter-lanterns .chapter-plaque { max-width: 600px; }
+@media (max-width: 800px) {
+  /* Keep the whole composition in view above the plaque. */
+  .chapter-workshop .scene-layer,
+  .chapter-stars .scene-layer,
+  .chapter-archive .scene-layer { bottom: calc(100% - 290px); }
+}
+@media (max-width: 800px) {
+  .chapter-grounds .scene-layer:last-child { translate: 0 -190px; }
+  .chapter-lanterns .scene-layer:last-child { bottom: calc(100% - 300px); }
+}
+@media (max-width: 640px) {
+  /* Simulators need the width more than the frame needs padding. */
+  .demos-frame { padding: 4px; }
+}
+@media (min-width: 801px) { .story-hero-figure { width: min(100%, 400px, 60vh); } }
+@media (max-width: 800px) { .chapter-grounds .scene-layer:last-child { translate: 80px -190px; } }

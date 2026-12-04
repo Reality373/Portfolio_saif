@@ -12,7 +12,7 @@ interface StoryCardProps {
 export default function StoryCard({ story, onSelect }: StoryCardProps) {
   return (
     <motion.div
-      className="group relative cursor-pointer border border-ink-600 bg-ink-900 hover:border-amber/60 transition-all duration-300 overflow-hidden rounded-md p-5 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md"
+      className="story-frame group relative cursor-pointer border border-ink-600 bg-ink-900 hover:border-amber/60 transition-all duration-300 overflow-hidden rounded-md p-5 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md"
       onClick={() => onSelect(story)}
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();

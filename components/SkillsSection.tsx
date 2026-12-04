@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fa';
 import { staggerContainer, fadeInUp } from '@/lib/animations';
 import { SKILLS, SkillCategory } from '@/lib/constants';
+import ChapterBand from './scene/ChapterBand';
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
   'Embedded Firmware & Hardware': FaMicrochip,
@@ -74,25 +75,14 @@ function SkillCard({ group, index }: { group: SkillCategory; index: number }) {
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="bg-ink-950 py-24 px-6 relative border-t border-ink-600">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mb-14"
-        >
-          <p className="studio-kicker text-amber mb-5">03 / The toolkit</p>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="studio-section-title">
-              From interface<br />to <span className="studio-serif">silicon.</span>
-            </h2>
-            <p className="font-mono text-xs sm:text-sm text-paper-muted">
-              Six disciplines. One connected way of thinking.
-            </p>
-          </div>
-        </motion.div>
+    <section id="skills" className="bg-ink-950 relative">
+      <ChapterBand
+        art="stars"
+        chapter="Chapter III · The Star Chart"
+        title={<>From interface<br />to <span className="studio-serif">silicon.</span></>}
+        lede="Six disciplines. One connected way of thinking."
+      />
+      <div className="max-w-6xl mx-auto px-6 py-16">
 
         {/* Perfectly Balanced 6-Card Bento Grid */}
         <motion.div

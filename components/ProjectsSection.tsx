@@ -5,6 +5,7 @@ import { FiArrowUpRight } from 'react-icons/fi';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
 import CoverExhibit from './CoverExhibit';
+import ChapterBand from './scene/ChapterBand';
 import { projects, OTHER_UTILITIES } from '@/lib/projects';
 import { fadeInUp } from '@/lib/animations';
 
@@ -14,11 +15,14 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="studio-work" aria-labelledby="work-heading">
+      <ChapterBand
+        art="workshop"
+        chapter="Chapter I · The Workshop"
+        headingId="work-heading"
+        title={<>Built in the field.<br /><span className="studio-serif">Documented here.</span></>}
+        lede="Four systems. Four different constraints. Open a dossier to follow the problem, the engineering decisions, and the measured results."
+      />
       <div className="studio-shell">
-        <div className="studio-section-head">
-          <div><p className="studio-kicker">01 / Project dossiers</p><h2 id="work-heading" className="studio-section-title">Built in the field.<br /><span className="studio-serif">Documented here.</span></h2></div>
-          <p>Four systems. Four different constraints. Open a dossier to follow the problem, the engineering decisions, and the measured results.</p>
-        </div>
         <div className="story-contents">
         <nav className="folio-dossier-index" aria-label="Project dossier index">
           {flagship.map((project, index) => (
