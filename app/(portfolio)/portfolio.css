@@ -41,19 +41,8 @@ body{margin:0;background:#FFC21A}
 .room .stat span{max-width:15em;line-height:1.35}
 .light{color:var(--paper)}
 
-.more{padding:140px 48px 150px;background:var(--paper)}
-.more h2{font-size:96px;margin-bottom:56px}
-.cards{display:grid;grid-template-columns:7fr 5fr;gap:56px 32px;align-items:end}
-.card{display:block;text-decoration:none;color:inherit}
-.card .pic{display:block;overflow:hidden;border-radius:6px;background:var(--lilac)}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .9s var(--glide)}
-.card:hover img{transform:scale(1.04)}
-.card h3{font-size:56px;margin:22px 0 6px}
-.card p{max-width:40em}
-.card.text{grid-column:1/-1;background:var(--lilac);border-radius:6px;padding:44px 48px 48px;display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;transition:background .25s}
-.card.text h3{font-size:clamp(96px,13vw,200px);margin:0;line-height:.8}
-.card.text:hover{background:#bb9cee}
-
+.more{padding:96px 0 120px;background:var(--paper)}
+.more>h2{font-size:96px;margin:0 48px 40px}
 .foot{background:var(--yellow);padding:130px 48px 40px}
 .foot h2{font-size:clamp(72px,9.6vw,152px);max-width:9em}
 .foot div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:44px}
@@ -164,8 +153,7 @@ body{margin:0;background:#FFC21A}
  .stage,.hero,.room>div,.lead{min-height:560px}
  .hi{left:20px;right:20px}
  .room>div,.lead{padding-left:20px;padding-right:20px}.room h2,.lead h1{max-width:5em}
- .more{padding:84px 20px 90px}.more h2{font-size:60px;margin-bottom:32px}.cards{grid-template-columns:1fr;gap:44px}.card h3{font-size:44px;margin-top:16px}
- .card.text{grid-template-columns:1fr;padding:28px 24px 30px;gap:20px}.card.text h3{font-size:104px}
+ .more{padding:84px 0 90px}.more>h2{font-size:60px;margin:0 20px 32px}
  .foot{padding:84px 20px 28px}.foot h2{font-size:68px}.foot div{margin-top:28px}.foot div .lnk{margin-left:0;margin-right:12px}
  .apart{left:20px;right:20px}
  .tags span{font-size:15px}
@@ -184,4 +172,4 @@ body{margin:0;background:#FFC21A}
 .room .stat b{line-height:1.35}
 .nextp b{font-weight:800;margin-bottom:8px}
 /* next/image sets a height attribute */
-.card img,.flatlead img{height:auto}
+.flatlead img{height:auto}

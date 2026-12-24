@@ -1,10 +1,11 @@
 import { memo } from 'react';
 import type { CSSProperties } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import Also from '@/components/work/Also';
 import type { Follow } from '@/components/work/Shell';
+import Shelf from '@/components/work/Shelf';
 import { SITE } from '@/lib/constants';
-import { PROJECTS, ROOM, isStaged, projectHref } from '@/lib/work';
+import { PROJECTS, ROOM, isDark, isStaged, projectHref } from '@/lib/work';
 
 export const HomeRooms = memo(function HomeRooms({ follow, drop }: { follow: Follow; drop: () => void }) {
   return (
@@ -20,7 +21,7 @@ export const HomeRooms = memo(function HomeRooms({ follow, drop }: { follow: Fol
         <section
           key={p.id}
           id={p.id === 'car' ? 'projects' : undefined}
-          className={p.id === 'can' ? 'room light on-dark' : 'room'}
+          className={isDark(p.id) ? 'room light on-dark' : 'room'}
           data-room={p.id}
           style={{ '--room': ROOM[p.id], '--still': `url(${p.still})` } as CSSProperties}
           aria-labelledby={`h-${p.id}`}
@@ -41,20 +42,9 @@ export const HomeRest = memo(function HomeRest({ follow }: { follow: Follow }) {
   return (
     <>
       <section className="more" id="more">
-        <h2 className="big">Smaller projects</h2>
-        <div className="cards">
-          {PROJECTS.filter((p) => !isStaged(p.id)).map((p) => (
-            <Link key={p.id} className={p.cover ? 'card' : 'card text'} href={projectHref(p)} data-open={p.id} scroll={false} onClick={follow}>
-              {p.cover && (
-                <span className="pic">
-                  <Image src={p.cover.src} width={p.cover.width} height={p.cover.height} alt="" sizes="(max-width: 760px) 100vw, 55vw" />
-                </span>
-              )}
-              <h3 className="big">{p.name}</h3>
-              <p>{p.line}</p>
-            </Link>
-          ))}
-        </div>
+        <h2 className="big">More work</h2>
+        <Shelf follow={follow} />
+        <Also />
       </section>
       <footer className="foot" id="contact">
         <h2 className="big">Need something built, from the board up?</h2>

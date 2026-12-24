@@ -53,7 +53,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   const clearNames = useCallback(() => {
-    root.current?.querySelectorAll<HTMLElement>('.card .pic').forEach((el) => { el.style.viewTransitionName = ''; });
+    root.current?.querySelectorAll<HTMLElement>('[data-open] .pic').forEach((el) => { el.style.viewTransitionName = ''; });
   }, []);
 
   // Records how the coming navigation should look; true when it also performs it (card morph).
