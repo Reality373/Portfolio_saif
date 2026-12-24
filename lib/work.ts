@@ -2,7 +2,7 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon' | 'pact' | 'lockedin' | 'billstudio';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times' | 'themes' | 'bills';
+export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times' | 'themes' | 'bills' | 'score' | 'links';
 export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
@@ -530,7 +530,8 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'The same video once',
-        text: 'Links to one video come in many shapes. PACT strips the tracking codes, extra bits that follow who shared it, and keeps one copy.',
+        text: 'Links to one video come in many shapes. PACT keeps the site and the video’s id, drops the tracking codes and other extras, and saves one copy.',
+        demo: 'links',
       },
       {
         title: 'Reminders Android will keep',
@@ -630,7 +631,8 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'One score, one report',
-        text: 'Findings add up to a risk score from 0 to 100, where higher is worse. The results also go online to Suraksha360, our team’s dashboard.',
+        text: 'Each finding adds points by how serious it is. The results also go online to Suraksha360, our team’s dashboard.',
+        demo: 'score',
       },
       {
         title: 'Saying what it skips',
