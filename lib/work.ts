@@ -7,7 +7,7 @@ export interface Clip { src: string; poster: string; width: number; height: numb
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
-  stat?: { value: string; caption: string }; cover?: Picture; still?: string;
+  stat?: { value: string; caption: string }; cover?: Picture; beside?: Picture[]; still?: string;
   facts: { label: string; value: string }[]; problem: string; steps: Step[];
   results: { value: string; text: string }[]; learned?: string; links: { text: string; href: string }[];
 }
@@ -304,13 +304,18 @@ export const PROJECTS: Project[] = [
     name: 'Niwas',
     plainName: 'Niwas',
     line: 'Apps for running a gated housing society.',
+    cover: pic('niwasVoice', 'Residents’ home screen with a society alert, quick actions and the voice button'),
+    beside: [
+      pic('niwasGroups', 'Management screen with complaints grouped by problem'),
+      pic('niwasFamilies', 'Management screen with families waiting for approval'),
+    ],
     facts: [
       { label: 'Role', value: 'Mobile app developer' },
       { label: 'Team', value: 'Built by a team of four' },
       { label: 'When', value: 'April 2026' },
       { label: 'Built with', value: 'React Native, Expo' },
     ],
-    problem: 'Niwas is a set of apps for running a gated housing society, with one each for residents, management, security guards and staff.',
+    problem: 'Niwas is a set of apps for running a gated housing society, with one each for residents, management, security guards and staff. The pictures show a demo with invented residents.',
     steps: [
       {
         title: 'Asking by voice',

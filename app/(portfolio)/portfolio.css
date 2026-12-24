@@ -79,6 +79,13 @@ body{margin:0;background:#FFC21A}
 .flatlead h1{font-size:min(clamp(96px,10vw,164px),(100vw - 144px)*.99/var(--len))}
 .flatlead .line{font-size:24px;line-height:1.4;max-width:21em;margin-top:22px}
 .flatlead img{display:block;width:100%;border-radius:6px}
+/* phone screens stand on the bottom edge of the room, the cover in the middle and a little taller */
+.flatlead:has(.phones){overflow:hidden;padding-bottom:0}
+@media (min-width:761px){.flatlead:has(.phones){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.flatlead:has(.phones) h1{font-size:min(clamp(80px,10vw,164px),(100vw - 144px)*.79/var(--len))}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.flatlead:has(.phones){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.flatlead:has(.phones) h1{font-size:144px}}
+.phones{display:flex;justify-content:center;gap:24px;align-self:end}
+.flatlead .phones img{order:1;flex:0 1 340px;min-width:0;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;margin-top:64px}
+.flatlead .phones img:first-child{order:2;aspect-ratio:9/18.5;margin-top:0}.flatlead .phones img:nth-child(3){order:3}
 .flatlead.solo{grid-template-columns:minmax(0,1fr);align-items:end}.flatlead.solo h1{font-size:clamp(140px,26vw,400px);line-height:.78}
 
 .brief{display:grid;grid-template-columns:4fr 7fr;gap:32px 9%;padding:110px 48px 0}
@@ -162,7 +169,7 @@ body{margin:0;background:#FFC21A}
  .foot{padding:84px 20px 28px}.foot h2{font-size:68px}.foot div{margin-top:28px}.foot div .lnk{margin-left:0;margin-right:12px}
  .apart{left:20px;right:20px}
  .tags span{font-size:15px}
- .flatlead{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:28px;min-height:0}.flatlead h1{font-size:min(88px,(100vw - 40px)*2.35/var(--len))}.flatlead .line{font-size:19px}.flatlead.solo{min-height:70svh}.flatlead.solo h1{font-size:40vw}
+ .flatlead{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:28px;min-height:0}.phones{gap:12px;margin:0 -60px}.flatlead .phones img{flex:0 0 56%;border-radius:20px 20px 0 0;margin-top:44px}.flatlead h1{font-size:min(88px,(100vw - 40px)*2.35/var(--len))}.flatlead .line{font-size:19px}.flatlead.solo{min-height:70svh}.flatlead.solo h1{font-size:40vw}
  .brief,.stp,.last{grid-template-columns:1fr;gap:28px}.brief{padding:64px 20px 0}.brief p,.last p{font-size:24px}
  .steps{padding:72px 20px 0;gap:72px}.stp .say{position:static}.stp h2{font-size:42px;margin-bottom:10px}.stp.wide .say{display:block}.stp.wide .say p{font-size:20px}
  .trio{grid-template-columns:1fr 1fr}.scr{padding:20px}.scr img{border-radius:10px!important}

@@ -39,7 +39,7 @@ function sizes(layout: NonNullable<Step['layout']>, picture: Picture) {
 
 export const ProjectBody = memo(function ProjectBody({ project, follow }: { project: Project; follow: Follow }) {
   const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
-  const { cover, results, learned, links } = project;
+  const { cover, beside = [], results, learned, links } = project;
   return (
     <article>
       {!isStaged(project.id) && (
@@ -48,8 +48,15 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
             <h1 className="big" tabIndex={-1}>{project.name}</h1>
             <p className="line">{project.line}</p>
           </div>
-          {cover && (
+          {cover && shape(cover) !== 'tall' && (
             <Image src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} sizes="(max-width: 760px) 100vw, 55vw" priority style={{ viewTransitionName: 'morph' }} />
+          )}
+          {cover && shape(cover) === 'tall' && (
+            <div className="phones">
+              {[cover, ...beside].map((p, i) => (
+                <Image key={p.src} src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(max-width: 760px) 58vw, 320px" priority style={i ? undefined : { viewTransitionName: 'morph' }} />
+              ))}
+            </div>
           )}
         </section>
       )}
