@@ -94,7 +94,7 @@ export default function Race() {
         </button>
       </div>
       <figcaption>
-        Drawn in real time from two measured times, not a live run. Each square stands for a repeat of my best scored run, 0.0263&nbsp;seconds. Python took 32.05&nbsp;seconds. Both times are single runs on the judges’ server.
+        Drawn in real time from two measured times, not a live run. Each square is one run of my program at its best time, 0.0263&nbsp;seconds. Python took 32.05&nbsp;seconds. Both times are single runs on the judges’ server.
       </figcaption>
     </figure>
   );

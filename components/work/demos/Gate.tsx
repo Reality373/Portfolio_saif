@@ -149,7 +149,7 @@ export default function Gate() {
         </div>
       </div>
       <figcaption>
-        A small model of the rule check in this page, with rules from the firmware; the real one runs on the chip. This flood copies a real message’s contents. The fakes in the replay test below did not, and broke a rule about fixed bytes that the model leaves out. The firewall never sees the word “fake”.
+        A small model of the rule check in this page, with rules from the firmware; the real one runs on the chip. The flood here is an exact copy of a real message. The fakes in the replay test below were not: they also broke a rule about fixed bytes, which this model leaves out. The firewall never sees the word “fake”.
       </figcaption>
     </figure>
   );

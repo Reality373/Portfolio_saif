@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
     stat: { value: '6.2\u00a0m', caption: 'to stop by itself from 30\u00a0km/h' },
     still: '/work/stillCar.webp',
     facts: [
-      { label: 'Role', value: 'Technical Lead and Department Head, drive-by-wire' },
+      { label: 'Role', value: 'Head of drive-by-wire. Technical head in 2025, vice captain in 2026' },
       { label: 'Team', value: 'Team Abhyuday Racing' },
       { label: 'When', value: 'January 2025 to now, two competition seasons' },
       { label: 'Built with', value: 'NVIDIA Jetson Orin NX, FreeRTOS, CAN, AS5600 angle sensor' },
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     id: 'can',
     slug: 'can-firewall',
     name: 'CAN Firewall',
-    line: 'A small board that checks every message between a car’s computers and blocks the fake ones.',
+    line: 'A small board that checks every message between a car’s computers and blocks the ones that break its rules.',
     stat: { value: '14.2\u00a0µs', caption: 'the longest it took to check one message' },
     still: '/work/stillCan.webp',
     facts: [
@@ -440,7 +440,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'The judge decides',
-        text: 'A setting that tunes a program using a practice run made my search program faster on my laptop, twice. On the judges’ server it took 0.325 seconds instead of 0.303, so I took it out.',
+        text: 'I tried tuning my search program with a practice run. Twice, that made it faster on my laptop. On the judges’ server it took 0.325 seconds instead of 0.303, so I took it out.',
       },
     ],
     results: [
