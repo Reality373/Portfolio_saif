@@ -2,7 +2,7 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'gate' | 'budget';
+export type DemoId = 'gate' | 'budget' | 'find';
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
@@ -27,7 +27,6 @@ const SIZE = {
   fibBreak: [664, 1080],
   cyoApp: [1400, 640],
   a07: [978, 940],
-  dog: [1200, 1200],
   cotton: [1400, 780],
   cottonMap: [840, 1400],
   cottonChat: [318, 530],
@@ -260,9 +259,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'Searching by description',
         text: 'You type what you remember. The app finds photos close in meaning and shows them in a web gallery.',
-        pictures: [
-          pic('dog', 'Drawing of a dog on a beach at sunset', 'An example drawing: something you might look for by typing “dog on a beach”.'),
-        ],
+        demo: 'find',
       },
       {
         title: 'Catching a silent failure',
