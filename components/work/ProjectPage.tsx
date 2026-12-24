@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Clip from '@/components/work/Clip';
 import Compare from '@/components/work/Compare';
 import Demo from '@/components/work/Demo';
+import Name from '@/components/work/Name';
 import type { Follow } from '@/components/work/Shell';
 import { PROJECTS, isDark, isStaged, projectHref } from '@/lib/work';
 import type { Picture, Project, Step } from '@/lib/work';
@@ -15,7 +16,7 @@ export const ProjectLead = memo(function ProjectLead({ project, apart, range }: 
   return (
     <section className={isDark(project.id) ? 'lead light' : 'lead'}>
       <div className="inA">
-        <h1 className="big" tabIndex={-1}>{project.name}</h1>
+        <h1 className="big" tabIndex={-1}><Name>{project.name}</Name></h1>
         <p className="line">{project.line}</p>
       </div>
       <div className="apart">
@@ -45,7 +46,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
       {!isStaged(project.id) && (
         <section className={`flatlead${cover ? '' : ' solo'}${isDark(project.id) ? ' light' : ''}`} style={{ background: 'var(--room)', '--len': Math.max(...project.name.split(/[ -]/).map((w) => w.length)) } as CSSProperties}>
           <div>
-            <h1 className="big" tabIndex={-1}>{project.name}</h1>
+            <h1 className="big" tabIndex={-1}><Name>{project.name}</Name></h1>
             <p className="line">{project.line}</p>
           </div>
           {cover && shape(cover) !== 'tall' && (
@@ -111,7 +112,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         onClick={(e) => follow(e, true)}
       >
         <span>Next project</span>
-        <b className="big">{next.name}</b>
+        <b className="big"><Name>{next.name}</Name></b>
       </Link>
     </article>
   );

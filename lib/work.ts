@@ -6,7 +6,7 @@ export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times' | '
 export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
-  id: WorkId; slug: string; name: string; plainName: string; line: string;
+  id: WorkId; slug: string; name: string; line: string;
   stat?: { value: string; caption: string }; cover?: Picture; beside?: Picture[]; note?: string; still?: string;
   facts: { label: string; value: string }[]; problem: string; steps: Step[];
   results: { value: string; text: string }[]; learned?: string; links: { text: string; href: string }[];
@@ -79,8 +79,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'car',
     slug: 'drive-by-wire-race-car',
-    name: 'Drive\u2060-\u2060by\u2060-\u2060wire race car',
-    plainName: 'Drive-by-wire race car',
+    name: 'Drive-by-wire race car',
     line: 'Steering, brakes and throttle run by computers, so the car can drive and stop itself.',
     stat: { value: '6.2\u00a0m', caption: 'to stop by itself from 30\u00a0km/h' },
     still: '/work/stillCar.webp',
@@ -159,7 +158,6 @@ export const PROJECTS: Project[] = [
     id: 'can',
     slug: 'can-firewall',
     name: 'CAN Firewall',
-    plainName: 'CAN Firewall',
     line: 'A small board that checks every message between a car’s computers and blocks the fake ones.',
     stat: { value: '14.2\u00a0µs', caption: 'the longest it took to check one message' },
     still: '/work/stillCan.webp',
@@ -212,7 +210,6 @@ export const PROJECTS: Project[] = [
     id: 'fiber',
     slug: 'fiberopticcalc',
     name: 'FiberOpticCalc',
-    plainName: 'FiberOpticCalc',
     line: 'An Android app for planning fibre networks on a map, and knowing the signal will reach the end.',
     stat: { value: '6.29K', caption: 'installs on Google Play, rated 4.6 stars' },
     still: '/work/stillFiber.webp',
@@ -274,7 +271,6 @@ export const PROJECTS: Project[] = [
     id: 'cyo',
     slug: 'cyo-image-search',
     name: 'CYO Image Search',
-    plainName: 'CYO Image Search',
     line: 'Find your own photos by describing them. They never leave your computer.',
     stat: { value: '0\u00a0photos', caption: 'sent to the cloud' },
     still: '/work/stillCyo.webp',
@@ -321,7 +317,6 @@ export const PROJECTS: Project[] = [
     id: 'niwas',
     slug: 'niwas',
     name: 'Niwas',
-    plainName: 'Niwas',
     line: 'Apps for running a gated housing society.',
     note: 'A demo with invented residents.',
     cover: pic('niwasVoice', 'Residents’ home screen with a society alert, quick actions and the voice button'),
@@ -370,7 +365,6 @@ export const PROJECTS: Project[] = [
     id: 'suraksha360',
     slug: 'suraksha360',
     name: 'Suraksha360',
-    plainName: 'Suraksha360',
     line: 'A dashboard for keeping a group of Windows computers safe, with the phone app I built for it.',
     note: 'A demo with invented computers.',
     cover: pic('surakshaDevices', 'Phone app listing computers, each with its city, its state and a risk score bar', 'The list of computers. Demo with invented computers.'),
@@ -421,7 +415,6 @@ export const PROJECTS: Project[] = [
     id: 'speed-demon',
     slug: 'speed-demon',
     name: 'Speed Demon',
-    plainName: 'Speed Demon',
     line: 'A solo contest entry: four slow programs rewritten to run far faster.',
     facts: [
       { label: 'Role', value: 'Solo entry' },
@@ -463,7 +456,6 @@ export const PROJECTS: Project[] = [
     id: 'lockedin',
     slug: 'lockedin',
     name: 'LockedIN',
-    plainName: 'LockedIN',
     line: 'An Android app that draws your deadline countdown as your phone’s wallpaper.',
     note: 'A sample goal.',
     cover: pic('lockedAurora', 'Wallpaper with blue and purple waves and the words “115 days left, Final exams”'),
@@ -504,7 +496,6 @@ export const PROJECTS: Project[] = [
     id: 'pact',
     slug: 'pact',
     name: 'PACT',
-    plainName: 'PACT',
     line: 'Share a short video to this Android app and it files it as something to do.',
     note: 'Shown with sample data.',
     cover: pic('pactNow', 'PACT’s main screen: 15 things to do, with a hackathon deadline three hours away at the top'),
@@ -553,7 +544,6 @@ export const PROJECTS: Project[] = [
     id: 'billstudio',
     slug: 'billstudio',
     name: 'BillStudio',
-    plainName: 'BillStudio',
     line: 'A billing app for small Indian shops: tax invoices, stock and money owed.',
     note: 'An invented shop.',
     cover: pic('billHome', 'BillStudio home screen with money to collect, a New invoice button and the week’s sales'),
@@ -610,7 +600,6 @@ export const PROJECTS: Project[] = [
     id: 'securescan',
     slug: 'securescan',
     name: 'SecureScan',
-    plainName: 'SecureScan',
     line: 'A USB stick that checks a Windows computer’s safety and scores its risk out of 100.',
     cover: pic('secureReport', 'Audit report showing a risk score of 23 out of 100 and three issues found', 'A real report, with the computer and network names covered.'),
     facts: [
@@ -651,7 +640,6 @@ export const PROJECTS: Project[] = [
     id: 'nyayasetu',
     slug: 'nyayasetu',
     name: 'NyayaSetu',
-    plainName: 'NyayaSetu',
     line: 'A website for reporting wrongdoing, designed so reports cannot be quietly changed or removed.',
     cover: pic('nyayaHome', 'NyayaSetu home page reading “Secure Reporting. Immutable Accountability.”'),
     facts: [
@@ -682,7 +670,6 @@ export const PROJECTS: Project[] = [
     id: 'cottonx',
     slug: 'cottonx',
     name: 'CottonX',
-    plainName: 'CottonX',
     line: 'Chat in plain language with software agents that each handle a crypto task.',
     cover: pic('cotton', 'CottonX screen: a chat panel, a pixel-art office with agents and a list of system events'),
     facts: [
@@ -723,7 +710,6 @@ export const PROJECTS: Project[] = [
     id: 'dum',
     slug: 'dum',
     name: 'Dum',
-    plainName: 'Dum',
     line: 'Cook Hyderabadi biryani in the browser, step by step.',
     cover: pic('dumStove', 'Dum: a drawn kitchen at night, with a clay pot steaming on the stove'),
     facts: [
@@ -761,7 +747,6 @@ export const PROJECTS: Project[] = [
     id: 'wifi-tester',
     slug: 'wifi-tester',
     name: 'Wi-Fi tester',
-    plainName: 'Wi-Fi tester',
     line: 'A small touchscreen board for testing how your own Wi-Fi copes with bad traffic.',
     cover: pic('wifiCover', 'Small touchscreen with a menu of Wi-Fi tests beside a circuit board with a red light'),
     facts: [

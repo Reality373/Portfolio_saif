@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Name from '@/components/work/Name';
 import type { Follow } from '@/components/work/Shell';
 import { PROJECTS, ROOM, isDark, isStaged, projectHref } from '@/lib/work';
 import s from '@/components/work/Shelf.module.css';
@@ -54,7 +55,7 @@ export default function Shelf({ follow }: { follow: Follow }) {
                     </span>
                   )}
                   <span className={s.words}>
-                    <span className={`big ${s.name}`}>{p.name}</span>
+                    <span className={`big ${s.name}`}><Name>{p.name}</Name></span>
                     <span className={s.line}>{p.line}{p.note && <> <small>{p.note}</small></>}</span>
                   </span>
                 </span>

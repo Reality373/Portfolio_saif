@@ -13,13 +13,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const project = find(params.slug);
   if (!project) return {};
-  const { plainName, line: description } = project;
+  const { name, line: description } = project;
   const url = projectHref(project);
-  const title = `${plainName} — Saif Shikalgar`;
+  const title = `${name} — Saif Shikalgar`;
   // Made by scripts/share.mjs; run it again when a page's opening changes.
-  const images = [{ url: `/share/${project.slug}.jpg`, width: 1200, height: 630, alt: `${plainName}: ${description}` }];
+  const images = [{ url: `/share/${project.slug}.jpg`, width: 1200, height: 630, alt: `${name}: ${description}` }];
   return {
-    title: plainName,
+    title: name,
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: 'Saif Shikalgar', type: 'website', images },

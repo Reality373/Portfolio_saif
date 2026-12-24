@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import About from '@/components/work/About';
 import Also from '@/components/work/Also';
+import Name from '@/components/work/Name';
 import type { Follow } from '@/components/work/Shell';
 import Shelf from '@/components/work/Shelf';
 import { SITE } from '@/lib/constants';
@@ -31,7 +32,7 @@ export const HomeRooms = memo(function HomeRooms({ follow, drop, night, lights }
           aria-labelledby={`h-${p.id}`}
         >
           <div>
-            <h2 className="big" id={`h-${p.id}`}>{p.name}</h2>
+            <h2 className="big" id={`h-${p.id}`}><Name>{p.name}</Name></h2>
             <p className="line">{p.line}</p>
             {p.stat && <p className="stat"><b className="big">{p.stat.value}</b><span>{p.stat.caption}</span></p>}
             <Link className="btn" href={projectHref(p)} data-open={p.id} scroll={false} onClick={follow}>See the project</Link>
