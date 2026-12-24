@@ -139,7 +139,7 @@ body{margin:0;background:#FFC21A}
 .end{padding:20px 48px;background:var(--next);display:flex;gap:32px;flex-wrap:wrap}
 
 .flat .room>div,.flat .hero,.boot .room>div,.boot .hero,.boot .lead,.flat .lead{background:var(--room)}
-.boot .hero,.flat .hero{--room:var(--yellow)}.flat .apart,.flat .cone,.flat .night{display:none}
+.boot .hero,.flat .hero{--room:var(--yellow)}.flat .apart,.flat .cone,.flat .night,.flat .tags{display:none}
 .flat .room>div,.flat .hero,.flat .lead{background:var(--still) right center/auto 80% no-repeat var(--room)}.flat .hero{background-position:22% 70%}
 .flat .stage{position:absolute;left:0;right:0;z-index:4;pointer-events:none}.flat .stage canvas{display:none}.flat .over{margin-top:0}
 
@@ -151,7 +151,7 @@ body{margin:0;background:#FFC21A}
 }
 /* model above, text below; 980px is also the width where lib/stage/stage.js switches */
 @media (max-width:980px){
- .hi{opacity:calc(1 - var(--gone,0))}.hi.gone *{pointer-events:none!important}
+ .hi{opacity:calc(1 - var(--gone,0))}.hi.gone button{visibility:hidden}
  .hi{left:48px;right:48px;width:auto;top:auto;bottom:28px}.hi h1{font-size:46px}.hi .who{font-size:19px;margin-bottom:6px}.hi p{margin:10px 0 16px;font-size:17px;line-height:1.42;max-width:32em}
  .room{height:160vh;height:160svh}
  .room>div{justify-content:flex-end;padding-bottom:34px}

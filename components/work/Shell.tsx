@@ -194,6 +194,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     const { cut, morph } = clicked ?? {};
     intent.current = null;
     if (range.current) range.current.value = '0';
+    handle.current?.apart(0);
 
     const project = projectFromPath(pathname);
     if (pathname === '/') {
@@ -221,6 +222,7 @@ export default function Shell({ children }: { children: ReactNode }) {
 
     if (pathname === '/') handle.current?.view('home', cut);
     else if (project && isStaged(project.id)) handle.current?.view(project.id, cut);
+    else handle.current?.drive(null);
     measure();
     track();
     settle.current?.();
@@ -257,7 +259,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           if (event === 'end') setDriving(false);
           else setNews(event);
         },
-        onLost: () => setNoGL(true),
+        onLost: () => { setNoGL(true); setDriving(false); },
       });
       handle.current = made;
       const first = projectFromPath(seen.current);
