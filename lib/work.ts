@@ -2,7 +2,7 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon' | 'pact' | 'lockedin' | 'billstudio';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'gate' | 'budget' | 'find' | 'steer';
+export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times';
 export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
@@ -416,11 +416,13 @@ export const PROJECTS: Project[] = [
     steps: [
       {
         title: 'Same answer, much faster',
-        text: 'Each program had to print exactly what a slow version in Python printed, to the last character. I wrote all four in Rust, a fast programming language. The times here are best runs on the judges’ server, from the public board, not final results.',
+        text: 'Each program had to print exactly what a slow version in Python printed, to the last character. I wrote all four in Rust, a fast programming language. Here is the first, which reads a server log. The times here are best runs on the judges’ server, from the public board, not final results.',
+        demo: 'race',
       },
       {
         title: 'Reading the log once',
-        text: 'The first program counts requests in a server log, a website’s diary of visits. Reading that file once instead of twice took it from 70 to 26\u00a0ms, or thousandths of a second. Some later versions were slower.',
+        text: 'The first program counts requests in a server log, a website’s diary of visits. Reading that file once instead of twice took it from 70 to 26\u00a0ms, or thousandths of a second.',
+        demo: 'times',
       },
       {
         title: 'Short lists for rare words',

@@ -1,0 +1,15 @@
+.panel { background: var(--room); color: var(--ink); border-radius: 6px; padding: 44px; }
+:global(.pf) .list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; font-weight: 700; line-height: 1.2; }
+.row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.row i { height: 30px; background: var(--ink); }
+.row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The last one is the one that matters. */
+.list li:last-child i { background: var(--violet); }
+.list li:last-child b { font: 900 56px/.9 var(--font-big), 'Arial Narrow', sans-serif; color: var(--violet); }
+
+@media (max-width: 760px) {
+  .panel { padding: 20px; }
+  .list li:last-child b { font-size: 44px; }
+}
