@@ -34,7 +34,7 @@ export const PROJECT_CHATTER: Record<string, Chatter> = {
     people: ['Find me "dog on a beach".', 'My photos never leave home.', 'Say cheese!'],
   },
   'speed-demon': {
-    building: ['Four Rust solvers, standard library only', 'Ingest: 32 s in Python, 24 ms here', 'Counting every byte of memory'],
+    building: ['Four Rust solvers, standard library only', 'Ingest: 32 s in Python, 26 ms here', 'Counting every byte of memory'],
     people: ['Blink and you missed it.', 'Zero dependencies? Brave.', 'SIMD go brrr.'],
   },
   lockedin: {

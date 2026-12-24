@@ -168,14 +168,14 @@ The September 2026 work started with a repeatable benchmark and then fixed what 
 The work leaned on memory-mapped input, work stealing, AVX2 scanning, hand-rolled hash tables and memory-layout tuning, with experiments logged, including the ones that were rejected.`,
     technologies: ['Rust', 'AVX2 / SIMD', 'mmap', 'Linux', 'Docker', 'Python (differential tests)'],
     achievements: [
-      'Ingestion track: 32.0 s Python reference → 24 ms on the official scoring box',
-      'Board at code freeze: 30th/134 (ingest), 31st/111 (CSV join), 40th/104 (index), 43rd/113 (paths)',
+      'Ingestion track: 32.0 s Python reference → 26 ms on the official scoring box',
+      'On the public board at code freeze: 30th/134 (ingest), 31st/111 (CSV join), 40th/104 (index), 43rd/113 (paths)',
       '975,192 differential query-row comparisons during the indexing architecture round',
     ],
     metrics: [
-      { label: 'Ingest runtime', value: '24ms' },
+      { label: 'Ingest runtime', value: '26ms' },
       { label: 'Dependencies', value: 'std only' },
-      { label: 'Ingest rank', value: '30/134' },
+      { label: 'Ingest rank', value: '30/134 on the public board' },
     ],
     links: {},
     tier: 'secondary',
@@ -193,7 +193,7 @@ A Kotlin Multiplatform core (models, domain rules, text encoders, theme palettes
     achievements: [
       '30 procedural wallpaper themes with a swipeable picker that previews your own goal',
       'Backup safety fix: a daily copy is now skipped when corruption is found, so good copies survive',
-      '211 passing tests at the October audit, followed by 16 new backup regression tests',
+      '239 passing tests, October 2026',
     ],
     links: {},
     tier: 'secondary',
@@ -202,12 +202,12 @@ A Kotlin Multiplatform core (models, domain rules, text encoders, theme palettes
     id: 'billstudio',
     title: 'BillStudio',
     tagline: 'Offline-first GST billing app for small businesses (Android + web)',
-    period: 'Nov 2026 · in development',
+    period: 'Nov to Dec 2026 · in development',
     role: 'Product owner & developer',
     description: `A Flutter billing app that works without a network: GST invoices, quotations, credit notes, purchases and stock, expenses, cash and bank books, reports, PDF bill styles and Bluetooth thermal receipt printing.
 
 Money is stored as integer paise and tax maths runs in a pure Dart domain layer with golden test cases. The Supabase backend adds row-level security, private storage and edge functions for subscriptions and shareable quote links.`,
-    technologies: ['Flutter', 'Dart', 'SQLite / PowerSync', 'Supabase', 'Postgres RLS', 'RevenueCat'],
+    technologies: ['Flutter', 'Dart', 'SQLite (through PowerSync, no sync yet)', 'Supabase', 'Postgres RLS', 'RevenueCat'],
     achievements: [
       '131 host tests passing, with release APK, app bundle and web builds',
       'Tenant isolation checked against the live project with a 9-check row-level-security script',
@@ -241,15 +241,15 @@ Zero build and no runtime dependencies: plain ES modules, code-drawn SVG, CSS an
     id: 'pact',
     title: 'PACT',
     tagline: 'Turn saved reels into things you actually do',
-    period: 'Sep – Nov 2026 · early build',
+    period: 'Sep – Dec 2026 · early build',
     role: 'Sole developer',
     description: `An Android app where sharing a short video captures it as something to act on: a tool to install, a resource, a deadline or a tip.
 
-The first two milestones (foundations and share-sheet capture) are built in Kotlin and Jetpack Compose against a simulated processing layer. The extraction backend is designed but not yet built.`,
+The screens, reminders and storage are built in Kotlin and Jetpack Compose. Reading the video is simulated with sample data. The extraction backend is designed but not yet built.`,
     technologies: ['Kotlin', 'Jetpack Compose', 'Material 3'],
     achievements: [
       'Share-target capture flow with in-app add and a ready notification',
-      '128 unit tests and 13 instrumented tests at the capture milestone',
+      '637 passing tests (December 2026)',
     ],
     links: {},
     tier: 'secondary',
@@ -258,16 +258,16 @@ The first two milestones (foundations and share-sheet capture) are built in Kotl
     id: 'suraksha360',
     title: 'Suraksha360',
     tagline: 'Cybersecurity monitoring dashboard + mobile companion app',
-    period: 'Feb – Aug 2026',
+    period: 'Feb 2026',
     role: 'Core contributor · 20/38 commits',
-    description: `A cybersecurity dashboard platform for SMBs providing device monitoring, threat detection, vulnerability tracking, and incident response, paired with a React Native companion app.
+    description: `A cybersecurity dashboard for SMBs that lists registered Windows devices with a 0–100 risk score, shows alerts and a map of device locations, paired with a React Native companion app.
 
-Built the mobile companion app including an Expo SDK 54 upgrade and dynamic map-circle scaling for device geolocation views, implemented live device geolocation end-to-end, and wrote a PowerShell "Advanced Security Auditor" payload script performing system security scans (AV/firewall state, autorun entries, AMSI providers) feeding the dashboard's risk scoring. Also implemented dark mode theming and the real-time alert-watching/demo-mode system.`,
+Built the mobile companion app, including an Expo SDK 54 upgrade and dynamic map-circle scaling for device geolocation views, and wrote a PowerShell "Advanced Security Auditor" payload script performing system security scans (AV/firewall state, autorun entries, AMSI providers) feeding the dashboard's risk scoring. Also added dark mode theming. The Attack Simulator is a manual demo: it writes sample attack rows and alerts into the database so the dashboard's response can be shown.`,
     technologies: ['React 19', 'React Native', 'Expo', 'Leaflet', 'Supabase', 'PowerShell'],
     achievements: [
       'React Native/Expo companion app with live geolocation',
       'PowerShell system-security auditor feeding device risk scoring',
-      'Real-time alert system with attack-simulation demo mode',
+      'Attack Simulator writes sample alerts to show how the dashboard responds',
     ],
     links: { github: 'https://github.com/codesujeet/innovateyou' },
     tier: 'secondary',
@@ -280,13 +280,13 @@ Built the mobile companion app including an Expo SDK 54 upgrade and dynamic map-
     role: 'Lead developer · 13/16 commits',
     description: `A multi-agent orchestration platform for managing autonomous Web3 agents — trading, contract deployment, NFT minting, social promotion — through natural-language chat, each agent holding its own on-chain wallet.
 
-Built the core recursive multi-agent chat engine coordinating four specialized agents, wallet-management tooling (Coinbase CDP SDK, ethers.js) as modular handlers, and migrated the backend to GCP + Gemini + Firestore mid-hackathon. Deployed and verified smart contracts on Basescan as part of the live demo.`,
+The team built it in two days on top of Industry.ai, a public project by Flynn Bundy (github.com/bundyfx/industry.ai) that already had the four agents and the recursive chat. I moved the backend to Google Cloud, Gemini and Firestore mid-hackathon, added wallet-management tooling (Coinbase CDP SDK, ethers.js) and contract deployment as modular handlers, and added a check that reads each reply for an agent's name and passes the work to that agent.`,
     technologies: ['TypeScript', 'Next.js', 'ethers.js', 'Coinbase CDP SDK', 'Gemini API', 'GCP'],
     achievements: [
-      'Four-agent recursive chat orchestration engine',
-      'Modular wallet/blockchain tooling usable by any agent',
+      'Adapted the public Industry.ai four-agent chat for this platform',
+      'Wallet and contract tools added as modular handlers',
       'Mid-hackathon backend migration to GCP + Gemini + Firestore',
-      'Live smart-contract deployment verified on Basescan',
+      'Contract deployment tool added for the agents',
     ],
     links: { github: 'https://github.com/Reality373/CottonX' },
     tier: 'secondary',
@@ -296,15 +296,15 @@ Built the core recursive multi-agent chat engine coordinating four specialized a
     title: 'Expert Advisors',
     tagline: 'Algorithmic trading systems for MetaTrader 5',
     period: 'Feb – Jun 2026',
-    role: 'Primary developer · 9/15 commits',
-    description: `Two custom algorithmic trading systems for MetaTrader 5, prototyped from TradingView Pine Script strategies into production MQL5: a Bollinger Band reversal/pullback EA with EMA-200 trend filtering and grid-based hedging recovery, and a moving-average breakout/pullback EA with a "sure-fire hedging" recovery grid.
+    role: 'Shared work with a collaborator · 9/15 commits',
+    description: `Two custom algorithmic trading systems for MetaTrader 5, prototyped from TradingView Pine Script strategies into MQL5: a Bollinger Band reversal/pullback EA with EMA-200 trend filtering and grid-based hedging recovery, and a moving-average breakout/pullback EA with a "sure-fire hedging" recovery grid.
 
-Diagnosed and fixed critical grid-execution bugs (basket profit not triggering closes, grid chains breaking at fixed lot sizes), documented in a maintained bug-fix log.`,
+Shared fixes for grid-execution bugs (basket profit not triggering closes, grid chains breaking at fixed lot sizes), documented in a maintained bug-fix log.`,
     technologies: ['MQL5', 'Pine Script', 'MetaTrader 5'],
     achievements: [
       'Bollinger Band + EMA-200 reversal EA with hedging recovery grid',
       'Moving-average breakout EA with pending-order recovery grid',
-      'Ported and validated strategy logic between Pine Script and MQL5',
+      'Ported strategy logic between Pine Script and MQL5',
     ],
     links: { github: 'https://github.com/Reality373/Expert_Advisors' },
     tier: 'secondary',
@@ -317,11 +317,11 @@ Diagnosed and fixed critical grid-execution bugs (basket profit not triggering c
     role: 'Contributor · 8/28 commits',
     description: `A platform for deploying natural-language-defined autonomous on-chain agents (e.g. "buy ETH if price drops 5%") with full explainability and user override, built on Next.js with a LangChain-powered orchestration backend.
 
-Set up Firebase Authentication (OAuth) integration and initialized blockchain configuration (Sepolia testnet wiring), contributing to early architecture and documentation.`,
+I built the Firebase sign-in and the login page, and contributed to early architecture and design documents.`,
     technologies: ['Next.js', 'Firebase Auth', 'LangChain', 'Gemini 1.5 Flash', 'Solidity'],
     achievements: [
-      'Firebase OAuth integration for the platform',
-      'Sepolia testnet configuration and early architecture docs',
+      'Firebase sign-in and login page',
+      'Early architecture and design documents',
     ],
     links: { github: 'https://github.com/02-Shubham/DevClash_GoblinGang' },
     tier: 'secondary',
@@ -329,15 +329,15 @@ Set up Firebase Authentication (OAuth) integration and initialized blockchain co
   {
     id: 'floating-translator',
     title: 'Floating Translator',
-    tagline: 'Zero-cost, fully offline on-screen translation tool',
+    tagline: 'Browser extension that reads on-screen text and translates it',
     period: 'Mar 2026 · in progress',
     role: 'Sole developer · 3/3 commits',
-    description: `A cross-platform "snapshot & overlay" translator that captures on-screen content, runs local OCR, and overlays a translation — designed to run 100% offline with no data leaving the device.
+    description: `A browser extension that lets you select part of the screen (Alt+T), reads the words in it on your device with Tesseract.js, and overlays a translation.
 
-Authored the implementation plan and architecture, selecting Tesseract.js + Transformers.js with opus-mt ONNX models for a fully local WASM/WebGPU pipeline, and scaffolded the Chrome extension with a keyboard-triggered overlay workflow.`,
-    technologies: ['TypeScript', 'Chrome Extensions API', 'Tesseract.js', 'Transformers.js (ONNX/WASM)'],
+The text is sent to an online translator: MyMemory, or DeepL or Google with your own key. I wrote the implementation plan and architecture and scaffolded the Chrome extension with the keyboard-triggered overlay.`,
+    technologies: ['JavaScript', 'Chrome Extensions API', 'Tesseract.js', 'MyMemory / DeepL / Google Translate'],
     achievements: [
-      'Fully local OCR + translation pipeline — no cloud dependency',
+      'Text read on the device with Tesseract.js; only the text goes to the translator',
       'Chrome extension scaffold with Alt+T triggered overlay',
     ],
     links: { github: 'https://github.com/Reality373/FloatingTranslator' },
@@ -377,7 +377,7 @@ export const OTHER_UTILITIES = [
   {
     name: 'ZeroByte',
     description:
-      'PySide6 desktop GUI for secure, certified disk wiping (drive detection, wipe engine, wipe-completion certificates) targeting NIST/DoD-style sanitization workflows.',
+      'PySide6 prototype screen for wiping drives; the wiping itself is simulated.',
   },
   {
     name: 'VulnScan',
