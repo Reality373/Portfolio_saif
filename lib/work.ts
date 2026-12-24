@@ -2,7 +2,7 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon' | 'pact' | 'lockedin' | 'billstudio';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times';
+export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times' | 'themes' | 'bills';
 export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
@@ -473,6 +473,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'Thirty themes in code',
         text: 'Each of the thirty themes is drawn by the app’s code rather than stored as a picture. Many have their own layout.',
+        demo: 'themes',
       },
       {
         title: 'Backups that stay good',
@@ -557,6 +558,11 @@ export const PROJECTS: Project[] = [
         pictures: [
           pic('billInvoice', 'Invoice for four items, with the tax, the total, the money received and the balance due', 'An invoice for an invented customer.'),
         ],
+      },
+      {
+        title: 'One bill, nine styles',
+        text: 'The app can lay out the same invoice in nine styles, from a full page to a narrow till receipt. Seven of them are here.',
+        demo: 'bills',
       },
       {
         title: 'Stock that is counted up',

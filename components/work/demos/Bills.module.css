@@ -1,0 +1,27 @@
+.panel{background:var(--room);color:var(--ink);border-radius:6px;padding:44px 44px 0;overflow:hidden}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);font:700 17px/1.2 var(--font-text),system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.picks button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.panel .result{min-height:2.8em;margin:18px 0 8px;font-size:20px;line-height:1.4}
+/* The height never follows the sheet: every sheet runs off the bottom edge or ends above it. */
+.table{position:relative;aspect-ratio:900/760}
+.sheet{position:absolute;top:14px;left:0;width:100%;border:2px solid var(--ink);background:#fff;transform:rotate(-.5deg);transition:transform .5s var(--glide)}
+.odd{transform:rotate(.6deg)}
+.sheet img{display:block;width:100%;height:auto}
+/* A till roll is much narrower than a page. */
+.roll{left:27%;width:46%}
+.new{animation:on .55s var(--glide) backwards}
+@keyframes on{from{transform:translate(108%,3%) rotate(5deg)}}
+/* The receipt does not cover a page, so the pages under it leave. */
+.sheet.gone{transform:translateY(115%)}
+@media (max-width:760px){
+  .panel{padding:20px 20px 0}
+  .picks button{padding:0 14px;font-size:15px}
+  .panel .result{min-height:4.2em;font-size:18px}
+  .table{margin:0 -12px;aspect-ratio:900/840}
+  .roll{left:26%;width:48%}
+}
+@media (prefers-reduced-motion:reduce){
+  .new{animation:none}
+  .sheet{transition:none}
+}

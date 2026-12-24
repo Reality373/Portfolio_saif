@@ -9,6 +9,8 @@ const DEMOS: Record<DemoId, ComponentType> = {
   steer: dynamic(() => import('@/components/work/demos/Steer')),
   race: dynamic(() => import('@/components/work/demos/Race')),
   times: dynamic(() => import('@/components/work/demos/Times')),
+  themes: dynamic(() => import('@/components/work/demos/Themes')),
+  bills: dynamic(() => import('@/components/work/demos/Bills')),
 };
 
 export default function Demo({ id }: { id: DemoId }) {
