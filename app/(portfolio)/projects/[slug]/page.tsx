@@ -1,4 +1,4 @@
-import type { Metadata, ResolvingMetadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PROJECTS, projectHref } from '@/lib/work';
 
@@ -10,14 +10,14 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
+export function generateMetadata({ params }: Props): Metadata {
   const project = find(params.slug);
   if (!project) return {};
   const { plainName, line: description } = project;
   const url = projectHref(project);
   const title = `${plainName} — Saif Shikalgar`;
-  // A page's openGraph replaces the layout's, so carry the share picture over.
-  const images = (await parent).openGraph?.images ?? [];
+  // Made by scripts/share.mjs; run it again when a page's opening changes.
+  const images = [{ url: `/share/${project.slug}.jpg`, width: 1200, height: 630, alt: `${plainName}: ${description}` }];
   return {
     title: plainName,
     description,
