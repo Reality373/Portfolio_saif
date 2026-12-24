@@ -2,7 +2,7 @@
 //   node scripts/look.mjs /projects/niwas --w 390 --h 844 --touch --out /tmp/niwas- --steps '[["wait",800],["full","all"]]'
 // Flags: --base URL (http://127.0.0.1:3000)  --w --h --dpr  --touch  --reduced  --nogl  --dark  --out PREFIX  --steps JSON
 // Steps: ["wait",ms] ["ready"] (3D drawn) ["shot",name] ["full",name] ["eval",js] (prints the result) ["to",css,screens]
-//        ["click",css] ["tap",x,y] ["hover",x,y] ["drag",x1,y1,x2,y2] ["wheel",dy] ["key",Tab] ["type",text] ["goto",path] ["back"] ["forward"]
+//        ["click",css] ["tap",x,y] ["hover",x,y] ["drag",x1,y1,x2,y2] ["wheel",dy] ["key",Tab] ["down",x,y] ["move",x,y] ["up"] ["keydown",key] ["keyup",key] ["type",text] ["goto",path] ["back"] ["forward"]
 // Exits with 1 if the page threw, logged an error or failed to load something.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -87,7 +87,7 @@ export async function open({ width = 1440, height = 900, dpr = 1, touch = false,
   return { send, evaluate, goto, shoot, mouse, errors, close };
 }
 
-const KEYS = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35 };
+const KEYS = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Home: 36, End: 35, KeyW: 87, KeyA: 65, KeyS: 83, KeyD: 68 };
 
 async function main() {
   const args = process.argv.slice(2);
@@ -100,6 +100,7 @@ async function main() {
     touch: flag('touch'), reduced: flag('reduced'), nogl: flag('nogl'), dark: flag('dark'),
   });
   const button = { button: 'left', clickCount: 1 };
+  let at = { x: 0, y: 0 };
   const press = async (x, y) => { await page.mouse('mouseMoved', x, y); await page.mouse('mousePressed', x, y, button); await page.mouse('mouseReleased', x, y, button); };
   try {
     await page.goto(base + (args[0] ?? '/'));
@@ -112,6 +113,14 @@ async function main() {
       else if (step === 'click') await page.evaluate(`[...document.querySelectorAll(${JSON.stringify(v[0])})].find((e)=>e.getClientRects().length).click()`);
       else if (step === 'tap') await press(v[0], v[1]);
       else if (step === 'hover') await page.mouse('mouseMoved', v[0], v[1]);
+      else if (step === 'down' || step === 'move' || step === 'up') {
+        const points = step === 'up' ? [] : [{ x: v[0], y: v[1] }];
+        if (flag('touch')) await page.send('Input.dispatchTouchEvent', { type: { down: 'touchStart', move: 'touchMove', up: 'touchEnd' }[step], touchPoints: points });
+        else {
+          if (points.length) at = points[0];
+          await page.mouse({ down: 'mousePressed', move: 'mouseMoved', up: 'mouseReleased' }[step], at.x, at.y, { ...button, buttons: step === 'up' ? 0 : 1 });
+        }
+      } else if (step === 'keydown' || step === 'keyup') await page.send('Input.dispatchKeyEvent', { type: step === 'keydown' ? 'keyDown' : 'keyUp', key: v[0], code: v[0], windowsVirtualKeyCode: KEYS[v[0]] });
       else if (step === 'drag') {
         const [x1, y1, x2, y2] = v;
         await page.mouse('mouseMoved', x1, y1);

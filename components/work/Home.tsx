@@ -9,17 +9,31 @@ import Shelf from '@/components/work/Shelf';
 import { SITE } from '@/lib/constants';
 import { PROJECTS, ROOM, isDark, isStaged, projectHref } from '@/lib/work';
 
-interface RoomsProps { follow: Follow; drop: () => void; night: boolean; lights: () => void }
+interface RoomsProps {
+  follow: Follow; drop: () => void; night: boolean; lights: () => void;
+  driving: boolean; news: 'braked' | 'knocked' | null; start: () => void; stop: () => void;
+}
 
-export const HomeRooms = memo(function HomeRooms({ follow, drop, night, lights }: RoomsProps) {
+const NEWS = { braked: 'It braked, not you. The radar looks ahead.', knocked: 'It only looks ahead.' };
+
+export const HomeRooms = memo(function HomeRooms({ follow, drop, night, lights, driving, news, start, stop }: RoomsProps) {
   return (
     <>
       <section className="hero">
         <div className="hi">
           <h1 className="big"><span className="who">{SITE.name}</span>Software &amp; Embedded Systems Engineer</h1>
-          <p>I build systems end to end: firmware on bare metal, the networks inside cars, and apps people use every day.</p>
-          <button type="button" className="btn cone" onClick={drop}>Drop a cone</button>
-          <button type="button" className="lnk night" onClick={lights}>{night ? 'Lights on' : 'Lights off'}</button>
+          <p aria-live="polite">
+            {!driving ? 'I build systems end to end: firmware on bare metal, the networks inside cars, and apps people use every day.'
+              : news ? NEWS[news]
+                : <><span className="mouse">Hold anywhere on the floor and the car follows. Or use the arrow keys. </span><span className="finger">Hold a finger on the floor and the car follows. </span>Try to hit the cone.</>}
+          </p>
+          {driving ? (
+            <>
+              <button key="cone" type="button" className="btn cone" onClick={drop}>Drop a cone</button>
+              <button key="stop" type="button" className="lnk night" data-drive="stop" onClick={stop}>Stop driving</button>
+            </>
+          ) : <button key="drive" type="button" className="btn cone" data-drive="drive" onClick={start}>Drive it</button>}
+          <button key="night" type="button" className="lnk night lamp" onClick={lights}>{night ? 'Lights on' : 'Lights off'}</button>
         </div>
       </section>
       {PROJECTS.filter((p) => isStaged(p.id)).map((p) => (

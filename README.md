@@ -6,7 +6,7 @@ A home page with a small 3D race car that brakes for a cone, and a page for each
 
 ## Things to try
 
-- Drop a cone in front of the car, or turn the lights off.
+- Drive the race car and try to hit a cone. It brakes by itself. Or turn the lights off.
 - Take the race car, the CAN firewall, the fibre app or the photo search apart with the slider on its page.
 - Send a fake message to the CAN firewall.
 - Race Python against Rust on the Speed Demon page.
@@ -34,6 +34,7 @@ No keys or settings are needed.
 | `scripts/look.mjs` | Opens a page in a hidden Chrome, acts on it and takes pictures. |
 | `scripts/share.mjs` | Makes the link preview picture for each project. |
 | `scripts/check-rules.mjs` | Checks the scoring and link rules copied from two projects. |
+| `scripts/check-car.mjs` | Checks that the car always stops before a cone. |
 
 To add a project, add an entry and a colour in `lib/work.ts`, put its pictures in `public/work/`, then run `scripts/share.mjs`.
 

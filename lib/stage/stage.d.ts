@@ -14,6 +14,8 @@ export interface StageOptions {
   onTop(room: StagedId, past: 'calm' | 'busy' | 'past'): void;
   /** True while the hero is at night, so the page can turn its text to paper. */
   onDark(dark: boolean): void;
+  /** Driving: the car braked by itself, knocked a cone over from behind, or the mode ended. */
+  onDrive(event: 'braked' | 'knocked' | 'end'): void;
   onLost(): void;
 }
 
@@ -24,8 +26,11 @@ export interface StageHandle {
   apart(amount: number): void;
   down(e: PointerEvent): void;
   move(e: PointerEvent): void;
-  up(): void;
+  up(e?: PointerEvent): void;
   leave(): void;
+  /** Starts "Drive it" (false if the hero cannot be driven now); null stops it. */
+  drive(text: (() => { left: number; top: number; bottom: number }) | null): boolean;
+  keys(throttle: number, steer: number): void;
   tap(e: MouseEvent): boolean;
   drop(): void;
   lights(on: boolean): void;

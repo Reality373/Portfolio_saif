@@ -24,6 +24,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [night, setNight] = useState(false);
   const [dark, setDark] = useState(false);
+  const [driving, setDriving] = useState(false);
+  const [news, setNews] = useState<'braked' | 'knocked' | null>(null);
 
   const root = useRef<HTMLElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -35,6 +37,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const seen = useRef(pathname);
   const intent = useRef<{ cut?: boolean; morph?: WorkId } | null>(null);
   const settle = useRef<(() => void) | null>(null);
+  const buttons = useRef<'drive' | 'stop' | null>(null);
   const pressed = useRef<[number, number] | null>(null);
 
   const measure = useCallback(() => {
@@ -51,7 +54,13 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   const track = useCallback(() => {
     if (!handle.current || !wrap.current || !stage.current) return;
-    handle.current.scroll(seen.current === '/' ? stage.current.getBoundingClientRect().top - wrap.current.getBoundingClientRect().top : 0);
+    const y = seen.current === '/' ? stage.current.getBoundingClientRect().top - wrap.current.getBoundingClientRect().top : 0;
+    handle.current.scroll(y);
+    // On narrow screens the introduction would slide over the car, so it fades first (portfolio.css).
+    const intro = wrap.current.querySelector<HTMLElement>('.hi');
+    const gone = Math.min(1, Math.max(0, y / window.innerHeight - .04) / .12);
+    intro?.style.setProperty('--gone', gone.toFixed(2));
+    intro?.classList.toggle('gone', gone === 1);
   }, []);
 
   const clearNames = useCallback(() => {
@@ -100,6 +109,68 @@ export default function Shell({ children }: { children: ReactNode }) {
     setNight(!night);
   }, [night]);
   const apart = useCallback((amount: number) => handle.current?.apart(amount), []);
+  const startDrive = useCallback(() => {
+    buttons.current = 'stop';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    track();
+    setNews(null);
+    setDriving(true);
+  }, [track]);
+  const stopDrive = useCallback(() => {
+    buttons.current = 'drive';
+    handle.current?.drive(null);
+    setDriving(false);
+  }, []);
+
+  // After the render, so the stage measures the text block as it is while driving.
+  useLayoutEffect(() => {
+    const focus = buttons.current;
+    buttons.current = null;
+    if (focus) root.current?.querySelector<HTMLElement>(`[data-drive="${focus}"]`)?.focus({ preventScroll: true });
+    if (!driving) return;
+    const started = handle.current?.drive(() => {
+      const base = stage.current!.getBoundingClientRect();
+      const r = wrap.current!.querySelector('.hi')!.getBoundingClientRect();
+      const top = r.top - base.top + (window.scrollY || 0);
+      return { left: r.left - base.left, top, bottom: top + r.height };
+    });
+    if (!started) setDriving(false);
+  }, [driving]);
+
+  // The keyboard drives only while driving, so arrows scroll the page at every other time.
+  useEffect(() => {
+    if (!driving) return;
+    const held = new Set<string>();
+    const KEYS: Record<string, string> = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+    const has = (way: string) => (Array.from(held).some((code) => KEYS[code] === way) ? 1 : 0);
+    const send = () => handle.current?.keys(has('up') - has('down'), has('left') - has('right'));
+    const down = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return stopDrive();
+      const el = e.target as HTMLElement;
+      if (!KEYS[e.code] || e.ctrlKey || e.metaKey || e.altKey || el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+      e.preventDefault();
+      held.add(e.code);
+      send();
+    };
+    const release = (e: KeyboardEvent) => {
+      if (held.delete(e.code)) send();
+    };
+    const clear = () => {
+      held.clear();
+      send();
+      handle.current?.up();
+    };
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', release);
+    window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', clear);
+    return () => {
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', release);
+      window.removeEventListener('blur', clear);
+      document.removeEventListener('visibilitychange', clear);
+    };
+  }, [driving, stopDrive]);
 
   useLayoutEffect(() => {
     const left = seen.current;
@@ -168,6 +239,10 @@ export default function Shell({ children }: { children: ReactNode }) {
         textures: TEXTURES,
         onTop: (room, state) => { setTop(room); setPast(state); },
         onDark: setDark,
+        onDrive: (event) => {
+          if (event === 'end') setDriving(false);
+          else setNews(event);
+        },
         onLost: () => setNoGL(true),
       });
       handle.current = made;
@@ -214,8 +289,8 @@ export default function Shell({ children }: { children: ReactNode }) {
 
   const down = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!handle.current) return;
-    pressed.current = [e.clientX, e.clientY];
-    if (seen.current !== '/') {
+    pressed.current = driving ? null : [e.clientX, e.clientY];
+    if (seen.current !== '/' || driving) {
       try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
     }
     handle.current.down(e.nativeEvent);
@@ -224,7 +299,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     const at = pressed.current;
     if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 8) handle.current?.tap(e.nativeEvent);
   };
-  const up = () => handle.current?.up();
+  const up = (e: PointerEvent<HTMLCanvasElement>) => handle.current?.up(e.nativeEvent);
 
   const home = pathname === '/';
   const project = projectFromPath(pathname);
@@ -240,7 +315,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   } as CSSProperties;
 
   return (
-    <main className={`pf${home ? '' : ' page'}${noGL ? ' flat' : ready ? '' : ' boot'}${home && dark && !noGL ? ' dark' : ''}`} style={style} ref={root}>
+    <main className={`pf${home ? '' : ' page'}${noGL ? ' flat' : ready ? '' : ' boot'}${home && dark && !noGL ? ' dark' : ''}${driving ? ' driving' : ''}`} style={style} ref={root}>
       <div className="wrap" ref={wrap} style={{ display: home || staged ? 'block' : 'none' }}>
         {/* never conditional or keyed: the same canvas carries the object between views */}
         <div className="stage" ref={stage}>
@@ -254,12 +329,13 @@ export default function Shell({ children }: { children: ReactNode }) {
             onPointerCancel={up}
             onPointerLeave={() => handle.current?.leave()}
             onClick={tap}
+            onContextMenu={(e) => { if (driving) e.preventDefault(); }}
           />
           <div className="tags" ref={tags} aria-hidden="true"><span /><span /><span /><span /></div>
           <Header home={home} follow={follow} className={`top${light ? ' light' : ''}${home && !noGL ? ` ${past}` : ''}`} />
         </div>
         <div className="over">
-          {home && <HomeRooms follow={follow} drop={drop} night={night} lights={lights} />}
+          {home && <HomeRooms follow={follow} drop={drop} night={night} lights={lights} driving={driving} news={news} start={startDrive} stop={stopDrive} />}
           {project && staged && <ProjectLead key={project.id} project={project} apart={apart} range={range} />}
         </div>
       </div>
@@ -277,7 +353,7 @@ function Header({ home, follow, className }: { home: boolean; follow: Follow; cl
     <header className={className}>
       <Link className="lnk me" href="/" scroll={false} onClick={follow}>{home ? SITE.name : '← All projects'}</Link>
       <nav aria-label="Main">
-        <Link className="lnk" href="/#projects" scroll={false} onClick={follow}>Projects</Link>
+        <Link className="lnk all" href="/#projects" scroll={false} onClick={follow}>Projects</Link>
         <Link className="lnk about" href="/#about" scroll={false} onClick={follow}>About</Link>
         <a className="lnk" href={SITE.resumePath} target="_blank" rel="noopener">Résumé</a>
         <a className="lnk" href={`mailto:${SITE.email}`}>Email</a>
