@@ -278,6 +278,7 @@ function Header({ home, follow, className }: { home: boolean; follow: Follow; cl
       <Link className="lnk me" href="/" scroll={false} onClick={follow}>{home ? SITE.name : '← All projects'}</Link>
       <nav aria-label="Main">
         <Link className="lnk" href="/#projects" scroll={false} onClick={follow}>Projects</Link>
+        <Link className="lnk about" href="/#about" scroll={false} onClick={follow}>About</Link>
         <a className="lnk" href={SITE.resumePath} target="_blank" rel="noopener">Résumé</a>
         <a className="lnk" href={`mailto:${SITE.email}`}>Email</a>
       </nav>

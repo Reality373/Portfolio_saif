@@ -156,7 +156,7 @@ body{margin:0;background:#FFC21A}
 }
 @media (max-width:760px){
  .pf{font-size:18px}
- .top{left:20px;right:20px;top:10px}.top nav{gap:20px}
+ .top{left:20px;right:20px;top:10px}.top nav{gap:20px}.top .about{display:none}
  .stage,.hero,.room>div,.lead{min-height:560px}
  .hi{left:20px;right:20px}
  .room>div,.lead{padding-left:20px;padding-right:20px}.room h2,.lead h1{max-width:5em}

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
+import About from '@/components/work/About';
 import Also from '@/components/work/Also';
 import type { Follow } from '@/components/work/Shell';
 import Shelf from '@/components/work/Shelf';
@@ -49,6 +50,7 @@ export const HomeRest = memo(function HomeRest({ follow }: { follow: Follow }) {
         <Shelf follow={follow} />
         <Also />
       </section>
+      <About follow={follow} />
       <footer className="foot" id="contact">
         <h2 className="big">Need something built, from the board up?</h2>
         <div>
