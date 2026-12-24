@@ -22,6 +22,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [past, setPast] = useState<'calm' | 'busy' | 'past'>('calm');
   const [noGL, setNoGL] = useState(false);
   const [ready, setReady] = useState(false);
+  const [night, setNight] = useState(false);
+  const [dark, setDark] = useState(false);
 
   const root = useRef<HTMLElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -92,6 +94,11 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, [travel]);
 
   const drop = useCallback(() => handle.current?.drop(), []);
+  const lights = useCallback(() => {
+    if (!handle.current) return;
+    handle.current.lights(!night);
+    setNight(!night);
+  }, [night]);
   const apart = useCallback((amount: number) => handle.current?.apart(amount), []);
 
   useLayoutEffect(() => {
@@ -160,6 +167,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         fonts,
         textures: TEXTURES,
         onTop: (room, state) => { setTop(room); setPast(state); },
+        onDark: setDark,
         onLost: () => setNoGL(true),
       });
       handle.current = made;
@@ -232,7 +240,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   } as CSSProperties;
 
   return (
-    <main className={`pf${home ? '' : ' page'}${noGL ? ' flat' : ready ? '' : ' boot'}`} style={style} ref={root}>
+    <main className={`pf${home ? '' : ' page'}${noGL ? ' flat' : ready ? '' : ' boot'}${home && dark && !noGL ? ' dark' : ''}`} style={style} ref={root}>
       <div className="wrap" ref={wrap} style={{ display: home || staged ? 'block' : 'none' }}>
         {/* never conditional or keyed: the same canvas carries the object between views */}
         <div className="stage" ref={stage}>
@@ -251,7 +259,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <Header home={home} follow={follow} className={`top${light ? ' light' : ''}${home && !noGL ? ` ${past}` : ''}`} />
         </div>
         <div className="over">
-          {home && <HomeRooms follow={follow} drop={drop} />}
+          {home && <HomeRooms follow={follow} drop={drop} night={night} lights={lights} />}
           {project && staged && <ProjectLead key={project.id} project={project} apart={apart} range={range} />}
         </div>
       </div>

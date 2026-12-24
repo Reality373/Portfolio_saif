@@ -32,6 +32,13 @@ body{margin:0;background:#FFC21A}
 .hi .who{display:block;font:700 22px/1.3 var(--font-text),system-ui,sans-serif;letter-spacing:0;margin-bottom:10px}
 .hi h1{font-size:60px}
 .hi p{margin:18px 0 24px}
+.hi .night{margin-left:24px}
+/* night in the hero: the room fades over 900ms; the text flips quickly near the point where paper reads better than ink, never lingering grey */
+.hi,.pf .hi .btn{transition:color .2s .25s,background-color .2s .25s,transform .35s var(--glide)}
+.dark .hi,.pf.dark .hi .btn{transition-delay:.45s,.45s,0s}
+.top.calm{transition:color .2s .25s,opacity .25s,visibility .25s}
+.dark .hi,.dark .top{color:var(--paper)}.dark .top{transition:color .2s .45s,opacity .25s,visibility .25s}
+.pf.dark .hi .btn{background:var(--paper);color:var(--ink)!important}
 .room{position:relative;height:210vh;height:210svh}
 .room>div{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;box-sizing:border-box;padding:0 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .room h2{font-size:clamp(84px,8.4vw,136px);max-width:5em}
@@ -127,7 +134,7 @@ body{margin:0;background:#FFC21A}
 .end{padding:20px 48px;background:var(--next);display:flex;gap:32px;flex-wrap:wrap}
 
 .flat .room>div,.flat .hero,.boot .room>div,.boot .hero,.boot .lead,.flat .lead{background:var(--room)}
-.boot .hero,.flat .hero{--room:var(--yellow)}.flat .apart,.flat .cone{display:none}
+.boot .hero,.flat .hero{--room:var(--yellow)}.flat .apart,.flat .cone,.flat .night{display:none}
 .flat .room>div,.flat .hero,.flat .lead{background:var(--still) right center/auto 80% no-repeat var(--room)}.flat .hero{background-position:22% 70%}
 .flat .stage{position:absolute;left:0;right:0;z-index:4;pointer-events:none}.flat .stage canvas{display:none}.flat .over{margin-top:0}
 

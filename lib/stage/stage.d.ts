@@ -12,6 +12,8 @@ export interface StageOptions {
   fonts: { big: string; text: string };
   textures: Record<string, { src: string; aspect: number; top?: boolean }>;
   onTop(room: StagedId, past: 'calm' | 'busy' | 'past'): void;
+  /** True while the hero is at night, so the page can turn its text to paper. */
+  onDark(dark: boolean): void;
   onLost(): void;
 }
 
@@ -26,6 +28,7 @@ export interface StageHandle {
   leave(): void;
   tap(e: MouseEvent): boolean;
   drop(): void;
+  lights(on: boolean): void;
   motion(reduced: boolean): void;
   destroy(): void;
 }

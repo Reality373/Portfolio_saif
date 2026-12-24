@@ -7,7 +7,9 @@ import Shelf from '@/components/work/Shelf';
 import { SITE } from '@/lib/constants';
 import { PROJECTS, ROOM, isDark, isStaged, projectHref } from '@/lib/work';
 
-export const HomeRooms = memo(function HomeRooms({ follow, drop }: { follow: Follow; drop: () => void }) {
+interface RoomsProps { follow: Follow; drop: () => void; night: boolean; lights: () => void }
+
+export const HomeRooms = memo(function HomeRooms({ follow, drop, night, lights }: RoomsProps) {
   return (
     <>
       <section className="hero">
@@ -15,6 +17,7 @@ export const HomeRooms = memo(function HomeRooms({ follow, drop }: { follow: Fol
           <h1 className="big"><span className="who">{SITE.name}</span>Software &amp; Embedded Systems Engineer</h1>
           <p>I build systems end to end: firmware on bare metal, the networks inside cars, and apps people use every day.</p>
           <button type="button" className="btn cone" onClick={drop}>Drop a cone</button>
+          <button type="button" className="lnk night" onClick={lights}>{night ? 'Lights on' : 'Lights off'}</button>
         </div>
       </section>
       {PROJECTS.filter((p) => isStaged(p.id)).map((p) => (
