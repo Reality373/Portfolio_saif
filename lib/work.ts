@@ -281,35 +281,37 @@ export const PROJECTS: Project[] = [
     line: 'Chat in plain language with software agents that each handle a crypto task.',
     cover: pic('cotton', 'CottonX screen: a chat panel, a pixel-art office with agents and a list of system events'),
     facts: [
-      { label: 'Role', value: 'Lead developer' },
+      { label: 'Role', value: 'Lead developer of this version' },
       { label: 'Team', value: 'Team project' },
-      { label: 'When', value: 'April 2026, Devclash Pune hackathon' },
+      { label: 'When', value: '18 and 19 April 2026, Devclash Pune hackathon' },
+      { label: 'Built on', value: 'Industry.ai, by Flynn Bundy' },
     ],
-    problem: 'CottonX lets you ask for crypto tasks in everyday language. Software agents each take on one kind of task. It is a demo that ran on a test network.',
+    problem: 'We built CottonX in two days on top of Industry.ai, a public project by Flynn Bundy that already had four agents and their pixel office. It is a demo that ran on a test network, a practice copy of a blockchain.',
     steps: [
       {
-        title: 'Four agents, four jobs',
-        text: 'The agents cover market analysis, trading, marketing and smart contracts (programs that run on a blockchain).',
+        title: 'Starting from Industry.ai',
+        text: 'The four agents cover market analysis, trading, marketing and smart contracts (programs on a blockchain). They and their office come from Industry.ai; we changed what runs underneath.',
         pictures: [
-          pic('cottonMap', 'Pixel-art office with desks, screens, a sofa and piles of banknotes', 'The office where the agents appear.'),
+          pic('cottonMap', 'Pixel-art office with desks, screens, a sofa and piles of banknotes', 'The office. Artwork from Industry.ai.'),
         ],
       },
       {
+        title: 'Moving to the cloud',
+        text: 'The server part was spread over several Amazon services. I rebuilt it as one program made to run on Google Cloud.',
+      },
+      {
         title: 'Passing work along',
-        text: 'I wrote the part of the chat engine that lets one agent hand work to another by name.',
+        text: 'I added a check that reads each agent’s reply for a teammate’s name and passes the work on.',
         layout: 'one scr',
         pictures: [
           pic('cottonChat', 'Chat history with messages about putting a contract on a test network', 'An agent reports in the chat that a contract reached the HeLa test network.'),
         ],
       },
-      {
-        title: 'Moving to the cloud',
-        text: 'During the hackathon I rebuilt the backend, the part that runs on a server, to run on Google Cloud.',
-      },
     ],
     results: [],
     links: [
       { text: 'See the code', href: 'https://github.com/Reality373/CottonX' },
+      { text: 'Industry.ai', href: 'https://github.com/bundyfx/industry.ai' },
     ],
   },
   {
