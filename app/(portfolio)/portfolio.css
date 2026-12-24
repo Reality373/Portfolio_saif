@@ -85,7 +85,7 @@ body{margin:0;background:#FFC21A}
 @media (min-width:761px){.flatlead:has(.phones){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.flatlead:has(.phones) h1{font-size:min(clamp(80px,10vw,164px),(100vw - 144px)*.79/var(--len))}}
 @media (min-width:761px) and (max-aspect-ratio:1/1){.flatlead:has(.phones){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.flatlead:has(.phones) h1{font-size:144px}}
 .phones{display:flex;justify-content:center;gap:24px;align-self:end}
-.flatlead .phones img{order:1;flex:0 1 340px;min-width:0;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px 26px 0 0;margin-top:64px}
+.flatlead .phones img{order:1;flex:0 1 340px;min-width:0;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;--r:clamp(12px,1.8vw,26px);border-radius:var(--r) var(--r) 0 0;margin-top:64px}
 .flatlead .phones img:first-child{order:2;aspect-ratio:9/18.5;margin-top:0}.flatlead .phones img:nth-child(3){order:3}
 .flatlead.solo{grid-template-columns:minmax(0,1fr);align-items:end}.flatlead.solo h1{font-size:clamp(140px,26vw,400px);line-height:.78}
 
