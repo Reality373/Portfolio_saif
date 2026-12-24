@@ -6,6 +6,7 @@ const DEMOS: Record<DemoId, ComponentType> = {
   gate: dynamic(() => import('@/components/work/demos/Gate')),
   budget: dynamic(() => import('@/components/work/demos/Budget')),
   find: dynamic(() => import('@/components/work/demos/Find')),
+  steer: dynamic(() => import('@/components/work/demos/Steer')),
 };
 
 export default function Demo({ id }: { id: DemoId }) {

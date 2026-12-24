@@ -2,8 +2,9 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'gate' | 'budget' | 'find';
-export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; demo?: DemoId }
+export type DemoId = 'gate' | 'budget' | 'find' | 'steer';
+export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
+export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
   stat?: { value: string; caption: string }; cover?: Picture; still?: string;
@@ -73,8 +74,22 @@ export const PROJECTS: Project[] = [
     problem: 'In most cars a person moves the steering, brakes and throttle through mechanical links. A computer can’t use those. We replaced them with electronics, for the autonomous class of the BAJA student competition.',
     steps: [
       {
+        title: 'Nobody in the seat',
+        text: 'This is our 2025 car driving in the college courtyard. The seat is empty.',
+        clip: {
+          src: '/work/carDrive.mp4', poster: '/work/carDrive.webp', width: 848, height: 478,
+          label: 'The race car drives across a paved courtyard with an empty seat',
+          caption: 'The 2025 car in the college courtyard. No sound.',
+        },
+      },
+      {
         title: 'One controller for each job',
-        text: 'Throttle, braking and steering each got their own controller. I wrote almost all of the software that runs on them.',
+        text: 'Throttle, braking and steering each got their own controller. I wrote much of the software that runs on them.',
+        clip: {
+          src: '/work/carHands.mp4', poster: '/work/carHands.webp', width: 424, height: 244,
+          label: 'Seen from above, hands turn the steering handle and the front wheels turn with it',
+          caption: 'The 2025 car seen from above the driver, with the control buttons and the front wheels.',
+        },
         pictures: [
           pic('jetson', 'Gloved hands connecting a camera to the car’s main computer', 'Fitting the camera to the main computer, 2026 car.'),
         ],
@@ -100,6 +115,7 @@ export const PROJECTS: Project[] = [
       {
         title: 'Curing the steering shake',
         text: 'The steering motor kept chattering around its target, because one small limit both started and stopped it. So we set two: start when it is more than 10 degrees off, stop once it is inside 5.',
+        demo: 'steer',
       },
       {
         title: 'Also driven in simulation',

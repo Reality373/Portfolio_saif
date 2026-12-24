@@ -1,0 +1,4 @@
+.clip { width: 100%; }
+.clip > div { position: relative; }
+.clip video { display: block; width: 100%; height: auto; border-radius: 6px; }
+.clip button { position: absolute; left: 12px; bottom: 12px; min-width: 84px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--paper); color: var(--ink); font: 700 17px/1 var(--font-text), system-ui, sans-serif; cursor: pointer; }

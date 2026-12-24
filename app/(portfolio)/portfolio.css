@@ -91,6 +91,7 @@ body{margin:0;background:#FFC21A}
 .stp h2{font-size:56px;margin-bottom:16px}
 .stp .say p{max-width:27em}
 .stp figure+figure{margin-top:32px}
+@media (min-width:761px){.stp:not(.wide)>:not(.say){grid-column:2}}
 .stp.wide .say{position:static;display:contents}
 .stp.wide .say p{font-size:26px;line-height:1.42;max-width:25em}
 .pf figure img{display:block;width:100%;height:auto;border-radius:6px}
