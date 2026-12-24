@@ -43,7 +43,21 @@ export default function Shell({ children }: { children: ReactNode }) {
   const measure = useCallback(() => {
     const w = wrap.current;
     const hero = w?.querySelector<HTMLElement>('.hero');
-    if (!handle.current || !w || !hero) return;
+    if (!handle.current) return;
+    // Free space for each model, from the top of its screen: the stage fits it in on small phones.
+    const free: Record<string, [number, number]> = {};
+    const space = (key: string, box: Element | null, under: string, above?: string) => {
+      const low = box?.querySelector(under);
+      if (!box || !low) return;
+      const top = box.getBoundingClientRect().top;
+      const high = above && box.querySelector(above);
+      free[key] = [high ? high.getBoundingClientRect().bottom - top + 8 : 60, low.getBoundingClientRect().top - top - 6];
+    };
+    space('hero', hero ?? null, '.hi');
+    w?.querySelectorAll<HTMLElement>('[data-room]').forEach((el) => space(el.dataset.room!, el.firstElementChild, 'h2'));
+    space('page', root.current!.querySelector('.lead'), '.apart', '.line');
+    handle.current.space(free);
+    if (!w || !hero) return;
     const base = w.getBoundingClientRect().top;
     const list = Array.from(w.querySelectorAll<HTMLElement>('[data-room]'), (el) => {
       const r = el.getBoundingClientRect();

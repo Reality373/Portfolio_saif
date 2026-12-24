@@ -21,6 +21,8 @@ export interface StageOptions {
 
 export interface StageHandle {
   rooms(list: { room: string; top: number; height: number }[], heroLength: number): void;
+  /** The [top, bottom] in px that the text leaves for a model on narrow screens: 'hero', each room, and 'page'. */
+  space(free: Record<string, [number, number]>): void;
   scroll(y: number): void;
   view(id: StagedId | 'home', cut?: boolean): void;
   apart(amount: number): void;
