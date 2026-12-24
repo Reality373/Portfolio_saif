@@ -1,5 +1,5 @@
 export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
-export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon';
+export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon' | 'pact' | 'lockedin' | 'billstudio';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
 export type DemoId = 'gate' | 'budget' | 'find' | 'steer';
@@ -7,7 +7,7 @@ export interface Clip { src: string; poster: string; width: number; height: numb
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
-  stat?: { value: string; caption: string }; cover?: Picture; beside?: Picture[]; still?: string;
+  stat?: { value: string; caption: string }; cover?: Picture; beside?: Picture[]; note?: string; still?: string;
   facts: { label: string; value: string }[]; problem: string; steps: Step[];
   results: { value: string; text: string }[]; learned?: string; links: { text: string; href: string }[];
 }
@@ -49,6 +49,20 @@ const SIZE = {
   nyayaHome: [1000, 625],
   nyayaSubmit: [782, 676],
   nyayaLedger: [1270, 370],
+  pactNow: [760, 1650],
+  pactLibrary: [760, 1650],
+  pactInstall: [760, 1650],
+  pactCapture: [760, 1650],
+  pactDeadline: [760, 1650],
+  lockedAurora: [760, 1689],
+  lockedPaper: [760, 1689],
+  lockedDots: [760, 1689],
+  billHome: [760, 1603],
+  billBills: [760, 1603],
+  billParties: [760, 1603],
+  billInvoice: [760, 1603],
+  billItems: [760, 1603],
+  billQuote: [760, 1603],
 } as const;
 
 function pic(key: keyof typeof SIZE, alt: string, caption = ''): Picture {
@@ -304,6 +318,7 @@ export const PROJECTS: Project[] = [
     name: 'Niwas',
     plainName: 'Niwas',
     line: 'Apps for running a gated housing society.',
+    note: 'A demo with invented residents.',
     cover: pic('niwasVoice', 'Residents’ home screen with a society alert, quick actions and the voice button'),
     beside: [
       pic('niwasGroups', 'Management screen with complaints grouped by problem'),
@@ -352,6 +367,7 @@ export const PROJECTS: Project[] = [
     name: 'Suraksha360',
     plainName: 'Suraksha360',
     line: 'A team dashboard that lists Windows computers, their risk scores and their alerts.',
+    note: 'Some entries are samples.',
     cover: pic('surakshaDash', 'Security dashboard with an average risk score, counts of computers and open alerts', 'The team’s dashboard, May 2026, with some sample entries.'),
     facts: [
       { label: 'Role', value: 'Phone app and Windows check script' },
@@ -422,6 +438,146 @@ export const PROJECTS: Project[] = [
       { value: '0.21\u00a0s', text: 'Finding 2,000 shortest routes on a map. Python took 73 seconds.' },
     ],
     learned: 'Measure on the machine that will judge you, not only on your own.',
+    links: [],
+  },
+  {
+    id: 'lockedin',
+    slug: 'lockedin',
+    name: 'LockedIN',
+    plainName: 'LockedIN',
+    line: 'An Android app that draws your deadline countdown as your phone’s wallpaper.',
+    note: 'A sample goal.',
+    cover: pic('lockedAurora', 'Wallpaper with blue and purple waves and the words “115 days left, Final exams”'),
+    beside: [
+      pic('lockedPaper', 'The same countdown in black and red on cream'),
+      pic('lockedDots', 'The same countdown as a grid of filled and empty dots'),
+    ],
+    facts: [
+      { label: 'Role', value: 'Sole developer' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'September to October 2026, in development' },
+      { label: 'Built with', value: 'Kotlin, Jetpack Compose, WorkManager, AlarmManager, DataStore' },
+    ],
+    problem: 'LockedIN puts the days left to your deadline on your phone’s wallpaper, so you see them every time you look. It also tracks daily, weekly and monthly goals. The pictures show sample goals, drawn by the app’s code.',
+    steps: [
+      {
+        title: 'A still picture',
+        text: 'The app draws one image and sets it as the wallpaper. Nothing moves in the background.',
+      },
+      {
+        title: 'Redrawn once a day',
+        text: 'It asks Android to wake it at an exact time when that is allowed. A daily background job stands by in case it is not.',
+      },
+      {
+        title: 'Thirty themes in code',
+        text: 'Each of the thirty themes is drawn by the app’s code rather than stored as a picture. Many have their own layout.',
+      },
+      {
+        title: 'Backups that stay good',
+        text: 'If the app finds damaged data, it skips that day’s backup, so the earlier good copies survive.',
+      },
+    ],
+    results: [],
+    links: [],
+  },
+  {
+    id: 'pact',
+    slug: 'pact',
+    name: 'PACT',
+    plainName: 'PACT',
+    line: 'Share a short video to this Android app and it files it as something to do.',
+    note: 'Shown with sample data.',
+    cover: pic('pactNow', 'PACT’s main screen: 15 things to do, with a hackathon deadline three hours away at the top'),
+    beside: [
+      pic('pactLibrary', 'Library screen with saved things sorted into coloured groups'),
+      pic('pactInstall', 'Detail screen for a saved tool, with the steps to install it'),
+    ],
+    facts: [
+      { label: 'Role', value: 'Sole developer' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'September to December 2026, in development' },
+      { label: 'Built with', value: 'Kotlin, Jetpack Compose, WorkManager, AlarmManager' },
+    ],
+    problem: 'PACT is an Android app that turns short videos you share into things to do, such as an app to install or a deadline. The screens, reminders and saving are real, but reading the video is still simulated. The pictures show sample data, drawn by the app’s own screen tests.',
+    steps: [
+      {
+        title: 'Share and carry on',
+        text: 'You share a video to PACT from another app. It answers in a small panel at the bottom, and you carry on.',
+        layout: 'one scr',
+        pictures: [
+          pic('pactCapture', 'Small panel at the bottom of the screen saying a shared video was saved', 'The panel after a share. The ticked steps are simulated.'),
+        ],
+      },
+      {
+        title: 'The same video once',
+        text: 'Links to one video come in many shapes. PACT strips the tracking codes, extra bits that follow who shared it, and keeps one copy.',
+      },
+      {
+        title: 'Reminders Android will keep',
+        text: 'Android may not allow an alarm at an exact minute. PACT then lets the reminder arrive within about 15 minutes, and sets reminders again after a restart.',
+        layout: 'one scr',
+        pictures: [
+          pic('pactDeadline', 'Detail screen for a saved offer that ends in two days', 'A sample deadline.'),
+        ],
+      },
+      {
+        title: 'Safe with a damaged file',
+        text: 'Your items are kept in a file on the phone. If the app cannot read that file, it sets it aside and does not write over it.',
+      },
+    ],
+    results: [],
+    links: [],
+  },
+  {
+    id: 'billstudio',
+    slug: 'billstudio',
+    name: 'BillStudio',
+    plainName: 'BillStudio',
+    line: 'A billing app for small Indian shops: tax invoices, stock and money owed.',
+    note: 'An invented shop.',
+    cover: pic('billHome', 'BillStudio home screen with money to collect, a New invoice button and the week’s sales'),
+    beside: [
+      pic('billBills', 'List of three sales invoices, two part paid and one overdue'),
+      pic('billParties', 'List of customers and suppliers with the money each one owes'),
+    ],
+    facts: [
+      { label: 'Role', value: 'Sole developer' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'November to December 2026, in development' },
+      { label: 'Built with', value: 'Flutter, Dart, SQLite through PowerSync, Supabase' },
+    ],
+    problem: 'BillStudio makes invoices with GST, India’s sales tax, for small shops on Android and the web. It keeps their stock, money and reports on the device. The pictures show an invented shop, drawn by the app’s own tests.',
+    steps: [
+      {
+        title: 'Money in whole paise',
+        text: 'Amounts are stored as whole paise, hundredths of a rupee, never as rounded decimals. So totals add up.',
+        layout: 'one scr',
+        pictures: [
+          pic('billInvoice', 'Invoice for four items, with the tax, the total, the money received and the balance due', 'An invoice for an invented customer.'),
+        ],
+      },
+      {
+        title: 'Stock that is counted up',
+        text: 'Stock is worked out from the opening count and every sale and purchase since. There is no separate total that can drift.',
+        layout: 'one scr',
+        pictures: [
+          pic('billItems', 'Item list with the stock of each item; sunflower oil is marked low', 'Invented items.'),
+        ],
+      },
+      {
+        title: 'A quote customers can answer',
+        text: 'You send a link, and the customer accepts or declines the price offer in a browser. A second answer is refused.',
+        layout: 'one scr',
+        pictures: [
+          pic('billQuote', 'Quote for rice, stamped Accepted', 'Invented data: no real customer accepted this.'),
+        ],
+      },
+      {
+        title: 'Tax with an answer key',
+        text: 'The rule for rounding tax is written down and checked against worked examples. An accountant has not yet approved it.',
+      },
+    ],
+    results: [],
     links: [],
   },
   {
@@ -608,14 +764,17 @@ export const ROOM: Record<WorkId, string> = {
   can: 'var(--violet)',
   fiber: 'var(--sky)',
   cyo: 'var(--orange)',
-  cottonx: 'var(--yellow)',
-  dum: 'var(--orange)',
   niwas: 'var(--lilac)',
   suraksha360: 'var(--ink)',
   'speed-demon': 'var(--yellow)',
-  securescan: 'var(--sky)',
-  nyayasetu: 'var(--lilac)',
-  'wifi-tester': 'var(--violet)',
+  lockedin: 'var(--orange)',
+  pact: 'var(--sky)',
+  billstudio: 'var(--yellow)',
+  securescan: 'var(--lilac)',
+  nyayasetu: 'var(--violet)',
+  cottonx: 'var(--sky)',
+  dum: 'var(--orange)',
+  'wifi-tester': 'var(--ink)',
 };
 
 // Rooms that need light text.
