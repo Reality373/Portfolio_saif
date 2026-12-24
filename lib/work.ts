@@ -1,0 +1,413 @@
+export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
+export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas';
+export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
+export interface Compare { before: Picture; after: Picture; label: string }
+export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare }
+export interface Project {
+  id: WorkId; slug: string; name: string; plainName: string; line: string;
+  stat?: { value: string; caption: string }; cover?: Picture; still?: string;
+  facts: { label: string; value: string }[]; problem: string; steps: Step[];
+  results: { value: string; text: string }[]; learned?: string; links: { text: string; href: string }[];
+}
+
+const SIZE = {
+  jetson: [1400, 1054],
+  radar: [1000, 1328],
+  startLine: [823, 1093],
+  simAcc: [1000, 500],
+  simLka: [1000, 468],
+  canDark: [868, 1156],
+  canCarrier: [720, 840],
+  canScreen: [1382, 1014],
+  canBench: [868, 1156],
+  signal: [480, 907],
+  loss: [600, 1222],
+  map: [480, 922],
+  fibBreak: [664, 1080],
+  cyoApp: [1400, 640],
+  a07: [978, 940],
+  dog: [1200, 1200],
+  cotton: [1400, 780],
+  cottonMap: [840, 1400],
+  cottonChat: [318, 530],
+  dumStove: [1200, 750],
+  dumFry: [1200, 750],
+  dumA: [1400, 866],
+  boxJuly: [1167, 1400],
+  boxSept: [1167, 1400],
+} as const;
+
+function pic(key: keyof typeof SIZE, alt: string, caption = ''): Picture {
+  const [width, height] = SIZE[key];
+  return { src: `/work/${key}.webp`, width, height, alt, caption };
+}
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'car',
+    slug: 'drive-by-wire-race-car',
+    name: 'Drive\u2060-\u2060by\u2060-\u2060wire race car',
+    plainName: 'Drive-by-wire race car',
+    line: 'Steering, brakes and throttle run by computers, so the car can drive and stop itself.',
+    stat: { value: '6.2\u00a0m', caption: 'to stop by itself from 30\u00a0km/h' },
+    still: '/work/stillCar.webp',
+    facts: [
+      { label: 'Role', value: 'Technical Lead and Department Head, drive-by-wire' },
+      { label: 'Team', value: 'Team Abhyuday Racing' },
+      { label: 'When', value: 'January 2025 to now, two competition seasons' },
+      { label: 'Built with', value: 'NVIDIA Jetson Orin NX, FreeRTOS, CAN, AS5600 angle sensor' },
+    ],
+    problem: 'In most cars a person moves the steering, brakes and throttle through mechanical links. A computer can’t use those. We replaced them with electronics, for the autonomous class of the BAJA student competition.',
+    steps: [
+      {
+        title: 'One controller for each job',
+        text: 'Throttle, braking and steering each got their own controller. I wrote almost all of the software that runs on them.',
+        pictures: [
+          pic('jetson', 'Gloved hands connecting a camera to the car’s main computer', 'Fitting the camera to the main computer, 2026 car.'),
+        ],
+      },
+      {
+        title: 'From a tangle to one board',
+        text: 'In July 2025 the control box was loose wire between hobby boards. Six weeks later it was one soldered board with screw connectors.',
+        compare: {
+          before: pic('boxJuly', 'Control box in July 2025, full of loose wires', '26 July 2025'),
+          after: pic('boxSept', 'Control box in September 2025, with one tidy board', '6 September 2025'),
+          label: 'Compare the control box in July and September 2025',
+        },
+      },
+      {
+        title: 'How it stops itself',
+        text: 'The team’s radar software watches what is ahead and works out how long until the car would hit it. When that time gets too short, our brake controller applies the brakes.',
+        pictures: [
+          pic('radar', 'Laptop at dusk showing a round radar plot with two tracked objects', 'Radar tracking on the car, with emergency braking armed.'),
+          pic('startLine', 'The race car from behind, warning lights on, under the start arch', 'The 2026 car at the start line of the competition.'),
+        ],
+        layout: 'pair',
+      },
+      {
+        title: 'Curing the steering shake',
+        text: 'The steering motor kept chattering around its target, because one small limit both started and stopped it. So we set two: start when it is more than 10 degrees off, stop once it is inside 5.',
+      },
+      {
+        title: 'Also driven in simulation',
+        text: 'For the 2025 competition, we also ran cruise control and lane keeping on a model of our car in a simulator.',
+        layout: 'pair',
+        pictures: [
+          pic('simAcc', 'Simulated car following another car', 'Following the car ahead, 2025.'),
+          pic('simLka', 'Simulated car keeping its lane', 'Keeping its lane, 2025.'),
+        ],
+      },
+    ],
+    results: [
+      { value: '6.2\u00a0m', text: 'The car stopped by itself from 30\u00a0km/h.' },
+      { value: '100/100', text: 'Full marks in the Autonomous Emergency Braking event.' },
+      { value: '1st place', text: 'Our team came first in Autonomous Emergency Braking at aBAJA 2026, and won the Manufacturing Excellence award.' },
+      { value: 'About half', text: 'How much I helped cut from the cost of the drive-by-wire hardware.' },
+    ],
+    learned: 'A motor moving a loose linkage needs one limit to start and another to stop. Otherwise it keeps hunting.',
+    links: [],
+  },
+  {
+    id: 'can',
+    slug: 'can-firewall',
+    name: 'CAN Firewall',
+    plainName: 'CAN Firewall',
+    line: 'A small board that checks every message between a car’s computers and blocks the fake ones.',
+    stat: { value: '14.2\u00a0µs', caption: 'the longest it took to check one message' },
+    still: '/work/stillCan.webp',
+    facts: [
+      { label: 'Role', value: 'Lead developer, and co-author of a paper presented at the IEEE ICTBIG 2026 conference' },
+      { label: 'Team', value: 'Team project' },
+      { label: 'When', value: 'August to December 2026' },
+      { label: 'Built with', value: 'STM32F446RE chip, C, Python, Kvaser CAN adapter, Flask web dashboard' },
+    ],
+    problem: 'CAN is the network that connects a car’s computers. A message on it does not prove who sent it. So a hacked device can send fake messages to the engine, brakes or steering.',
+    steps: [
+      {
+        title: 'A gate between networks',
+        text: 'The firewall sits between an untrusted side of the network and the side with the engine, brakes and steering. It decides, message by message, what may cross.',
+        layout: 'pair',
+        pictures: [
+          pic('canDark', 'Circuit board with red lights on and coloured wires plugged into it', 'The board with the STM32 chip.'),
+          pic('canCarrier', 'Small perforated board holding four modules and twisted wires', 'The hand-wired board for the network connections.'),
+        ],
+      },
+      {
+        title: 'A rule check first',
+        text: 'Fixed rules say which message types are allowed, their direction, length and how often they may arrive. At one stage almost all traffic in one direction was dropped, because both sides shared one timer. We gave each side its own.',
+      },
+      {
+        title: 'A second check, off',
+        text: 'A second check looks for unusual message contents and sudden bursts. On full hardware replays it did not block more overall, and it let fewer real messages through. So it is off by default.',
+        pictures: [
+          pic('canScreen', 'Firewall dashboard with counts of passed and blocked messages for both checks', 'A live view during an attack test, with both checks on.'),
+        ],
+      },
+      {
+        title: 'Testing on real hardware',
+        text: 'I replayed recorded car traffic through the chip and counted what got through. These checks cannot reliably stop a fake that copies a real message type and its timing.',
+        pictures: [
+          pic('canBench', 'Laptop showing the firewall dashboard, wired to the circuit boards on a desk', 'The laptop, the adapter and the boards on the test desk.'),
+        ],
+      },
+    ],
+    results: [
+      { value: '14.2\u00a0µs', text: 'The longest it took to check one message, with both checks on. A µs is a millionth of a second.' },
+      { value: '654,896', text: 'Fake engine-speed messages in the replay test. The rule check blocked all of them.' },
+      { value: 'Over 99.9%', text: 'Share of real messages the rule check let through, in each of the four replay tests.' },
+    ],
+    learned: 'A check has to earn its place in tests on the real hardware, judged by what it blocks and by what it lets through.',
+    links: [],
+  },
+  {
+    id: 'fiber',
+    slug: 'fiberopticcalc',
+    name: 'FiberOpticCalc',
+    plainName: 'FiberOpticCalc',
+    line: 'An Android app for planning fibre networks on a map, and knowing the signal will reach the end.',
+    stat: { value: '6.29K', caption: 'installs on Google Play, rated 4.6 stars' },
+    still: '/work/stillFiber.webp',
+    facts: [
+      { label: 'Role', value: 'Founder and sole developer' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'Still in development' },
+      { label: 'Built with', value: 'Kotlin, Jetpack Compose, Firebase, Google Play Billing, OpenStreetMap, Google Maps' },
+    ],
+    problem: 'A passive optical network carries light over fibre and splits it between many endpoints. Every split, joint and length of cable weakens the signal. Engineers need to know whether enough light will reach the far end.',
+    steps: [
+      {
+        title: 'Following the signal',
+        text: 'The app follows the light through splitters, joints and cable to each endpoint. My first method could crash on very deep networks, so I rewrote it to work through the network step by step.',
+        layout: 'pair scr',
+        pictures: [
+          pic('signal', 'App diagram of a transmitter feeding a splitter, with the light power at each', 'Light power at each point, in dBm.'),
+          pic('loss', 'App table of signal loss for each splitter size', 'How much each splitter size takes away, in dB.'),
+        ],
+      },
+      {
+        title: 'Plans on a real map',
+        text: 'Users lay out the network on a map and bend cable routes to follow streets. The app recalculates the distances as a route changes.',
+        layout: 'one scr',
+        pictures: [
+          pic('map', 'Map with a chain of network devices joined by cable routes along roads', 'A network laid out along roads. Map © OpenStreetMap contributors'),
+        ],
+      },
+      {
+        title: 'Finding a broken cable',
+        text: 'A test instrument called an OTDR measures how far away a break is. The app traces that distance along the route and drops a pin. It stops at splitters, where the reading cannot tell which branch is broken.',
+        layout: 'one scr',
+        pictures: [
+          pic('fibBreak', 'App map with a red marker on a cable and a box for the measured distance', 'A break marked 1.25\u00a0km along the route. Map © OpenStreetMap contributors'),
+        ],
+      },
+      {
+        title: 'Keeping saved work safe',
+        text: 'Fast edits could save out of order, and a sudden shutdown could leave a broken file. I made the app save one change at a time, and keep the last good copy until the new one is complete.',
+      },
+    ],
+    results: [
+      { value: '6.29K', text: 'Installs. All three figures here are from September 2026.' },
+      { value: '4.6', text: 'Star rating on Google Play.' },
+      { value: '2.29K', text: 'Active devices.' },
+    ],
+    learned: 'Keep the last good copy until the new one is fully written.',
+    links: [
+      { text: 'Open on Google Play', href: 'https://play.google.com/store/apps/details?id=com.reality.fiberopticcalc' },
+      { text: 'Open the web portal', href: 'https://fiber.aurabyte.pro' },
+    ],
+  },
+  {
+    id: 'cyo',
+    slug: 'cyo-image-search',
+    name: 'CYO Image Search',
+    plainName: 'CYO Image Search',
+    line: 'Find your own photos by describing them. They never leave your computer.',
+    stat: { value: '0\u00a0photos', caption: 'sent to the cloud' },
+    still: '/work/stillCyo.webp',
+    facts: [
+      { label: 'Role', value: 'Sole developer' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'January to September 2026' },
+      { label: 'Built with', value: 'Python, FastAPI, CLIP, YOLOv8, EasyOCR, FAISS' },
+    ],
+    problem: 'Large photo collections are hard to search unless someone labels every picture. I wanted to search by description without uploading personal photos anywhere.',
+    steps: [
+      {
+        title: 'Choosing what to search',
+        text: 'You add folders of pictures, and the results of reading them go into an index kept on your own computer.',
+        pictures: [
+          pic('cyoApp', 'CYO Search settings page with a list of indexed folders and a tagging slider', 'The settings page: folders to index, and how strict tagging is.'),
+        ],
+      },
+      {
+        title: 'Reading each photo',
+        text: 'One AI model describes the scene, another finds objects and a third reads text. Using three lets a search match meaning, things and words.',
+        pictures: [
+          pic('a07', 'Race car marked A07 with a driver in a helmet, side view', 'An example: our 2025 race car. One photo can hold a scene, objects and text, such as “A07”.'),
+        ],
+      },
+      {
+        title: 'Searching by description',
+        text: 'You type what you remember. The app finds photos close in meaning and shows them in a web gallery.',
+        pictures: [
+          pic('dog', 'Drawing of a dog on a beach at sunset', 'An example drawing: something you might look for by typing “dog on a beach”.'),
+        ],
+      },
+      {
+        title: 'Catching a silent failure',
+        text: 'A small repeatable test showed that the more accurate object mode had never run. The app had quietly used another model. I fixed that, and a fault where a mistaken document label wiped a photo’s other labels.',
+      },
+    ],
+    results: [
+      { value: '0.718', text: 'Share of expected labels found on a 13-image test, up from 0.603.' },
+      { value: '1,121\u00a0MB', text: 'Peak graphics memory, down from 1,956\u00a0MB with identical tag results. The app now computes the label data once and reuses it.' },
+    ],
+    learned: 'A silent fallback hides broken features, so build a test before tuning.',
+    links: [],
+  },
+  {
+    id: 'cottonx',
+    slug: 'cottonx',
+    name: 'CottonX',
+    plainName: 'CottonX',
+    line: 'Chat in plain language with software agents that each handle a crypto task.',
+    cover: pic('cotton', 'CottonX screen: a chat panel, a pixel-art office with agents and a list of system events'),
+    facts: [
+      { label: 'Role', value: 'Lead developer' },
+      { label: 'Team', value: 'Team project' },
+      { label: 'When', value: 'April 2026, Devclash Pune hackathon' },
+    ],
+    problem: 'CottonX lets you ask for crypto tasks in everyday language. Software agents each take on one kind of task. It is a demo that ran on a test network.',
+    steps: [
+      {
+        title: 'Four agents, four jobs',
+        text: 'The agents cover market analysis, trading, marketing and smart contracts (programs that run on a blockchain).',
+        pictures: [
+          pic('cottonMap', 'Pixel-art office with desks, screens, a sofa and piles of banknotes', 'The office where the agents appear.'),
+        ],
+      },
+      {
+        title: 'Passing work along',
+        text: 'I wrote the part of the chat engine that lets one agent hand work to another by name.',
+        layout: 'one scr',
+        pictures: [
+          pic('cottonChat', 'Chat history with messages about putting a contract on a test network', 'An agent reports in the chat that a contract reached the HeLa test network.'),
+        ],
+      },
+      {
+        title: 'Moving to the cloud',
+        text: 'During the hackathon I rebuilt the backend, the part that runs on a server, to run on Google Cloud.',
+      },
+    ],
+    results: [],
+    links: [
+      { text: 'See the code', href: 'https://github.com/Reality373/CottonX' },
+    ],
+  },
+  {
+    id: 'dum',
+    slug: 'dum',
+    name: 'Dum',
+    plainName: 'Dum',
+    line: 'Cook Hyderabadi biryani in the browser, step by step.',
+    cover: pic('dumStove', 'Dum: a drawn kitchen at night, with a clay pot steaming on the stove'),
+    facts: [
+      { label: 'Role', value: 'Creator' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'When', value: 'November 2026' },
+    ],
+    problem: 'Dum is a browser story about Hyderabadi dum biryani. You do the cooking yourself, one step at a time.',
+    steps: [
+      {
+        title: 'Twelve chapters of cooking',
+        text: 'You cook through twelve chapters and get the recipe at the end.',
+        pictures: [
+          pic('dumFry', 'Drawn clay pot with chicken frying over blue flames and a timer label', 'The chicken in the pot, with the time and heat to aim for.'),
+        ],
+      },
+      {
+        title: 'Drag, tap or type',
+        text: 'Every drag also works as a tap or a key press.',
+        pictures: [
+          pic('dumA', 'Ingredient list beside four chicken pieces with arrows and a bowl of marinade', 'Cutting the chicken for the marinade.'),
+        ],
+      },
+      {
+        title: 'Making a scene faster',
+        text: 'One heavy scene needed 108\u00a0ms for each frame. I got it down to 16.6\u00a0ms, which is 60 frames a second.',
+      },
+    ],
+    results: [],
+    links: [
+      { text: 'Open Dum', href: 'https://hyderabadi-biryani.vercel.app' },
+    ],
+  },
+  {
+    id: 'niwas',
+    slug: 'niwas',
+    name: 'Niwas',
+    plainName: 'Niwas',
+    line: 'Apps for running a gated housing society.',
+    facts: [
+      { label: 'Role', value: 'Mobile app developer' },
+      { label: 'Team', value: 'Built by a team of four' },
+      { label: 'When', value: 'April 2026' },
+      { label: 'Built with', value: 'React Native, Expo' },
+    ],
+    problem: 'Niwas is a set of apps for running a gated housing society, with one each for residents, management, security guards and staff.',
+    steps: [
+      {
+        title: 'Asking by voice',
+        text: 'I worked on the voice assistant in the residents’ app. You say what you need, and it opens the right screen.',
+      },
+      {
+        title: 'Approving new families',
+        text: 'I built the approval screen for new families. A family registers its flat, and management accepts or rejects the request in their app.',
+      },
+      {
+        title: 'Grouping similar complaints',
+        text: 'I added a management screen that uses AI to group similar complaints, so repeats show up as one problem.',
+      },
+    ],
+    results: [],
+    links: [],
+  },
+];
+
+export const ROOM: Record<WorkId, string> = {
+  car: 'var(--yellow)',
+  can: 'var(--violet)',
+  fiber: 'var(--sky)',
+  cyo: 'var(--orange)',
+  cottonx: 'var(--sky)',
+  dum: 'var(--orange)',
+  niwas: 'var(--lilac)',
+};
+
+export const STAGED: StagedId[] = ['car', 'can', 'fiber', 'cyo'];
+
+export function isStaged(id: string): id is StagedId {
+  return (STAGED as string[]).includes(id);
+}
+
+export function projectHref(p: Project): string {
+  return `/projects/${p.slug}`;
+}
+
+export function projectFromPath(path: string): Project | undefined {
+  return PROJECTS.find((p) => projectHref(p) === path);
+}
+
+export type TextureKey = 'map' | 'signal' | 'colours' | 'loss' | 'p0' | 'p1' | 'dog' | 'p3' | 'p4';
+
+export const TEXTURES: Record<TextureKey, { src: string; aspect: number; top?: boolean }> = {
+  map: { src: '/work/map.webp', aspect: 0.47 },
+  signal: { src: '/work/signal.webp', aspect: 0.47 },
+  colours: { src: '/work/colours.webp', aspect: 0.47, top: true },
+  loss: { src: '/work/loss.webp', aspect: 0.47, top: true },
+  p0: { src: '/work/dumStove.webp', aspect: 1 },
+  p1: { src: '/work/canDark.webp', aspect: 1 },
+  dog: { src: '/work/dog.webp', aspect: 1 },
+  p3: { src: '/work/jetson.webp', aspect: 1 },
+  p4: { src: '/work/dumLayers.webp', aspect: 1 },
+};

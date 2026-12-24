@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Syne, Manrope, JetBrains_Mono, Cormorant_Garamond } from 'next/font/google';
-import './styles/globals.css';
-import './styles/animations.css';
-import './styles/studio.css';
-import './styles/fieldbook.css';
-import './styles/storybook.css';
+import '../styles/globals.css';
+import '../styles/animations.css';
+import '../styles/studio.css';
+import '../styles/fieldbook.css';
+import '../styles/storybook.css';
 import MotionProvider from '@/components/MotionProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { HUDProvider } from '@/components/HUDProvider';

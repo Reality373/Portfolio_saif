@@ -9,10 +9,12 @@ export default function ProjectLinks({ project }: { project: ProjectData }) {
     { label: 'Article', href: project.links.article },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
+  // Every flagship project has its own page; only the race car's address differs from its id.
+  const pageSlug = project.id === 'abhyuday-dbw' ? 'drive-by-wire-race-car' : project.id;
+
   return (
     <div className="city-links">
-      {/* Only flagship projects have a dossier on the homepage. */}
-      {project.tier === 'flagship' && <Link href={`/#project-${project.id}`}>Read dossier</Link>}
+      {project.tier === 'flagship' && <Link href={`/projects/${pageSlug}`}>Read dossier</Link>}
       {external.map((link) => (
         <a
           key={link.label}

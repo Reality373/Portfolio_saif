@@ -24,14 +24,14 @@ Hardware replays of the processed HCRL captures showed that Gate 2 added little 
     ],
     achievements: [
       'Gate 1 blocked all 654,896 RPM-spoof, 97.57% of gear-spoof and 6,679 of 6,681 fuzzing injections on complete processed replays',
-      '99.95% or more of legitimate frames delivered by Gate 1 across the benign and attack replays',
+      'Over 99.9% of legitimate frames delivered by Gate 1 in each of the four full replays',
       'Largest observed two-gate cost: 2,557 cycles (14.2 µs), 7.1% of the 200 µs design budget',
       'Reported the limit openly: these gates cannot reliably stop a spoofer that matches a legitimate ID and cadence',
       'Paper accepted at IEEE ICTBIG 2026 (Indore, December 2026)',
     ],
     metrics: [
       { label: 'Attack block (Gate 1)', value: '97.6–100%' },
-      { label: 'Legit delivered', value: '99.95%+' },
+      { label: 'Legit delivered', value: 'Over 99.9%' },
       { label: 'Worst gate cost', value: '14.2µs' },
     ],
     links: { github: 'https://github.com/Reality373/CAN_Firewall' },
