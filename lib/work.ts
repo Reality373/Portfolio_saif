@@ -42,6 +42,11 @@ const SIZE = {
   boxSept: [1167, 1400],
   surakshaDash: [1156, 684],
   surakshaAlerts: [1156, 394],
+  surakshaHome: [760, 1647],
+  surakshaDevices: [760, 1647],
+  surakshaDevice: [760, 1647],
+  surakshaMap: [760, 1647],
+  surakshaPhoneAlerts: [760, 1647],
   secureReport: [1100, 687],
   secureNot: [995, 380],
   wifiCover: [1400, 875],
@@ -366,24 +371,36 @@ export const PROJECTS: Project[] = [
     slug: 'suraksha360',
     name: 'Suraksha360',
     plainName: 'Suraksha360',
-    line: 'A team dashboard that lists Windows computers, their risk scores and their alerts.',
-    note: 'Some entries are samples.',
-    cover: pic('surakshaDash', 'Security dashboard with an average risk score, counts of computers and open alerts', 'The team’s dashboard, May 2026, with some sample entries.'),
+    line: 'A dashboard for keeping a group of Windows computers safe, with the phone app I built for it.',
+    note: 'A demo with invented computers.',
+    cover: pic('surakshaDevices', 'Phone app listing computers, each with its city, its state and a risk score bar', 'The list of computers. Demo with invented computers.'),
+    beside: [
+      pic('surakshaHome', 'Phone app dashboard with an average risk score, counts of computers and recent alerts', 'The dashboard. Demo with invented computers.'),
+      pic('surakshaPhoneAlerts', 'Alert list with one critical, two high and one medium alert, each with a button to close or reopen it', 'The alerts. The attack counted here is a simulated one.'),
+    ],
     facts: [
       { label: 'Role', value: 'Phone app and Windows check script' },
       { label: 'Team', value: 'Team of three' },
       { label: 'When', value: '19 to 22 February 2026' },
       { label: 'Built with', value: 'React Native, Expo, PowerShell, React, Supabase' },
     ],
-    problem: 'Suraksha360 is a dashboard for watching over a group of Windows computers: how risky each one is and what needs fixing. Our team of three built it in four days. The dashboard pictured has some sample entries.',
+    problem: 'Suraksha360 is a dashboard for watching over a group of Windows computers: how risky each one is and what needs fixing. Our team of three built it in four days. The phone pictures are a demo with invented computers.',
     steps: [
       {
         title: 'Every computer in one place',
         text: 'The web dashboard, the team’s work, gives each computer a risk score from 0 to 100. A higher score means more to fix.',
+        pictures: [
+          pic('surakshaDash', 'Security dashboard with an average risk score, counts of computers and open alerts', 'The team’s dashboard, May 2026, with some sample entries.'),
+        ],
       },
       {
         title: 'Same view on your phone',
-        text: 'I built the phone app from nothing, with sign-in, the list of computers, a map and the alerts.',
+        text: 'I built the phone app from nothing, with sign-in, the list of computers, a map and the alerts. Each computer has its own page with a history.',
+        layout: 'pair scr',
+        pictures: [
+          pic('surakshaDevice', 'Page for one computer with its state, risk score, place and a timeline of changes', 'One computer. The app run in a browser, with invented data.'),
+          pic('surakshaMap', 'Map of western and southern India with a coloured marker for each computer', 'Every computer on a map, invented places. Map © OpenStreetMap contributors.'),
+        ],
       },
       {
         title: 'A script that checks Windows',

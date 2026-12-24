@@ -76,7 +76,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
               {s.clip && <Clip {...s.clip} />}
               {s.demo && <Demo id={s.demo} />}
               {s.pictures && (
-                <div className={layout}>
+                <div className={layout.endsWith('scr') && isDark(project.id) ? `${layout} light` : layout}>
                   {s.pictures.map((p) => (
                     <figure key={p.src} className={shape(p)}>
                       <Image src={p.src} width={p.width} height={p.height} alt={p.alt} sizes={sizes(layout, p)} />
