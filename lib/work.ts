@@ -52,7 +52,7 @@ const SIZE = {
   pactNow: [760, 1650],
   pactLibrary: [760, 1650],
   pactInstall: [760, 1650],
-  pactCapture: [760, 1650],
+  pactCapture: [760, 780],
   pactDeadline: [760, 1650],
   lockedAurora: [760, 1689],
   lockedPaper: [760, 1689],
