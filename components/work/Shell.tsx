@@ -35,6 +35,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const range = useRef<HTMLInputElement>(null);
   const handle = useRef<StageHandle | null>(null);
   const seen = useRef(pathname);
+  const homeAt = useRef<number | null>(null); // where the home page was left
   const intent = useRef<{ cut?: boolean; morph?: WorkId } | null>(null);
   const settle = useRef<(() => void) | null>(null);
   const buttons = useRef<'drive' | 'stop' | null>(null);
@@ -45,13 +46,13 @@ export default function Shell({ children }: { children: ReactNode }) {
     const hero = w?.querySelector<HTMLElement>('.hero');
     if (!handle.current) return;
     // Free space for each model, from the top of its screen: the stage fits it in on small phones.
-    const free: Record<string, [number, number]> = {};
+    const free: Record<string, number[]> = {};
     const space = (key: string, box: Element | null, under: string, above?: string) => {
       const low = box?.querySelector(under);
       if (!box || !low) return;
       const top = box.getBoundingClientRect().top;
       const high = above && box.querySelector(above);
-      free[key] = [high ? high.getBoundingClientRect().bottom - top + 8 : 60, low.getBoundingClientRect().top - top - 6];
+      free[key] = [high ? high.getBoundingClientRect().bottom - top + 8 : 60, low.getBoundingClientRect().top - top - 6, low.getBoundingClientRect().left];
     };
     space('hero', hero ?? null, '.hi');
     w?.querySelectorAll<HTMLElement>('[data-room]').forEach((el) => space(el.dataset.room!, el.firstElementChild, 'h2'));
@@ -72,7 +73,10 @@ export default function Shell({ children }: { children: ReactNode }) {
     handle.current.scroll(y);
     // On narrow screens the introduction would slide over the car, so it fades first (portfolio.css).
     const intro = wrap.current.querySelector<HTMLElement>('.hi');
-    const gone = Math.min(1, Math.max(0, y / window.innerHeight - .04) / .12);
+    // Where the hero is taller than the window, the introduction must scroll into view first.
+    const past = (y - Math.max(0, stage.current.offsetHeight - window.innerHeight)) / window.innerHeight;
+    const gone = Math.min(1, Math.max(0, past - .04) / .12);
+    if (seen.current === '/') homeAt.current = window.scrollY;
     intro?.style.setProperty('--gone', gone.toFixed(2));
     intro?.classList.toggle('gone', gone === 1);
   }, []);
@@ -206,6 +210,10 @@ export default function Shell({ children }: { children: ReactNode }) {
       if (target) {
         target.scrollIntoView({ block: 'start', behavior: 'instant' });
         target.querySelector('a')?.focus({ preventScroll: true });
+      } else if (!clicked && homeAt.current !== null) {
+        window.scrollTo(0, homeAt.current);
+        const at = link?.getBoundingClientRect();
+        if (at && at.bottom > 0 && at.top < window.innerHeight) link?.focus({ preventScroll: true });
       } else if (link) {
         const room = link.closest('[data-room]');
         (room ?? link).scrollIntoView({ block: room ? 'start' : 'center', behavior: 'instant' });
