@@ -2,7 +2,8 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare }
+export type DemoId = 'budget';
+export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
   stat?: { value: string; caption: string }; cover?: Picture; still?: string;
@@ -179,6 +180,11 @@ export const PROJECTS: Project[] = [
     ],
     problem: 'A passive optical network carries light over fibre and splits it between many endpoints. Every split, joint and length of cable weakens the signal. Engineers need to know whether enough light will reach the far end.',
     steps: [
+      {
+        title: 'Will the light arrive?',
+        text: 'Every split and every kilometre takes some light away. Sharing it between twice as many homes costs about as much as 8\u00a0km of extra cable. Change either one and see what is left.',
+        demo: 'budget',
+      },
       {
         title: 'Following the signal',
         text: 'The app follows the light through splitters, joints and cable to each endpoint. My first method could crash on very deep networks, so I rewrote it to work through the network step by step.',

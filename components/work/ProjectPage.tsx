@@ -3,6 +3,7 @@ import type { RefObject } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Compare from '@/components/work/Compare';
+import Demo from '@/components/work/Demo';
 import type { Follow } from '@/components/work/Shell';
 import { PROJECTS, isStaged, projectHref } from '@/lib/work';
 import type { Picture, Project, Step } from '@/lib/work';
@@ -18,7 +19,7 @@ export const ProjectLead = memo(function ProjectLead({ project, apart, range }: 
       </div>
       <div className="apart">
         <label htmlFor="apart">Take it apart <i>or drag to turn it</i></label>
-        <input id="apart" type="range" min="0" max="100" step="1" defaultValue={0} ref={range} onChange={(e) => apart(Number(e.target.value) / 100)} />
+        <input id="apart" className="slide" type="range" min="0" max="100" step="1" defaultValue={0} ref={range} onChange={(e) => apart(Number(e.target.value) / 100)} />
       </div>
     </section>
   );
@@ -61,9 +62,10 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         {project.steps.map((s) => {
           const layout = s.layout ?? 'one';
           return (
-            <div key={s.title} className={s.pictures || s.compare ? 'stp' : 'stp wide'}>
+            <div key={s.title} className={s.pictures || s.compare || s.demo ? 'stp' : 'stp wide'}>
               <div className="say"><h2 className="big">{s.title}</h2><p>{s.text}</p></div>
               {s.compare && <Compare {...s.compare} />}
+              {s.demo && <Demo id={s.demo} />}
               {s.pictures && (
                 <div className={layout}>
                   {s.pictures.map((p) => (
