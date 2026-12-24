@@ -56,6 +56,12 @@ export default function Find() {
   return (
     <figure>
       <div className={styles.panel}>
+        <p className={styles.ask}>Pick a search:</p>
+        <div className={styles.picks} role="group" aria-label="Choose what to search for">
+          {SEARCHES.map((s, i) => (
+            <button key={s.phrase} type="button" className={styles.pick} aria-pressed={i === at} onClick={() => setAt(i)}>{s.phrase}</button>
+          ))}
+        </div>
         <div className={styles.box}>
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
             <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" strokeWidth="3" />
@@ -63,17 +69,12 @@ export default function Find() {
           </svg>
           <span className="big">{phrase}</span>
         </div>
-        <div className={styles.picks} role="group" aria-label="Choose what to search for">
-          {SEARCHES.map((s, i) => (
-            <button key={s.phrase} type="button" className={styles.pick} aria-pressed={i === at} onClick={() => setAt(i)}>{s.phrase}</button>
-          ))}
-        </div>
         <p className={styles.result} aria-live="polite">
           <b>Best match: {scores[best].toFixed(3)}</b>, next {scores[next].toFixed(3)}.{' '}
           <span className={styles.heard}>Best picture: {ALT[PICTURES[best]]}. </span>
           {phrase === MISS
             ? 'Not what I meant either: that is a simulated car with no people.'
-            : 'Higher is closer, and here even a good match is only about 0.2.'}
+            : 'Higher is closer. About 0.2 is a good match here.'}
         </p>
         <div className={styles.fit}>
           <div className={styles.board}>

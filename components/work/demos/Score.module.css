@@ -42,11 +42,13 @@
 
 @container (max-width: 599px) {
   .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .number { font-size: 150px; }
-  .number small { font-size: 26px; }
-  .result { min-height: 116px; margin-top: 8px; }
-  .result strong { font-size: 44px; }
-  .result p { font-size: 17px; }
+  /* short, so the score and all eight switches fit on one phone screen */
+  .number { font-size: 104px; }
+  .number small { font-size: 22px; }
+  .result { min-height: 86px; margin-top: 8px; }
+  .result strong { font-size: 36px; }
+  .cols .result p { margin-top: 2px; font-size: 16px; }
+  .cols .report { min-height: 45px; margin-top: 4px; }
   .list label { min-height: 48px; font-size: 16px; }
 }
 @media (max-width: 760px) {
