@@ -8,7 +8,7 @@ import { HomeRest, HomeRooms } from '@/components/work/Home';
 import { ProjectBody, ProjectLead } from '@/components/work/ProjectPage';
 import { SITE } from '@/lib/constants';
 import type { StageHandle } from '@/lib/stage/stage';
-import { PROJECTS, ROOM, TEXTURES, isStaged, projectFromPath } from '@/lib/work';
+import { PROJECTS, ROOM, TEXTURES, isDark, isStaged, projectFromPath } from '@/lib/work';
 import type { StagedId, WorkId } from '@/lib/work';
 
 export type Follow = (e: MouseEvent<HTMLAnchorElement>, cut?: boolean) => void;
@@ -257,7 +257,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       </div>
 
       {home && <HomeRest follow={follow} />}
-      {project && !staged && <Header home={false} follow={follow} className="top" />}
+      {project && !staged && <Header home={false} follow={follow} className={isDark(project.id) ? 'top light' : 'top'} />}
       {project && <ProjectBody key={project.id} project={project} follow={follow} />}
       {children}
     </main>

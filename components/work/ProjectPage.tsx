@@ -1,18 +1,18 @@
 import { memo } from 'react';
-import type { RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Compare from '@/components/work/Compare';
 import Demo from '@/components/work/Demo';
 import type { Follow } from '@/components/work/Shell';
-import { PROJECTS, isStaged, projectHref } from '@/lib/work';
+import { PROJECTS, isDark, isStaged, projectHref } from '@/lib/work';
 import type { Picture, Project, Step } from '@/lib/work';
 
 interface LeadProps { project: Project; apart: (amount: number) => void; range: RefObject<HTMLInputElement> }
 
 export const ProjectLead = memo(function ProjectLead({ project, apart, range }: LeadProps) {
   return (
-    <section className={project.id === 'can' ? 'lead light' : 'lead'}>
+    <section className={isDark(project.id) ? 'lead light' : 'lead'}>
       <div className="inA">
         <h1 className="big" tabIndex={-1}>{project.name}</h1>
         <p className="line">{project.line}</p>
@@ -42,7 +42,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
   return (
     <article>
       {!isStaged(project.id) && (
-        <section className={cover ? 'flatlead' : 'flatlead solo'} style={{ background: 'var(--room)' }}>
+        <section className={`flatlead${cover ? '' : ' solo'}${isDark(project.id) ? ' light' : ''}`} style={{ background: 'var(--room)', '--len': Math.max(...project.name.split(/[ -]/).map((w) => w.length)) } as CSSProperties}>
           <div>
             <h1 className="big" tabIndex={-1}>{project.name}</h1>
             <p className="line">{project.line}</p>
@@ -81,7 +81,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         })}
       </section>
       {results.length > 0 && (
-        <section className={project.id === 'can' ? 'nums light' : 'nums'}>
+        <section className={isDark(project.id) ? 'nums light' : 'nums'}>
           <h2>Results</h2>
           {results.map((r) => <div key={r.value}><b className="big">{r.value}</b><p>{r.text}</p></div>)}
         </section>
@@ -96,7 +96,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         </section>
       )}
       <Link
-        className={next.id === 'can' ? 'nextp light' : 'nextp'}
+        className={isDark(next.id) ? 'nextp light' : 'nextp'}
         href={projectHref(next)}
         scroll={false}
         onClick={(e) => follow(e, true)}

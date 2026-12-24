@@ -1,5 +1,5 @@
 export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
-export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas';
+export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas' | 'suraksha360' | 'securescan' | 'wifi-tester' | 'nyayasetu' | 'speed-demon';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
 export type DemoId = 'gate' | 'budget' | 'find';
@@ -39,6 +39,15 @@ const SIZE = {
   dumA: [1400, 866],
   boxJuly: [1167, 1400],
   boxSept: [1167, 1400],
+  surakshaDash: [1156, 684],
+  surakshaAlerts: [1156, 394],
+  secureReport: [1100, 687],
+  secureNot: [995, 380],
+  wifiCover: [1400, 875],
+  wifiBoard: [1371, 1400],
+  nyayaHome: [1000, 625],
+  nyayaSubmit: [782, 676],
+  nyayaLedger: [1270, 370],
 } as const;
 
 function pic(key: keyof typeof SIZE, alt: string, caption = ''): Picture {
@@ -274,6 +283,198 @@ export const PROJECTS: Project[] = [
     links: [],
   },
   {
+    id: 'niwas',
+    slug: 'niwas',
+    name: 'Niwas',
+    plainName: 'Niwas',
+    line: 'Apps for running a gated housing society.',
+    facts: [
+      { label: 'Role', value: 'Mobile app developer' },
+      { label: 'Team', value: 'Built by a team of four' },
+      { label: 'When', value: 'April 2026' },
+      { label: 'Built with', value: 'React Native, Expo' },
+    ],
+    problem: 'Niwas is a set of apps for running a gated housing society, with one each for residents, management, security guards and staff.',
+    steps: [
+      {
+        title: 'Asking by voice',
+        text: 'I worked on the voice assistant in the residents’ app. You say what you need, and it opens the right screen.',
+        pictures: [
+          pic('niwasVoice', 'Residents’ home screen with the microphone on and the words “My kitchen tap is leaking”', 'The app hears a request. Demo with made-up data.'),
+          pic('niwasForm', 'New complaint form with a category, title, details and photos', 'It opens the complaint form. The AI’s reply was scripted for this demo.'),
+        ],
+        layout: 'pair scr',
+      },
+      {
+        title: 'Approving new families',
+        text: 'I built the approval screen for new families. A family registers its flat, and management accepts or rejects the request in their app.',
+        pictures: [
+          pic('niwasFamilies', 'Management screen listing three families, each with Reject and Approve buttons', 'Families waiting for approval. Demo with made-up people.'),
+        ],
+        layout: 'one scr',
+      },
+      {
+        title: 'Grouping similar complaints',
+        text: 'I added a management screen that uses AI to group similar complaints, so repeats show up as one problem.',
+        pictures: [
+          pic('niwasGroups', 'Management screen showing three lift complaints grouped as one lift fault', 'Three reports of one lift fault, shown as one. Demo data, grouped by hand and not by the AI.'),
+        ],
+        layout: 'one scr',
+      },
+    ],
+    results: [],
+    links: [],
+  },
+  {
+    id: 'suraksha360',
+    slug: 'suraksha360',
+    name: 'Suraksha360',
+    plainName: 'Suraksha360',
+    line: 'A team dashboard that lists Windows computers, their risk scores and their alerts.',
+    cover: pic('surakshaDash', 'Security dashboard with an average risk score, counts of computers and open alerts', 'The team’s dashboard, May 2026, with some sample entries.'),
+    facts: [
+      { label: 'Role', value: 'Phone app and Windows check script' },
+      { label: 'Team', value: 'Team of three' },
+      { label: 'When', value: '19 to 22 February 2026' },
+      { label: 'Built with', value: 'React Native, Expo, PowerShell, React, Supabase' },
+    ],
+    problem: 'Suraksha360 is a dashboard for watching over a group of Windows computers: how risky each one is and what needs fixing. Our team of three built it in four days. The dashboard pictured has some sample entries.',
+    steps: [
+      {
+        title: 'Every computer in one place',
+        text: 'The web dashboard, the team’s work, gives each computer a risk score from 0 to 100. A higher score means more to fix.',
+      },
+      {
+        title: 'Same view on your phone',
+        text: 'I built the phone app from nothing, with sign-in, the list of computers, a map and the alerts.',
+      },
+      {
+        title: 'A script that checks Windows',
+        text: 'I wrote a script, a list of commands, that checks a computer’s safety settings and software. It sends the result to the dashboard, and the same check powers our SecureScan USB stick.',
+        pictures: [
+          pic('surakshaAlerts', 'Alert list with totals and one critical alert about a Windows safety setting switched off', 'The dashboard’s alert list, showing one finding. The totals include sample alerts.'),
+        ],
+      },
+      {
+        title: 'Sample alerts for practice',
+        text: 'The team’s “Attack Simulator” page makes sample alerts, to show how the dashboard reacts. Nothing is attacked, and nothing is detected.',
+      },
+    ],
+    results: [],
+    links: [],
+  },
+  {
+    id: 'speed-demon',
+    slug: 'speed-demon',
+    name: 'Speed Demon',
+    plainName: 'Speed Demon',
+    line: 'A solo contest entry: four slow programs rewritten to run far faster.',
+    facts: [
+      { label: 'Role', value: 'Solo entry' },
+      { label: 'When', value: '28 October to 2 November 2026' },
+      { label: 'Built with', value: 'Rust and its standard library, Linux, Docker, Python test scripts' },
+      { label: 'AI tools', value: 'Helped write the code: 50 of the 89 saved changes are co-written' },
+    ],
+    problem: 'Speed Demon 2026 was a contest to rewrite four slow programs so they give exactly the same answers, faster, with less memory and in less code. I entered alone, as team Roschefein.',
+    steps: [
+      {
+        title: 'Same answer, much faster',
+        text: 'Each program had to print exactly what a slow version in Python printed, to the last character. I wrote all four in Rust, a fast programming language. The times here are best runs on the judges’ server, from the public board, not final results.',
+      },
+      {
+        title: 'Reading the log once',
+        text: 'The first program counts requests in a server log, a website’s diary of visits. Reading that file once instead of twice took it from 70 to 26\u00a0ms, or thousandths of a second. Some later versions were slower.',
+      },
+      {
+        title: 'Short lists for rare words',
+        text: 'For search, a common word is stored as one tick for every document, showing whether the word is there. A rare word is stored as a short list instead.',
+      },
+      {
+        title: 'The judge decides',
+        text: 'A setting that tunes a program using a practice run made my search program faster on my laptop, twice. On the judges’ server it took 0.325 seconds instead of 0.303, so I took it out.',
+      },
+    ],
+    results: [
+      { value: '26\u00a0ms', text: 'Best run on the judges’ server, reading the log. Python took 32 seconds.' },
+      { value: '0.30\u00a0s', text: 'Searching the text. Python took 56 seconds.' },
+      { value: '42\u00a0ms', text: 'Matching the rows of a messy spreadsheet. Python took 14 seconds.' },
+      { value: '0.21\u00a0s', text: 'Finding 2,000 shortest routes on a map. Python took 73 seconds.' },
+    ],
+    learned: 'Measure on the machine that will judge you, not only on your own.',
+    links: [],
+  },
+  {
+    id: 'securescan',
+    slug: 'securescan',
+    name: 'SecureScan',
+    plainName: 'SecureScan',
+    line: 'A USB stick that checks a Windows computer’s safety and scores its risk out of 100.',
+    cover: pic('secureReport', 'Audit report showing a risk score of 23 out of 100 and three issues found', 'A real report, with the computer and network names covered.'),
+    facts: [
+      { label: 'Role', value: 'Wrote the Windows check script' },
+      { label: 'Team', value: 'Team project' },
+      { label: 'When', value: 'February 2026' },
+      { label: 'Built with', value: 'PowerShell, WiFiDuck by Spacehuhn (MIT licence)' },
+    ],
+    problem: 'SecureScan is a USB stick that runs a safety check on a Windows computer and writes a report. It is for computers you own or look after.',
+    steps: [
+      {
+        title: 'Built on WiFiDuck',
+        text: 'The stick uses WiFiDuck, an open design by Spacehuhn. It acts as a keyboard and types the command that starts our check. Our part is the check, not WiFiDuck itself.',
+      },
+      {
+        title: 'What it checks',
+        text: 'I wrote the script, a list of commands, that looks at antivirus, the firewall, waiting restarts and installed programs. It compares programs with a fixed list of 16, to spot known-outdated versions.',
+      },
+      {
+        title: 'One score, one report',
+        text: 'Findings add up to a risk score from 0 to 100, where higher is worse. The results also go online to Suraksha360, our team’s dashboard.',
+      },
+      {
+        title: 'Saying what it skips',
+        text: 'The report ends by listing what it did not look at, such as passwords saved in the browser and browsing history.',
+        pictures: [
+          pic('secureNot', 'Report section listing areas that were not scanned, including passwords saved in the browser and browsing history', 'The end of a real report.'),
+        ],
+      },
+    ],
+    results: [],
+    links: [
+      { text: 'WiFiDuck by Spacehuhn', href: 'https://github.com/SpacehuhnTech/WiFiDuck' },
+    ],
+  },
+  {
+    id: 'nyayasetu',
+    slug: 'nyayasetu',
+    name: 'NyayaSetu',
+    plainName: 'NyayaSetu',
+    line: 'A website for reporting wrongdoing, designed so reports cannot be quietly changed or removed.',
+    cover: pic('nyayaHome', 'NyayaSetu home page reading “Secure Reporting. Immutable Accountability.”'),
+    facts: [
+      { label: 'Role', value: 'Team project' },
+      { label: 'Screens from', value: 'May 2026' },
+    ],
+    problem: 'NyayaSetu is a website where someone can report wrongdoing. The design uses a blockchain, a shared record kept by many computers, so that nobody can quietly change or remove a report.',
+    steps: [
+      {
+        title: 'Locked before it leaves',
+        text: 'You write a report and attach evidence. The screen says it is encrypted, scrambled so only a key can open it, before it leaves your computer, using a method called AES-256-GCM.',
+        pictures: [
+          pic('nyayaSubmit', 'Report form with a case title, a description box, an agency choice and a file upload', 'The report form. The sender’s address is covered.'),
+        ],
+      },
+      {
+        title: 'A public list of cases',
+        text: 'A public page lists the cases and their state, such as resolved or still open.',
+        pictures: [
+          pic('nyayaLedger', 'Public archive page with a search box and filters showing three resolved records', 'The public list, with three records.'),
+        ],
+      },
+    ],
+    results: [],
+    links: [],
+  },
+  {
     id: 'cottonx',
     slug: 'cottonx',
     name: 'CottonX',
@@ -353,47 +554,31 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'niwas',
-    slug: 'niwas',
-    name: 'Niwas',
-    plainName: 'Niwas',
-    line: 'Apps for running a gated housing society.',
+    id: 'wifi-tester',
+    slug: 'wifi-tester',
+    name: 'Wi-Fi tester',
+    plainName: 'Wi-Fi tester',
+    line: 'A small touchscreen board for testing how your own Wi-Fi copes with bad traffic.',
+    cover: pic('wifiCover', 'Small touchscreen with a menu of Wi-Fi tests beside a circuit board with a red light'),
     facts: [
-      { label: 'Role', value: 'Mobile app developer' },
-      { label: 'Team', value: 'Built by a team of four' },
-      { label: 'When', value: 'April 2026' },
-      { label: 'Built with', value: 'React Native, Expo' },
+      { label: 'Role', value: 'Team project' },
+      { label: 'Software', value: 'ESP32 Marauder, by justcallmekoko' },
+      { label: 'Hardware', value: 'ESP32 board and a small touchscreen' },
     ],
-    problem: 'Niwas is a set of apps for running a gated housing society, with one each for residents, management, security guards and staff.',
+    problem: 'The software is not ours: it is ESP32 Marauder, an open project by justcallmekoko. Our team wired an ESP32, a small chip with Wi-Fi built in, to a touchscreen.',
     steps: [
       {
-        title: 'Asking by voice',
-        text: 'I worked on the voice assistant in the residents’ app. You say what you need, and it opens the right screen.',
+        title: 'Testing a network you own',
+        text: 'The board sends fake or broken Wi-Fi traffic, to see how a network copes. Use it only on a network you own or have permission to test.',
         pictures: [
-          pic('niwasVoice', 'Residents’ home screen with the microphone on and the words “My kitchen tap is leaking”', 'The app hears a request. Demo with made-up data.'),
-          pic('niwasForm', 'New complaint form with a category, title, details and photos', 'It opens the complaint form. The AI’s reply was scripted for this demo.'),
+          pic('wifiBoard', 'Circuit board and touchscreen on a perforated board, with a USB cable plugged in', 'The board our team wired, running ESP32 Marauder’s menu.'),
         ],
-        layout: 'pair scr',
-      },
-      {
-        title: 'Approving new families',
-        text: 'I built the approval screen for new families. A family registers its flat, and management accepts or rejects the request in their app.',
-        pictures: [
-          pic('niwasFamilies', 'Management screen listing three families, each with Reject and Approve buttons', 'Families waiting for approval. Demo with made-up people.'),
-        ],
-        layout: 'one scr',
-      },
-      {
-        title: 'Grouping similar complaints',
-        text: 'I added a management screen that uses AI to group similar complaints, so repeats show up as one problem.',
-        pictures: [
-          pic('niwasGroups', 'Management screen showing three lift complaints grouped as one lift fault', 'Three reports of one lift fault, shown as one. Demo data, grouped by hand and not by the AI.'),
-        ],
-        layout: 'one scr',
       },
     ],
     results: [],
-    links: [],
+    links: [
+      { text: 'ESP32 Marauder', href: 'https://github.com/justcallmekoko/ESP32Marauder' },
+    ],
   },
 ];
 
@@ -402,10 +587,20 @@ export const ROOM: Record<WorkId, string> = {
   can: 'var(--violet)',
   fiber: 'var(--sky)',
   cyo: 'var(--orange)',
-  cottonx: 'var(--sky)',
+  cottonx: 'var(--yellow)',
   dum: 'var(--orange)',
   niwas: 'var(--lilac)',
+  suraksha360: 'var(--ink)',
+  'speed-demon': 'var(--yellow)',
+  securescan: 'var(--sky)',
+  nyayasetu: 'var(--lilac)',
+  'wifi-tester': 'var(--violet)',
 };
+
+// Rooms that need light text.
+export function isDark(id: WorkId): boolean {
+  return ROOM[id] === 'var(--violet)' || ROOM[id] === 'var(--ink)';
+}
 
 export const STAGED: StagedId[] = ['car', 'can', 'fiber', 'cyo'];
 
