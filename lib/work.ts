@@ -2,7 +2,7 @@ export type StagedId = 'car' | 'can' | 'fiber' | 'cyo';
 export type WorkId = StagedId | 'cottonx' | 'dum' | 'niwas';
 export interface Picture { src: string; width: number; height: number; alt: string; caption: string }
 export interface Compare { before: Picture; after: Picture; label: string }
-export type DemoId = 'budget';
+export type DemoId = 'gate' | 'budget';
 export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; plainName: string; line: string;
@@ -139,7 +139,8 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'A rule check first',
-        text: 'Fixed rules say which message types are allowed, their direction, length and how often they may arrive. At one stage almost all traffic in one direction was dropped, because both sides shared one timer. We gave each side its own.',
+        text: 'Fixed rules say which message types are allowed, how long each must be and how often it may arrive. At one stage almost all traffic in one direction was dropped, because both sides shared one timer. We gave each side its own.',
+        demo: 'gate',
       },
       {
         title: 'A second check, off',
