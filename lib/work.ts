@@ -30,6 +30,10 @@ const SIZE = {
   cotton: [1400, 780],
   cottonMap: [840, 1400],
   cottonChat: [318, 530],
+  niwasVoice: [780, 1612],
+  niwasForm: [780, 1612],
+  niwasFamilies: [780, 1540],
+  niwasGroups: [780, 1740],
   dumStove: [1200, 750],
   dumFry: [1200, 750],
   dumA: [1400, 866],
@@ -359,14 +363,27 @@ export const PROJECTS: Project[] = [
       {
         title: 'Asking by voice',
         text: 'I worked on the voice assistant in the residents’ app. You say what you need, and it opens the right screen.',
+        pictures: [
+          pic('niwasVoice', 'Residents’ home screen with the microphone on and the words “My kitchen tap is leaking”', 'The app hears a request. Demo with made-up data.'),
+          pic('niwasForm', 'New complaint form with a category, title, details and photos', 'It opens the complaint form. The AI’s reply was scripted for this demo.'),
+        ],
+        layout: 'pair scr',
       },
       {
         title: 'Approving new families',
         text: 'I built the approval screen for new families. A family registers its flat, and management accepts or rejects the request in their app.',
+        pictures: [
+          pic('niwasFamilies', 'Management screen listing three families, each with Reject and Approve buttons', 'Families waiting for approval. Demo with made-up people.'),
+        ],
+        layout: 'one scr',
       },
       {
         title: 'Grouping similar complaints',
         text: 'I added a management screen that uses AI to group similar complaints, so repeats show up as one problem.',
+        pictures: [
+          pic('niwasGroups', 'Management screen showing three lift complaints grouped as one lift fault', 'Three reports of one lift fault, shown as one. Demo data, grouped by hand and not by the AI.'),
+        ],
+        layout: 'one scr',
       },
     ],
     results: [],
