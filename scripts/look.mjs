@@ -33,6 +33,8 @@ export async function open({ width = 1440, height = 900, dpr = 1, touch = false,
   const send = (method, params = {}) => new Promise((resolve, reject) => {
     id += 1;
     waiting.set(id, { resolve, reject });
+    // Chrome sometimes never answers a full-page picture of a page with video
+    setTimeout(() => reject(new Error(`${method} took over 40 s`)), 40000).unref();
     socket.send(JSON.stringify({ id, method, params }));
   });
   socket.onmessage = ({ data }) => {
