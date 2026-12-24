@@ -7,6 +7,7 @@ import Compare from '@/components/work/Compare';
 import Demo from '@/components/work/Demo';
 import Name from '@/components/work/Name';
 import type { Follow } from '@/components/work/Shell';
+import { SITE } from '@/lib/constants';
 import { PROJECTS, isDark, isStaged, projectHref } from '@/lib/work';
 import type { Picture, Project, Step } from '@/lib/work';
 
@@ -114,6 +115,12 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         <span>Next project</span>
         <b className="big"><Name>{next.name}</Name></b>
       </Link>
+      <footer className={isDark(next.id) ? 'end light' : 'end'}>
+        <a className="lnk" href={`mailto:${SITE.email}`}>Email Saif</a>
+        <a className="lnk" href={SITE.resumePath} target="_blank" rel="noopener">Résumé</a>
+        <a className="lnk" href={SITE.github}>GitHub</a>
+        <a className="lnk" href={SITE.linkedin}>LinkedIn</a>
+      </footer>
     </article>
   );
 });
