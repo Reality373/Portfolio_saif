@@ -498,9 +498,9 @@ export const PROJECTS: Project[] = [
     name: 'PACT',
     line: 'Share a short video to this Android app and it files it as something to do.',
     note: 'Shown with sample data.',
-    cover: pic('pactNow', 'PACT’s main screen: 15 things to do, with a hackathon deadline three hours away at the top'),
+    cover: pic('pactLibrary', 'Library screen with saved things sorted into coloured groups'),
     beside: [
-      pic('pactLibrary', 'Library screen with saved things sorted into coloured groups'),
+      pic('pactNow', 'PACT’s main screen: 15 things to do, with a hackathon deadline three hours away at the top'),
       pic('pactInstall', 'Detail screen for a saved tool, with the steps to install it'),
     ],
     facts: [

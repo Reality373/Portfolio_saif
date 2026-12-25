@@ -17,8 +17,8 @@
 .stand :global(.pic){position:absolute;inset:16px 0 0;overflow:hidden;border-radius:6px 0 0}
 .stand :global(.pic).phone{inset:16px 20px 0;border-radius:12px 12px 0 0}
 .stand img{width:100%;height:100%;object-fit:cover;object-position:center top}
-/* the words are at the left of this photo */
-.shelf a[data-open='wifi-tester'] img{object-position:left top}
+/* what matters is at the left of these two */
+.shelf a:is([data-open='wifi-tester'],[data-open='securescan']) img{object-position:left top}
 
 @media (min-width:900px) and (hover:hover){
   .shelf{container-type:inline-size;--h:clamp(480px,72vh,760px)}
