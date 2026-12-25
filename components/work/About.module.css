@@ -27,6 +27,7 @@
 
 .about .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;padding:0 48px 112px;font-size:clamp(17px,1.2vw,18px);line-height:1.5}
 .facts dt{font-weight:700;margin-bottom:6px}
+.facts ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
 
 @media (max-width:1100px){
  .about .facts{grid-template-columns:repeat(3,minmax(0,1fr))}

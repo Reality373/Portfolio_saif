@@ -129,7 +129,18 @@ export default function About({ follow }: { follow: Follow }) {
       <dl className={s.facts}>
         <div><dt>Degree</dt><dd>Computer Science and Engineering, with a cybersecurity specialisation, at G. H. Raisoni College of Engineering and Management, Pune. 2023 to 2027.</dd></div>
         <div><dt>Race team</dt><dd>Head of {to('/projects/drive-by-wire-race-car', 'drive-by-wire')} at Team Abhyuday Racing since 2025. Technical head in 2025, vice captain in 2026.</dd></div>
-        <div><dt>Wins</dt><dd>Our team won Autonomous Emergency Braking, with full marks, and Manufacturing Excellence at aBAJA 2026, a national contest for student-built cars. We came in the top five overall. In 2025 we won Adaptive Cruise Control.</dd></div>
+        <div>
+          <dt>Wins</dt>
+          <dd>
+            With our team at aBAJA, a national contest for student-built cars:
+            <ul>
+              <li>First in Autonomous Emergency Braking, with full marks, 2026</li>
+              <li>Manufacturing Excellence award, 2026</li>
+              <li>Top five overall, 2026</li>
+              <li>First in Adaptive Cruise Control, 2025</li>
+            </ul>
+          </dd>
+        </div>
         <div><dt>Paper</dt><dd>I presented our paper on the {to('/projects/can-firewall', 'CAN firewall')} at the IEEE ICTBIG conference in 2026.</dd></div>
         <div><dt>App studio</dt><dd>I founded AuraByte Studios, which makes {to('/projects/fiberopticcalc', 'FiberOpticCalc')}.</dd></div>
       </dl>
