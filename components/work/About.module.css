@@ -11,12 +11,12 @@
 .idea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center;padding:112px 48px}
 .idea h3{font-size:min(11vw,19svh)}
 .line{display:block;text-wrap:balance}
-.line+.line{margin-top:.18em}
+.good{margin-top:.18em}
 .word{display:inline-block;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* --k runs from 0, rough, to 1, finished; without a script it is 1 */
-.word i{--bend:calc(1 - var(--k,1));display:inline-block;font-style:normal;color:color-mix(in srgb,var(--fg) calc(var(--k,1)*100%),var(--wire));transform:translateY(calc(var(--bend)*var(--drop))) rotate(calc(var(--bend)*var(--turn)))}
-.line+.line i{color:color-mix(in srgb,var(--fg) min(100%,var(--k,1)*160%),var(--bg));-webkit-text-stroke:calc(var(--bend)*.07em) var(--wire);paint-order:stroke fill;transform:translateY(calc(var(--bend)*var(--drop)*1.3)) rotate(calc(var(--bend)*var(--turn)*1.6))}
+.word i{display:inline-block;font-style:normal;color:var(--wire);transform:translateY(var(--drop)) rotate(var(--turn))}
+/* the first sentence stays rough; in the second --k runs from 0, bent wire, to 1, finished, and without a script it is 1 */
+.good i{--bend:calc(1 - var(--k,1));color:color-mix(in srgb,var(--fg) min(100%,var(--k,1)*160%),var(--bg));-webkit-text-stroke:calc(var(--bend)*.07em) var(--wire);paint-order:stroke fill;transform:translateY(calc(var(--bend)*var(--drop)*1.3)) rotate(calc(var(--bend)*var(--turn)*1.6))}
 .box{width:100%;max-width:74svh;justify-self:end}
 .about .box>p{margin-top:20px;max-width:26em;text-wrap:pretty}
 .box a{white-space:nowrap}

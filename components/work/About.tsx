@@ -15,20 +15,17 @@ let played = false; // the glide runs once, even after a visit to a project page
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-// value is the slider's: 100 is all July, 0 all September. The first sentence finishes early, the second starts late.
+// value is the slider's: 100 is all July, 0 all September. "Good" is good from the middle on, where the glide stops.
 function paint(root: Element, value: number) {
-  root.querySelectorAll('[data-line]').forEach((line, n) => {
-    const [from, to] = n ? [0.35, 1] : [0, 0.45];
-    const p = clamp((1 - value / 100 - from) / (to - from));
-    const letters = line.querySelectorAll('i');
-    letters.forEach((letter, i) => letter.style.setProperty('--k', String(clamp((p * (letters.length - 1 + SOFT) - i) / SOFT))));
-  });
+  const p = clamp((100 - value) / 50);
+  const letters = root.querySelectorAll<HTMLElement>(`.${s.good} i`);
+  letters.forEach((letter, i) => letter.style.setProperty('--k', String(clamp((p * (letters.length - 1 + SOFT) - i) / SOFT))));
 }
 
-function Line({ text }: { text: string }) {
+function Line({ text, good }: { text: string; good?: boolean }) {
   let n = 0;
   return (
-    <span className={s.line} data-line>
+    <span className={good ? `${s.line} ${s.good}` : s.line}>
       <span className={s.sr}>{text} </span>
       <span aria-hidden="true">
         {text.split(' ').map((word, w) => (
@@ -117,7 +114,7 @@ export default function About({ follow }: { follow: Follow }) {
       </div>
 
       <div className={s.idea} ref={idea}>
-        <h3 className="big"><Line text="I make it exist first." /><Line text="Then I make it good." /></h3>
+        <h3 className="big"><Line text="I make it exist first." /><Line text="Then I make it good." good /></h3>
         <div className={s.box}>
           <Compare {...BOX} />
           <p>The control box of our race car, six weeks apart. The first one only had to work. {to('/projects/drive-by-wire-race-car', 'See the car')}</p>
