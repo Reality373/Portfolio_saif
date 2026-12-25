@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     slug: 'drive-by-wire-race-car',
     name: 'Drive-by-wire race car',
     line: 'Steering, brakes and throttle run by computers, so the car can drive and stop itself.',
-    stat: { value: '6.2\u00a0m', caption: 'to stop by itself from 30\u00a0km/h' },
+    stat: { value: '6.2\u00a0m', caption: 'away from the obstacle when it stopped itself. The target was 6\u00a0m.' },
     still: '/work/stillCar.webp',
     facts: [
       { label: 'Role', value: 'Head of drive-by-wire. Technical head in 2025, vice captain in 2026' },
@@ -123,7 +123,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'How it stops itself',
-        text: 'The team’s radar software watches what is ahead and works out how long until the car would hit it. When that time gets too short, our brake controller applies the brakes.',
+        text: 'The team’s radar software watches what is ahead and works out how long until the car would hit it. When that time gets too short, our brake controller applies the brakes. In the competition, the car drives at an obstacle at 30\u00a0km/h, give or take 3, and has to stop itself 6\u00a0m away.',
         pictures: [
           pic('radar', 'Laptop at dusk showing a round radar plot with two tracked objects', 'Radar tracking on the car, with emergency braking armed.'),
           pic('startLine', 'The race car from behind, warning lights on, under the start arch', 'The 2026 car at the start line of the competition.'),
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     results: [
-      { value: '6.2\u00a0m', text: 'The car stopped by itself from 30\u00a0km/h.' },
+      { value: '6.2\u00a0m', text: 'The gap left to the obstacle when the car stopped itself. The target was 6\u00a0m.' },
       { value: '100/100', text: 'Full marks in the Autonomous Emergency Braking event.' },
       { value: '1st place', text: 'Our team came first in Autonomous Emergency Braking at aBAJA 2026, and won the Manufacturing Excellence award.' },
       { value: 'About half', text: 'How much I helped cut from the cost of the drive-by-wire hardware.' },

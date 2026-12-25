@@ -346,7 +346,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <canvas
             ref={canvas}
             role="img"
-            aria-label={home ? 'A 3D model of Saif’s race car driving past the word SAIF and stopping by itself in front of a cone' : `A 3D model for ${current.name}`}
+            aria-label={home ? 'A 3D model of Saif’s race car driving past the word SAIF and stopping by itself 6.2 metres from a cone' : `A 3D model for ${current.name}`}
             onPointerDown={down}
             onPointerMove={(e) => handle.current?.move(e.nativeEvent)}
             onPointerUp={up}
