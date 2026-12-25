@@ -51,37 +51,37 @@ export default function CoverExhibit() {
         <span className="folio-registration folio-registration-top">+</span>
         <span className="folio-registration folio-registration-bottom">+</span>
         <svg viewBox="0 0 520 360" fill="none">
-          <ellipse cx="242" cy="289" rx="164" ry="26" fill="#082778" opacity=".35" />
+          <ellipse cx="242" cy="289" rx="164" ry="26" fill="#04202e" opacity=".35" />
           <path d="M76 254L241 338L449 234 M76 254V243 M449 234V223" stroke="white" opacity=".35" />
           <text x="255" y="345" className="folio-svg-note">CONCEPTUAL LAYERS / NOT TO SCALE</text>
           {[2, 1, 0].map((layer) => (
             <g key={layer} transform={`translate(0 ${separated ? (layer - 1) * 66 : (layer - 1) * 13})`}>
-              <path d="M77 174L231 94L420 183L265 270Z" fill={layer === 0 ? '#edf2ff' : layer === 1 ? '#5379e3' : '#14368d'} stroke="#b7caff" strokeWidth="1.2" />
-              <path d="M77 174V184L265 280L420 193V183M265 270V280" stroke="#b7caff" strokeWidth="1.2" />
-              <path d="M109 174L232 113L384 184L264 249Z" stroke={layer === 0 ? '#224ebf' : '#b7caff'} opacity=".6" />
+              <path d="M77 174L231 94L420 183L265 270Z" fill={layer === 0 ? '#fffaf0' : layer === 1 ? '#4f9aa6' : '#123f55'} stroke="#f0d59a" strokeWidth="1.2" />
+              <path d="M77 174V184L265 280L420 193V183M265 270V280" stroke="#f0d59a" strokeWidth="1.2" />
+              <path d="M109 174L232 113L384 184L264 249Z" stroke={layer === 0 ? '#1c6275' : '#f0d59a'} opacity=".6" />
               {active === 0 ? (
-                <g stroke={layer === 0 ? '#224ebf' : '#b7caff'}>
-                  <path d="M177 170L230 143L304 179L251 208Z" fill={layer === 0 ? '#c0cff2' : '#224ebf'} />
+                <g stroke={layer === 0 ? '#1c6275' : '#f0d59a'}>
+                  <path d="M177 170L230 143L304 179L251 208Z" fill={layer === 0 ? '#f4e3b8' : '#1c6275'} />
                   {[0, 1, 2, 3].map((pin) => <path key={pin} d={`M${190 + pin * 17} ${163 - pin * 8}l-18 -9 M${264 + pin * 13} ${201 - pin * 7}l20 10`} />)}
                   <path d="M134 175L179 198L206 184 M284 151L321 169L351 155 M262 217L291 231" />
                 </g>
               ) : active === 1 ? (
-                <g stroke={layer === 0 ? '#224ebf' : '#b7caff'}>
+                <g stroke={layer === 0 ? '#1c6275' : '#f0d59a'}>
                   <path d="M145 182L231 139L314 179L261 208L334 219 M231 139L218 188L261 208" strokeWidth="2" />
-                  {[[145,182],[231,139],[314,179],[261,208],[334,219]].map(([x,y]) => <ellipse key={x} cx={x} cy={y} rx="9" ry="5" fill={layer === 0 ? '#224ebf' : '#b7caff'} />)}
+                  {[[145,182],[231,139],[314,179],[261,208],[334,219]].map(([x,y]) => <ellipse key={x} cx={x} cy={y} rx="9" ry="5" fill={layer === 0 ? '#1c6275' : '#f0d59a'} />)}
                 </g>
               ) : active === 2 ? (
-                <g stroke={layer === 0 ? '#224ebf' : '#b7caff'}>
+                <g stroke={layer === 0 ? '#1c6275' : '#f0d59a'}>
                   <path d="M157 186L229 150L338 202 M212 164L287 201 M196 196L268 160" strokeWidth="2" />
-                  {[0,1,2].map((ecu) => <path key={ecu} d={`M${157 + ecu * 53} ${183 + ecu * 9}l20 -10l29 14l-20 10Z`} fill={layer === 0 ? '#224ebf' : '#b7caff'} />)}
+                  {[0,1,2].map((ecu) => <path key={ecu} d={`M${157 + ecu * 53} ${183 + ecu * 9}l20 -10l29 14l-20 10Z`} fill={layer === 0 ? '#1c6275' : '#f0d59a'} />)}
                 </g>
               ) : (
-                <g stroke={layer === 0 ? '#224ebf' : '#b7caff'}>
-                  {[0,1,2].map((row) => [0,1,2,3].map((col) => <path key={`${row}-${col}`} d={`M${158 + col * 27 + row * 25} ${170 - col * 14 + row * 13}l17 -8l19 9l-17 8Z`} fill={(row + col) % 3 === 0 ? '#7194ee' : 'none'} />))}
+                <g stroke={layer === 0 ? '#1c6275' : '#f0d59a'}>
+                  {[0,1,2].map((row) => [0,1,2,3].map((col) => <path key={`${row}-${col}`} d={`M${158 + col * 27 + row * 25} ${170 - col * 14 + row * 13}l17 -8l19 9l-17 8Z`} fill={(row + col) % 3 === 0 ? '#c99a45' : 'none'} />))}
                 </g>
               )}
-              <circle cx="104" cy="173" r="3" fill={layer === 0 ? '#224ebf' : '#b7caff'} />
-              <circle cx="265" cy="251" r="3" fill={layer === 0 ? '#224ebf' : '#b7caff'} />
+              <circle cx="104" cy="173" r="3" fill={layer === 0 ? '#1c6275' : '#f0d59a'} />
+              <circle cx="265" cy="251" r="3" fill={layer === 0 ? '#1c6275' : '#f0d59a'} />
             </g>
           ))}
           <path d="M426 119H472 M426 185H472 M426 251H472" stroke="white" opacity=".6" />

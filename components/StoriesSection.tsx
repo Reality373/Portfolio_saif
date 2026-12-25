@@ -6,6 +6,7 @@ import { STORIES } from '@/lib/stories';
 import { Story } from '@/types';
 import StoryCard from './StoryCard';
 import StoryModal from './StoryModal';
+import ChapterBand from './scene/ChapterBand';
 import { fadeInUp, staggerContainer } from '@/lib/animations';
 import {
   FaBookOpen,
@@ -241,31 +242,15 @@ export default function StoriesSection() {
       : undefined;
 
   return (
-    <section id="stories" className="bg-ink-950 py-16 sm:py-24 px-4 sm:px-6 relative border-t border-ink-600">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mb-8 sm:mb-12"
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <p className="studio-kicker text-amber">04 / Field notes</p>
-
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-            <div>
-              <h2 className="studio-section-title mb-5">
-                The messy part.<br /><span className="studio-serif">The good lessons.</span>
-              </h2>
-              <p className="text-paper-muted font-mono text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Hardware that refused to cooperate. Optimizations that finally clicked. Notes on the experiments, wrong turns, and breakthroughs behind the finished work.
-              </p>
-            </div>
-
+    <section id="stories" className="bg-ink-950 relative">
+      <ChapterBand
+        art="archive"
+        chapter="Chapter IV · The Archive"
+        title={<>The messy part.<br /><span className="studio-serif">The good lessons.</span></>}
+        lede="Hardware that refused to cooperate. Optimizations that finally clicked. Notes on the experiments, wrong turns, and breakthroughs behind the finished work."
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="flex justify-end mb-6">
             {/* Quick stats badge */}
             <div className="flex items-center gap-3 sm:gap-4 border border-ink-600 bg-ink-900 px-3 sm:px-4 py-2 sm:py-2.5 rounded-sm shrink-0 self-start md:self-auto">
               <FaBookOpen className="text-trace text-sm" />
@@ -273,8 +258,7 @@ export default function StoriesSection() {
                 <span className="text-paper font-semibold">{STORIES.length}</span> Field Notes Published
               </div>
             </div>
-          </div>
-        </motion.div>
+        </div>
 
         {/* Domain Filter Tabs */}
         <motion.div

@@ -1,0 +1,111 @@
+.panel { background: var(--room); color: var(--paper); border-radius: 6px; padding: 44px; }
+.ends { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; line-height: 1.2; }
+
+.stage {
+  --w: 128px;
+  --h: 44px;
+  --gate: 84px;
+  --mid: 76px;
+  /* start, at the gate, far end, and the pile of stopped messages */
+  --x0: 0px; --y0: var(--mid);
+  --x1: calc(50% - var(--gate) / 2 - var(--w)); --y1: var(--mid);
+  --x2: calc(100% - var(--w)); --y2: var(--mid);
+  --x3: calc(50% - var(--gate) / 2 - var(--w) - 8px); --y3: 150px;
+  --step: 7px;
+  position: relative;
+  height: 260px;
+  margin-top: 8px;
+}
+.wire { position: absolute; left: 0; right: 0; top: calc(var(--mid) + var(--h) / 2 - 6px); height: 12px; border-radius: 6px; background: var(--ink); }
+
+.pill {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--w);
+  height: var(--h);
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  /* Messages that end in the same place fan out, so each one can be counted. */
+  translate: 0 calc(var(--pile) * var(--step));
+  animation: 900ms var(--glide) both;
+}
+.pill.fake { border-color: var(--paper); border-radius: 4px; background: var(--ink); color: var(--paper); }
+.pill em { position: absolute; bottom: calc(100% + 8px); padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--paper); font-style: normal; font-size: 15px; }
+/* Where a message ends up; the animation only shows how it got there. */
+.pass { left: var(--x2); top: var(--y2); animation-name: pass; animation-timing-function: ease-in-out; }
+.stop { left: var(--x3); top: var(--y3); animation-name: stop; }
+.pill.still { animation: none; }
+@keyframes pass {
+  from { left: var(--x0); top: var(--y0); translate: 0; }
+  to { left: var(--x2); top: var(--y2); }
+}
+@keyframes stop {
+  0% { left: var(--x0); top: var(--y0); translate: 0; }
+  55% { left: var(--x1); top: var(--y1); translate: 0; }
+  65% { left: var(--x3); top: var(--y1); translate: 0; }
+  100% { left: var(--x3); top: var(--y3); }
+}
+
+/* The project's board: dark blue, gold edge, one red light. It sits above the wire and the pills. */
+.gate {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - var(--gate) / 2);
+  top: calc(var(--mid) + var(--h) / 2 - 68px);
+  width: var(--gate);
+  height: 136px;
+  border: 6px solid var(--yellow);
+  border-radius: 10px;
+  background: #14275c;
+}
+.gate i { position: absolute; top: 14px; left: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--paper); background: #6d1d2a; }
+.gate i.lit { background: #ff3b30; animation: blink 500ms var(--glide); }
+.gate b { position: absolute; left: 16px; right: 16px; bottom: 18px; height: 40px; border-radius: 4px; background: var(--ink); }
+@keyframes blink { from { transform: scale(1.7); } }
+
+.result { min-height: 132px; }
+.result strong { display: block; font-size: 56px; line-height: 1; }
+.result p { margin: 8px 0 0; font-size: 20px; line-height: 1.35; }
+
+.send { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.send p { flex-basis: 100%; margin: 0; font-weight: 700; }
+.send :global(.btn) { background: var(--paper); color: var(--ink) !important; min-height: 48px; padding: 0 20px; font-size: 17px; }
+.send :global(.btn):focus-visible { outline-color: var(--paper); }
+
+@media (max-width: 760px) {
+  .panel { padding: 20px; }
+  .result strong { font-size: 46px; }
+  .result p { font-size: 18px; }
+}
+
+/* Phones and narrow columns: the wire runs top to bottom. */
+@media (max-width: 1000px) {
+  .ends { flex-direction: column; align-items: center; }
+  .ends span:last-child { display: none; }
+  .stage {
+    --w: 118px;
+    --mid: 0px;
+    --x0: calc(50% - var(--w) / 2); --y0: 30px;
+    --x1: var(--x0); --y1: calc(50% - 40px - var(--h));
+    --x2: var(--x0); --y2: calc(100% - var(--h) - 30px);
+    --x3: 0px; --y3: calc(50% - 40px - var(--h));
+    --step: -7px;
+    height: 390px;
+  }
+  .wire { left: calc(50% - 6px); right: auto; top: 0; bottom: 0; width: 12px; height: auto; }
+  .gate { left: calc(50% - 70px); top: calc(50% - 38px); width: 140px; height: 76px; }
+  .gate i { top: calc(50% - 11px); left: 16px; }
+  .gate b { left: auto; right: 16px; width: 48px; bottom: 14px; height: 36px; }
+  /* The far end is named under the wire. */
+  .stage::after { content: 'Engine, brakes, steering'; position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-weight: 700; line-height: 1.2; }
+  .wire { bottom: 26px; }
+  .result { min-height: 154px; margin-top: 16px; }
+}

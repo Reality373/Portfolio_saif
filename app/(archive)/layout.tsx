@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { Syne, Manrope, JetBrains_Mono } from 'next/font/google';
-import './styles/globals.css';
-import './styles/animations.css';
-import './styles/studio.css';
-import './styles/fieldbook.css';
+import { Syne, Manrope, JetBrains_Mono, Cormorant_Garamond } from 'next/font/google';
+import '../styles/globals.css';
+import '../styles/animations.css';
+import '../styles/studio.css';
+import '../styles/fieldbook.css';
+import '../styles/storybook.css';
 import MotionProvider from '@/components/MotionProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { HUDProvider } from '@/components/HUDProvider';
@@ -24,6 +25,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-mono',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cutscene',
 });
 
 const SITE_URL = 'https://saifx.space';
@@ -68,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`light ${syne.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`light ${syne.variable} ${manrope.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
       <head>

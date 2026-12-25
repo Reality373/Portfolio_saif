@@ -308,12 +308,12 @@ export const STORIES: Story[] = [
       {
         heading: 'Where It Landed',
         content:
-          'On the board at code freeze the best ingestion run took 24 ms against a 32.0 s Python reference, placing 30th of 134 teams on that track. A projected first place was a target in my notes, never a result.',
+          'On the board at code freeze the best ingestion run took 26 ms against a 32.0 s Python reference, placing 30th of 134 teams on that track. A projected first place was a target in my notes, never a result.',
         type: 'lesson',
       },
     ],
     metrics: [
-      { label: 'Ingest Runtime', value: '24 ms' },
+      { label: 'Ingest Runtime', value: '26 ms' },
       { label: 'Python Reference', value: '32.0 s' },
       { label: 'Track Rank', value: '30 / 134' },
     ],

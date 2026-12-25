@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CarAEBSimulator from './CarAEBSimulator';
 import SystemExplorer from './SystemExplorer';
+import ChapterBand from './scene/ChapterBand';
 import CanFirewallVisualizer from './CanFirewallVisualizer';
 import { FaCarSide, FaShieldAlt, FaEye, FaEyeSlash } from 'react-icons/fa';
 
@@ -12,24 +13,16 @@ export default function InteractiveDemos() {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <section id="demos" className="bg-ink-950 py-24 px-6 relative border-t border-ink-600 select-none">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <p className="studio-kicker text-amber">02 / The playground</p>
-
-            </div>
-
-            <h2 className="studio-section-title mb-5">
-              Less reading.<br /><span className="studio-serif">More tinkering.</span>
-            </h2>
-            <p className="text-paper-muted font-mono text-sm max-w-2xl leading-relaxed">
-              Change a parameter. Watch the response. Explore autonomous braking and CAN intrusion defense through interactive simulations.
-            </p>
-          </div>
-
+    <section id="demos" className="bg-ink-950 relative select-none">
+      <ChapterBand
+        art="grounds"
+        chapter="Chapter II · The Proving Grounds"
+        title={<>Less reading.<br /><span className="studio-serif">More tinkering.</span></>}
+        lede="Change a parameter. Watch the response. Explore autonomous braking and CAN intrusion defense through interactive simulations."
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div className="story-frame demos-frame">
+        <div className="flex justify-end mb-8">
           {/* Toggle on/off flag */}
           <div className="flex items-center gap-3 self-start md:self-auto">
             <button
@@ -114,6 +107,7 @@ export default function InteractiveDemos() {
             An optional hands-on companion to the case studies. Open the demos to experiment with braking parameters and CAN bus defense.
           </div>
         )}
+        </div>
       </div>
     </section>
   );

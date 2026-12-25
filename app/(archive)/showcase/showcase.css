@@ -1,0 +1,374 @@
+.city-page {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(var(--color-ink-950));
+}
+
+.city-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.city-canvas.can-grab canvas {
+  cursor: grab !important;
+}
+
+.city-canvas.is-holding canvas {
+  cursor: grabbing !important;
+}
+
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.city-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.city-bubble > span {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid rgb(var(--color-paper) / 0.55);
+  border-radius: 12px;
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+  box-shadow: var(--card-shadow);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transform: translateX(-50%);
+  animation: city-pop 0.22s ease-out;
+}
+
+/* The little tail pointing at the speaker. */
+.city-bubble > span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: rgb(var(--color-paper) / 0.55);
+  transform: translateX(-50%);
+}
+
+.city-bubble i {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 3px;
+}
+
+.city-confetti {
+  position: absolute;
+  width: 7px;
+  height: 10px;
+  border-radius: 2px;
+  animation: city-burst 1.05s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes city-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.85);
+  }
+}
+
+@keyframes city-burst {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(320deg);
+  }
+}
+
+.city-controls button[aria-pressed='true'] {
+  border-color: rgb(var(--color-amber));
+  background: rgb(var(--color-amber));
+  color: rgb(var(--color-ink-950));
+}
+
+.city-status {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: min(90vw, 28rem);
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgb(var(--color-paper-muted));
+}
+
+.city-controls,
+.city-dock {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.city-controls {
+  top: 1rem;
+  left: 1rem;
+}
+
+.city-dock {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 14px;
+  background: rgb(var(--color-ink-900));
+  box-shadow: var(--card-shadow);
+}
+
+.city-dock {
+  backdrop-filter: blur(14px);
+  background: rgb(var(--color-ink-900) / 0.7);
+}
+
+.city-controls button,
+.city-dock a,
+.city-dock button {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 8px;
+  background: rgb(var(--color-ink-900));
+  color: rgb(var(--color-paper));
+}
+
+.city-controls button:hover,
+.city-dock a:hover,
+.city-dock button:hover,
+.city-dock button[aria-expanded='true'] {
+  border-color: rgb(var(--color-amber));
+  color: rgb(var(--color-amber));
+}
+
+.city-page :focus-visible {
+  outline: 2px solid rgb(var(--color-amber));
+  outline-offset: 2px;
+}
+
+.city-pin {
+  position: relative;
+  display: flex;
+  padding: 0 0 12px;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* The stem joining a tile to its building. */
+.city-pin::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 12px;
+  background: rgb(var(--color-paper) / 0.55);
+}
+
+.city-pin-tile {
+  display: flex;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid rgb(var(--color-ink-900));
+  border-radius: 9px;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+  transition: transform 0.15s ease;
+}
+
+.city-pin.is-active .city-pin-tile {
+  transform: scale(1.18);
+}
+
+.city-pin-label {
+  position: absolute;
+  bottom: 100%;
+  display: none;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(var(--color-paper));
+  color: rgb(var(--color-ink-950));
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+/* Touch screens keep :hover after a tap, which would leave the label stuck. */
+@media (hover: hover) {
+  .city-pin:hover .city-pin-tile {
+    transform: scale(1.18);
+  }
+
+  .city-pin:hover .city-pin-label {
+    display: block;
+  }
+}
+
+.city-card,
+.city-list {
+  position: absolute;
+  z-index: 30;
+  overflow-y: auto;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 12px;
+  background: rgb(var(--color-ink-900));
+  box-shadow: var(--card-shadow);
+}
+
+.city-card {
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 19rem;
+  max-height: 60vh;
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.city-card.is-preview {
+  pointer-events: none;
+}
+
+.city-card header {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  padding-right: 1.6rem;
+}
+
+.city-card h2 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.city-card-period,
+.city-card-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgb(var(--color-paper-dim));
+}
+
+.city-card-hint {
+  margin-top: 0.6rem;
+}
+
+.city-card-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--color-paper-muted));
+}
+
+.city-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.city-links a {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(var(--color-ink-600));
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.city-links a:hover {
+  border-color: rgb(var(--color-amber));
+  color: rgb(var(--color-amber));
+}
+
+.city-list {
+  top: 1rem;
+  right: 1rem;
+  bottom: 5.5rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+}
+
+.city-list h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.city-list ul {
+  list-style: none;
+}
+
+.city-list li {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgb(var(--color-ink-700));
+  font-size: 0.82rem;
+}
+
+.city-list h3 {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.city-page.is-fallback .city-status {
+  top: 1.5rem;
+}
+
+.city-page.is-fallback .city-list {
+  top: 5rem;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+@media (max-width: 640px) {
+  /* On phones the card is a bottom sheet rather than following its pin. */
+  .city-card {
+    top: auto;
+    right: 1rem;
+    bottom: 5.5rem;
+    left: 1rem;
+    visibility: visible;
+    width: auto;
+    max-height: 38vh;
+    transform: none !important;
+  }
+
+  .city-list {
+    top: 4.5rem;
+  }
+}

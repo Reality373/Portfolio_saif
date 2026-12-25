@@ -4,23 +4,25 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaLinkedin, FaEnvelope, FaExternalLinkAlt } from 'react-icons/fa';
 import { SITE } from '@/lib/constants';
 import GitHubHoverPreview from './GitHubHoverPreview';
+import ChapterBand from './scene/ChapterBand';
 
 export default function Footer() {
   return (
     <footer id="contact" className="studio-contact">
+      <ChapterBand
+        art="lanterns"
+        chapter="Epilogue · Start a conversation"
+        title={<>Have a hard problem?<br />Let’s <span className="studio-serif">build</span> something.</>}
+        lede="A role, a collaboration, or an interesting engineering question — I’d love to hear about it."
+      />
       <div className="studio-shell">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="story-frame mt-10 mb-14 p-6 sm:p-8"
         >
-          <p className="studio-kicker text-amber mb-6">05 / Start a conversation</p>
-          <h2 className="studio-contact-title">
-            Have a hard problem?<br />Let’s <span className="studio-serif">build</span> something.
-          </h2>
-          <p className="studio-contact-copy">A role, a collaboration, or an interesting engineering question — I’d love to hear about it.</p>
           <motion.a
             href={`mailto:${SITE.email}`}
             whileHover={{ x: 6 }}
