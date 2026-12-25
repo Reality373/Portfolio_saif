@@ -56,7 +56,7 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
           {cover && shape(cover) === 'tall' && (
             <div className="phones">
               {[cover, ...beside].map((p, i) => (
-                <Image key={p.src} src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(max-width: 760px) 58vw, 320px" priority style={i ? undefined : { viewTransitionName: 'morph' }} />
+                <Image key={p.src} src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(max-width: 760px) 58vw, 45vh" priority style={i ? undefined : { viewTransitionName: 'morph' }} />
               ))}
             </div>
           )}

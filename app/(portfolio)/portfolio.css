@@ -87,6 +87,9 @@ body{margin:0;background:#FFC21A}
 .phones{display:flex;justify-content:center;gap:24px;align-self:end}
 .flatlead .phones img{order:1;flex:0 1 340px;min-width:0;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;--r:clamp(12px,1.8vw,26px);border-radius:var(--r) var(--r) 0 0;margin-top:64px}
 .flatlead .phones img:first-child{order:2;aspect-ratio:9/18.5;margin-top:0}.flatlead .phones img:nth-child(3){order:3}
+/* tall windows: phones as high as the window allows, the last one running off the side */
+@media (min-width:981px) and (min-height:521px) and (min-aspect-ratio:1001/1000){.phones{justify-content:flex-start;justify-content:safe center}.flatlead .phones img{flex:0 0 max((100svh - 240px)*9/18.5,min(340px,(100% - 48px)/3))}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.flatlead .phones img{flex:0 0 max((100svh - 440px)*9/18.5,min(340px,(100% - 48px)/3))}}
 .flatlead.solo{grid-template-columns:minmax(0,1fr);align-items:end}.flatlead.solo h1{font-size:clamp(140px,26vw,400px);line-height:.78}
 
 .brief{display:grid;grid-template-columns:4fr 7fr;gap:32px 9%;padding:110px 48px 0}
