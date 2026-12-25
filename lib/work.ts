@@ -4,7 +4,7 @@ export interface Picture { src: string; width: number; height: number; alt: stri
 export interface Compare { before: Picture; after: Picture; label: string }
 export type DemoId = 'gate' | 'budget' | 'find' | 'steer' | 'race' | 'times' | 'themes' | 'bills' | 'score' | 'links';
 export interface Clip { src: string; poster: string; width: number; height: number; label: string; caption: string }
-export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; compare?: Compare; clip?: Clip; demo?: DemoId }
+export interface Step { title: string; text: string; pictures?: Picture[]; layout?: 'one' | 'pair' | 'one scr' | 'pair scr'; clip?: Clip; demo?: DemoId }
 export interface Project {
   id: WorkId; slug: string; name: string; line: string;
   stat?: { value: string; caption: string }; cover?: Picture; beside?: Picture[]; note?: string; still?: string;
@@ -75,6 +75,15 @@ function pic(key: keyof typeof SIZE, alt: string, caption = ''): Picture {
   return { src: `/work/${key}.webp`, width, height, alt, caption };
 }
 
+export const BOX: Compare = {
+  before: pic('boxJuly', 'Control box in July 2025, full of loose wires', '26 July 2025'),
+  after: pic('boxSept', 'Control box in September 2025, with one tidy board', '6 September 2025'),
+  label: 'Compare the control box in July and September 2025',
+};
+
+// A waist-up cut-out with a transparent background, the bottom edge flat.
+export const PORTRAIT: Picture | null = null;
+
 export const PROJECTS: Project[] = [
   {
     id: 'car',
@@ -115,11 +124,8 @@ export const PROJECTS: Project[] = [
       {
         title: 'From a tangle to one board',
         text: 'In July 2025 the control box was loose wire between hobby boards. Six weeks later it was one soldered board with screw connectors.',
-        compare: {
-          before: pic('boxJuly', 'Control box in July 2025, full of loose wires', '26 July 2025'),
-          after: pic('boxSept', 'Control box in September 2025, with one tidy board', '6 September 2025'),
-          label: 'Compare the control box in July and September 2025',
-        },
+        pictures: [BOX.before, BOX.after],
+        layout: 'pair',
       },
       {
         title: 'How it stops itself',

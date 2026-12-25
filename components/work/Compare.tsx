@@ -7,7 +7,7 @@ export default function Compare({ before, after, label }: Pair) {
     <figure>
       <div className="cmp" style={{ '--cut': '50%' } as CSSProperties}>
         {[before, after].map((p) => (
-          <Image key={p.src} src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(max-width: 760px) 100vw, 58vw" />
+          <Image key={p.src} src={p.src} width={p.width} height={p.height} alt={p.alt} sizes="(max-width: 760px) 100vw, 42vw" />
         ))}
         <b aria-hidden="true">
           <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#1A1408" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

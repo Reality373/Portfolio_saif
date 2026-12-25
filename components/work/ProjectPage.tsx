@@ -3,7 +3,6 @@ import type { CSSProperties, RefObject } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Clip from '@/components/work/Clip';
-import Compare from '@/components/work/Compare';
 import Demo from '@/components/work/Demo';
 import Name from '@/components/work/Name';
 import type { Follow } from '@/components/work/Shell';
@@ -72,9 +71,8 @@ export const ProjectBody = memo(function ProjectBody({ project, follow }: { proj
         {project.steps.map((s) => {
           const layout = s.layout ?? 'one';
           return (
-            <div key={s.title} className={s.pictures || s.compare || s.clip || s.demo ? 'stp' : 'stp wide'}>
+            <div key={s.title} className={s.pictures || s.clip || s.demo ? 'stp' : 'stp wide'}>
               <div className="say"><h2 className="big">{s.title}</h2><p>{s.text}</p></div>
-              {s.compare && <Compare {...s.compare} />}
               {s.clip && <Clip {...s.clip} />}
               {s.demo && <Demo id={s.demo} />}
               {s.pictures && (
