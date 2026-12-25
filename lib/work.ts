@@ -89,7 +89,7 @@ export const PROJECTS: Project[] = [
       { label: 'When', value: 'January 2025 to now, two competition seasons' },
       { label: 'Built with', value: 'NVIDIA Jetson Orin NX, FreeRTOS, CAN, AS5600 angle sensor' },
     ],
-    problem: 'In most cars a person moves the steering, brakes and throttle through mechanical links. A computer can’t use those. We replaced them with electronics, for the autonomous class of the BAJA student competition.',
+    problem: 'In a buggy like ours, a person normally moves the steering, brakes and throttle through mechanical links. A computer can’t use those. We replaced them with electronics, for the autonomous class of the BAJA student competition.',
     steps: [
       {
         title: 'Nobody in the seat',
@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
     slug: 'can-firewall',
     name: 'CAN Firewall',
     line: 'A small board that checks every message between a car’s computers and blocks the ones that break its rules.',
-    stat: { value: '14.2\u00a0µs', caption: 'the longest it took to check one message' },
+    stat: { value: '14.2\u00a0µs', caption: 'the longest check of one message, in millionths of a second' },
     still: '/work/stillCan.webp',
     facts: [
       { label: 'Role', value: 'Lead developer, and co-author of a paper presented at the IEEE ICTBIG 2026 conference' },
@@ -199,8 +199,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     results: [
-      { value: '14.2\u00a0µs', text: 'The longest it took to check one message, with both checks on. A µs is a millionth of a second.' },
-      { value: '654,896', text: 'Fake engine-speed messages in the replay test. The rule check blocked all of them.' },
+      { value: '14.2\u00a0µs', text: 'The longest it took to check one message, with both checks on. A µs is a millionth of a second. Passing a message on, checks included, typically took 256\u00a0µs.' },
+      { value: '654,896', text: 'Fake engine-speed messages in the replay test. The rule check blocked all of them. In the test with fake gear messages it blocked 97.57%.' },
       { value: 'Over 99.9%', text: 'Share of real messages the rule check let through, in each of the four replay tests.' },
     ],
     learned: 'A check has to earn its place in tests on the real hardware, judged by what it blocks and by what it lets through.',
