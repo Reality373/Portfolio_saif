@@ -23,7 +23,7 @@ export const HomeRooms = memo(function HomeRooms({ follow, drop, night, lights, 
         <div className="hi">
           <h1 className="big"><span className="who">{SITE.name}</span>Software &amp; Embedded Systems Engineer</h1>
           <p aria-live="polite">
-            {!driving ? 'I’m a final-year computer science student in Pune. I build systems end to end: firmware on bare metal, the networks inside cars, and apps people use every day.'
+            {!driving ? 'I’m a final-year computer science student in Pune. I build systems end to end: firmware for small chips, the networks inside cars, and apps people use every day.'
               : news ? NEWS[news]
                 : <><span className="mouse">Hold anywhere on the floor and the car follows. Or use the arrow keys. </span><span className="finger">Hold a finger on the floor and the car follows. </span>Try to hit the cone.</>}
           </p>
