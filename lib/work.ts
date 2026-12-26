@@ -68,6 +68,7 @@ const SIZE = {
   billInvoice: [760, 1603],
   billItems: [760, 1603],
   billQuote: [760, 1603],
+  saif: [560, 700],
 } as const;
 
 function pic(key: keyof typeof SIZE, alt: string, caption = ''): Picture {
@@ -82,7 +83,7 @@ export const BOX: Compare = {
 };
 
 // A waist-up cut-out with a transparent background, the bottom edge flat.
-export const PORTRAIT: Picture | null = null;
+export const PORTRAIT = pic('saif', 'Saif, smiling, in a dark checked suit and a navy tie');
 
 export const PROJECTS: Project[] = [
   {

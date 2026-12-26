@@ -12,6 +12,7 @@ import s from '@/components/work/About.module.css';
 const BENT = [[-9, 0.05], [7, -0.04], [-5, -0.06], [-8, 0.03], [7, -0.02], [6, 0.07], [-7, 0.02], [9, -0.06], [-4, 0.04]];
 const SOFT = 4; // letters moving at once
 let played = false; // the glide runs once, even after a visit to a project page
+let met = false; // and so does the entrance
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -45,8 +46,51 @@ function Line({ text, good }: { text: string; good?: boolean }) {
 }
 
 export default function About({ follow }: { follow: Follow }) {
+  const open = useRef<HTMLDivElement>(null);
   const idea = useRef<HTMLDivElement>(null);
   const to = (href: string, words: string) => <Link href={href} scroll={false} onClick={follow}>{words}</Link>;
+
+  // The person pops up from behind the edge, and the letters hop, nearest first.
+  useEffect(() => {
+    const root = open.current;
+    const person = root?.querySelector<HTMLElement>(`.${s.person}`);
+    if (!root || !person) return undefined;
+    if (met || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      person.style.opacity = '1';
+      return undefined;
+    }
+    let gone = false;
+    const enter = () => {
+      if (gone) return;
+      met = true;
+      const middle = (e: Element) => {
+        const { left, top, width, height } = e.getBoundingClientRect();
+        return [left + width / 2, top + height / 2];
+      };
+      const [x, y] = middle(person);
+      person.style.opacity = '1';
+      person.animate({ transform: ['translateY(100%)', 'none'] }, { duration: 1000, easing: 'cubic-bezier(.16,1,.3,1)' });
+      root.querySelectorAll('i').forEach((letter) => {
+        const [lx, ly] = middle(letter);
+        letter.animate([
+          { transform: 'none', easing: 'cubic-bezier(.2,.7,.4,1)' },
+          { transform: 'translateY(-.12em)', offset: 0.35, easing: 'cubic-bezier(.5,0,.8,.5)' },
+          { transform: 'scaleY(.95)', offset: 0.7, easing: 'ease-out' },
+          { transform: 'none' },
+        ], { duration: 600, delay: (Math.hypot(lx - x, ly - y) / innerWidth) * 500 });
+      });
+    };
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5) return;
+      seen.disconnect();
+      person.querySelector('img')?.decode().catch(() => {}).then(enter);
+    }, { threshold: 0.5 });
+    seen.observe(root);
+    return () => {
+      gone = true;
+      seen.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const root = idea.current;
@@ -99,17 +143,10 @@ export default function About({ follow }: { follow: Follow }) {
 
   return (
     <section className={s.about} id="about" aria-labelledby="h-about">
-      <div className={s.open}>
-        <h2 className="big" id="h-about">Hello, <br />I’m Saif.</h2>
+      <div className={s.open} ref={open}>
+        <h2 className="big" id="h-about"><Line text="Hello," /><Line text="I’m Saif." /></h2>
         <div className={s.person}>
-          {PORTRAIT ? (
-            <Image src={PORTRAIT.src} width={PORTRAIT.width} height={PORTRAIT.height} alt={PORTRAIT.alt} sizes="(max-width: 760px) 80vw, 40vw" />
-          ) : (
-            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Photo goes here">
-              <path fill="currentColor" d="M200 44c-37 0-62 29-62 70 0 28 9 50 24 64v22c0 15-17 23-46 32-46 14-69 40-76 92L20 500h360l-20-176c-7-52-30-78-76-92-29-9-46-17-46-32v-22c15-14 24-36 24-64 0-41-25-70-62-70Z" />
-              <text x="200" y="340" textAnchor="middle">Photo goes here</text>
-            </svg>
-          )}
+          <Image src={PORTRAIT.src} width={PORTRAIT.width} height={PORTRAIT.height} alt={PORTRAIT.alt} sizes="(max-width: 760px) 80vw, (max-aspect-ratio: 1/1) 62vw, 40vw" />
         </div>
       </div>
 
