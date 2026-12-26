@@ -102,14 +102,7 @@ export default function About({ follow }: { follow: Follow }) {
       <div className={s.open}>
         <h2 className="big" id="h-about">Hello, <br />I’m Saif.</h2>
         <div className={s.person}>
-          {PORTRAIT ? (
-            <Image src={PORTRAIT.src} width={PORTRAIT.width} height={PORTRAIT.height} alt={PORTRAIT.alt} sizes="(max-width: 760px) 80vw, 40vw" />
-          ) : (
-            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Photo goes here">
-              <path fill="currentColor" d="M200 44c-37 0-62 29-62 70 0 28 9 50 24 64v22c0 15-17 23-46 32-46 14-69 40-76 92L20 500h360l-20-176c-7-52-30-78-76-92-29-9-46-17-46-32v-22c15-14 24-36 24-64 0-41-25-70-62-70Z" />
-              <text x="200" y="340" textAnchor="middle">Photo goes here</text>
-            </svg>
-          )}
+          <Image src={PORTRAIT.src} width={PORTRAIT.width} height={PORTRAIT.height} alt={PORTRAIT.alt} sizes="(max-width: 760px) 80vw, (max-aspect-ratio: 1/1) 62vw, 40vw" />
         </div>
       </div>
 
